@@ -5,6 +5,7 @@ A collection of tiny Zig projects. Requires Zig 0.17.0.
 ## Usage
 
 ```sh
+zig fmt .
 zig build                                    # Build and install all projects
 zig build test                               # Test all projects and the shared library
 zig build tiny_renderer                      # Build and install one project

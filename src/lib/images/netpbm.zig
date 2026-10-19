@@ -51,7 +51,7 @@ pub fn writeImage(writer: *std.Io.Writer, img: anytype) !void {
         image.Pixel => FileType.P6,
         else => @compileError("Expected grayscale or RGB pixels"),
     };
-    
+
     try writer.print("{s}\n{d} {d}\n255\n", .{
         magic.toString(), img.width, img.height,
     });

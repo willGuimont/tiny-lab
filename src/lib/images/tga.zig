@@ -113,6 +113,7 @@ fn writeData(comptime P: type, writer: *std.Io.Writer, pixels: []const image.Pix
                 pixel.b,
                 pixel.g,
                 pixel.r,
+                pixel.a,
             });
         },
         else => @compileError("Unsupported TGA pixel type"),
@@ -146,11 +147,11 @@ pub fn write(comptime P: type, writer: *std.Io.Writer, width: u16, height: u16, 
             .height = height,
             .pixel_depth = switch (P) {
                 u8 => 8,
-                image.Pixel => 24,
+                image.Pixel => 32,
                 else => @compileError("Unsupported TGA pixel type"),
             },
             .image_desc = .{
-                .alpha_depth = 0,
+                .alpha_depth = 8,
                 .right_to_left = false,
                 .top_to_bottom = true,
                 .interleaving = .none,
@@ -177,7 +178,7 @@ pub fn writeImage(writer: *std.Io.Writer, img: *const image.Image) !void {
 }
 
 test "encode 1x1 true-color TGA" {
-    var buffer: [21]u8 = undefined;
+    var buffer: [22]u8 = undefined;
     var writer: std.Io.Writer = .fixed(&buffer);
 
     const pixels = [_]image.Pixel{
@@ -192,12 +193,13 @@ test "encode 1x1 true-color TGA" {
         0, 0, 0, 0, 0, // Color map specification
         0, 0, 0, 0, // X and Y origin
         1, 0, 1, 0, // Width and height
-        24, 0x20, // Depth and descriptor
+        32, 0x28, // Depth and descriptor
 
         // Pixel data
         3, // B
         2, // G
         1, // R
+        255, // A
     };
 
     try std.testing.expectEqualSlices(
