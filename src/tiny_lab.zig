@@ -6,7 +6,7 @@ pub const netbmp = @import("lib/images/netpbm.zig");
 pub const tga = @import("lib/images/tga.zig");
 
 // math
-pub const vector = @import("lib/math/vector.zig");
+pub const zlm = @import("lib/math/zlm.zig");
 
 // meshes
 pub const mesh = @import("lib/meshes/mesh.zig");

@@ -1,7 +1,7 @@
 const std = @import("std");
-const vector = @import("../math/vector.zig");
+const zlm = @import("../math/zlm.zig").as(f32);
 
-const Vec3 = vector.Vec3;
+const Vec3 = zlm.Vec3;
 
 const VertexIndices = struct {
     position: usize,
@@ -62,21 +62,21 @@ pub fn loadObj(io: std.Io, allocator: std.mem.Allocator, path: []const u8) !Mesh
             const y = try std.fmt.parseFloat(f32, iter.next().?);
             const z = try std.fmt.parseFloat(f32, iter.next().?);
 
-            try positions.append(allocator, .{ x, y, z });
+            try positions.append(allocator, zlm.vec3(x, y, z));
         } else if (std.mem.eql(u8, kind, "vt")) {
             // Texture coordinate (u v w)
             const u = try std.fmt.parseFloat(f32, iter.next().?);
             const v = try std.fmt.parseFloat(f32, iter.next().?);
             const w = try std.fmt.parseFloat(f32, iter.next().?);
 
-            try textcoords.append(allocator, .{ u, v, w });
+            try textcoords.append(allocator, zlm.vec3(u, v, w));
         } else if (std.mem.eql(u8, kind, "vn")) {
             // Normal (x y z)
             const x = try std.fmt.parseFloat(f32, iter.next().?);
             const y = try std.fmt.parseFloat(f32, iter.next().?);
             const z = try std.fmt.parseFloat(f32, iter.next().?);
 
-            try normals.append(allocator, .{ x, y, z });
+            try normals.append(allocator, zlm.vec3(x, y, z));
         } else if (std.mem.eql(u8, kind, "f")) {
             // Face (vi/ti/ni vi/ti/ni vi/ti/ni)
             var face: Face = undefined;

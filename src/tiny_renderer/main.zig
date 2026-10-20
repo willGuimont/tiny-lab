@@ -1,11 +1,13 @@
 const std = @import("std");
 const tiny_lab = @import("tiny_lab");
 const drawing = @import("drawing.zig");
+const drawing_3d = @import("drawing_3d.zig");
 
+const Image = image.Image;
+const Pixel = image.Pixel;
 const image = tiny_lab.image;
 const mesh = tiny_lab.mesh;
-const Pixel = image.Pixel;
-const Image = image.Image;
+const zlm = tiny_lab.zlm.as(f32);
 
 pub fn main(init: std.process.Init) !void {
     const io = init.io;
@@ -14,34 +16,29 @@ pub fn main(init: std.process.Init) !void {
     const allocator = init.gpa;
 
     // Random setup
-    var seed: u64 = undefined;
-    io.random(std.mem.asBytes(&seed));
-    var prng = std.Random.DefaultPrng.init(seed);
-    const rand = prng.random();
+    // var seed: u64 = undefined;
+    // io.random(std.mem.asBytes(&seed));
+    // var prng = std.Random.DefaultPrng.init(seed);
+    // const rand = prng.random();
 
     // Load mesh
     var model = try mesh.loadObj(io, allocator, "assets/obj/diablo3_pose/diablo3_pose.obj");
     defer model.deinit(allocator);
 
     // Image
-    const width = 64;
-    const height = 64;
+    const width = 1024;
+    const height = 1024;
     var img_buffer: [width * height]Pixel = undefined;
     var img = try Image.init(width, height, &img_buffer);
     img.fill(Pixel.black);
 
-    // Random line benchmark
-    for (1..(1 << 8)) |_| {
-        const x0 = rand.intRangeAtMost(i32, 0, width - 1);
-        const x1 = rand.intRangeAtMost(i32, 0, width - 1);
-        const y0 = rand.intRangeAtMost(i32, 0, height - 1);
-        const y1 = rand.intRangeAtMost(i32, 0, height - 1);
-        const r = rand.int(u8);
-        const g = rand.int(u8);
-        const b = rand.int(u8);
-
-        drawing.lineBresenhamFaster(x0, y0, x1, y1, .{ .r = r, .g = g, .b = b }, &img);
-    }
+    // Wireframe mesh
+    const model_mat = zlm.Mat4.createTranslation(zlm.vec3(0, 0, 0)).mul(zlm.Mat4.createAngleAxis(zlm.vec3(0, 0, 1), 0.0));
+    const view_mat = zlm.Mat4.createTranslationXYZ(0, -0.05, -2.75);
+    const proj_mat = zlm.Mat4.createPerspective(zlm.toRadians(45.0), width / height, 0.1, 100);
+    // const proj_mat = zlm.Mat4.createOrthogonal(-1.1, 1.1, -1.1, 1.2, 0.1, 100);
+    const mvp = model_mat.mul(view_mat.mul(proj_mat));
+    drawing_3d.wireframe(&model, mvp, Pixel.red, &img);
 
     // Write in image
     try writeTGA(io, img);
