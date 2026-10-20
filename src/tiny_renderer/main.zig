@@ -1,54 +1,49 @@
 const std = @import("std");
 const tiny_lab = @import("tiny_lab");
+const drawing = @import("drawing.zig");
 
 const image = tiny_lab.image;
+const mesh = tiny_lab.mesh;
 const Pixel = image.Pixel;
 const Image = image.Image;
-
-pub fn lineBresenham(x0: i32, y0: i32, x1: i32, y1: i32, color: Pixel, img: *Image) void {
-    const dx: i32 = @intCast(@abs(x1 - x0));
-    const sx: i32 = if (x0 < x1) 1 else -1;
-    const dy: i32 = -@as(i32, @intCast(@abs(y1 - y0)));
-    const sy: i32 = if (y0 < y1) 1 else -1;
-    var err = dx + dy;
-
-    var x = x0;
-    var y = y0;
-    while (true) {
-        img.set(@intCast(x), @intCast(y), color);
-        const e2 = 2 * err;
-        if (e2 >= dy) {
-            if (x == x1) {
-                break;
-            }
-            err += dy;
-            x += sx;
-        }
-        if (e2 <= dx) {
-            if (y == y1) {
-                break;
-            }
-            err += dx;
-            y += sy;
-        }
-    }
-}
 
 pub fn main(init: std.process.Init) !void {
     const io = init.io;
 
+    // Allocator
+    const allocator = init.gpa;
+
+    // Random setup
+    var seed: u64 = undefined;
+    io.random(std.mem.asBytes(&seed));
+    var prng = std.Random.DefaultPrng.init(seed);
+    const rand = prng.random();
+
+    // Load mesh
+    var model = try mesh.loadObj(io, allocator, "assets/obj/diablo3_pose/diablo3_pose.obj");
+    defer model.deinit(allocator);
+
+    // Image
     const width = 64;
     const height = 64;
-
     var img_buffer: [width * height]Pixel = undefined;
     var img = try Image.init(width, height, &img_buffer);
     img.fill(Pixel.black);
 
-    var y: usize = 0;
-    while (y < 64) : (y += 2) {
-        lineBresenham(0, 0, 63, @intCast(y), Pixel.green, &img);
+    // Random line benchmark
+    for (1..(1 << 8)) |_| {
+        const x0 = rand.intRangeAtMost(i32, 0, width - 1);
+        const x1 = rand.intRangeAtMost(i32, 0, width - 1);
+        const y0 = rand.intRangeAtMost(i32, 0, height - 1);
+        const y1 = rand.intRangeAtMost(i32, 0, height - 1);
+        const r = rand.int(u8);
+        const g = rand.int(u8);
+        const b = rand.int(u8);
+
+        drawing.lineBresenhamFaster(x0, y0, x1, y1, .{ .r = r, .g = g, .b = b }, &img);
     }
 
+    // Write in image
     try writeTGA(io, img);
     try writePPM(io, img);
 }

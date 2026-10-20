@@ -56,12 +56,24 @@ pub fn ImageOf(comptime P: type) type {
             return self.pixels[self.index(x, y)];
         }
 
+        pub fn get_idx(self: *const Self, idx: usize) P {
+            return self.pixels[idx];
+        }
+
         pub fn set(self: *Self, x: usize, y: usize, pixel: P) void {
             self.pixels[self.index(x, y)] = pixel;
         }
 
+        pub fn set_idx(self: *Self, idx: usize, pixel: P) void {
+            self.pixels[idx] = pixel;
+        }
+
         pub fn at(self: *Self, x: usize, y: usize) *P {
             return &self.pixels[self.index(x, y)];
+        }
+
+        pub fn at_idx(self: *Self, idx: usize) *P {
+            return &self.pixels[idx];
         }
 
         pub fn row(self: *Self, y: usize) []P {
