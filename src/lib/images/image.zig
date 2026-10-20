@@ -8,6 +8,10 @@ pub const Pixel = struct {
 
     pub const black: Pixel = .{ .r = 0, .g = 0, .b = 0 };
     pub const white: Pixel = .{ .r = 255, .g = 255, .b = 255 };
+    pub const red: Pixel = .{ .r = 255, .g = 0, .b = 0 };
+    pub const green: Pixel = .{ .r = 0, .g = 255, .b = 0 };
+    pub const blue: Pixel = .{ .r = 0, .g = 0, .b = 255 };
+    pub const yellow: Pixel = .{ .r = 255, .g = 200, .b = 0 };
 };
 
 pub const Image = ImageOf(Pixel);
