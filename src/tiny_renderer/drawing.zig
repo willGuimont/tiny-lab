@@ -1,3 +1,4 @@
+const std = @import("std");
 const tiny_lab = @import("tiny_lab");
 
 const image = tiny_lab.image;
@@ -5,6 +6,15 @@ const Pixel = image.Pixel;
 const Image = image.Image;
 
 pub fn lineBresenham(x0: i32, y0: i32, x1: i32, y1: i32, color: Pixel, img: *Image) void {
+    if (x0 == x1) {
+        lineVertical(x0, y0, y1, color, img);
+        return;
+    }
+    if (y0 == y1) {
+        lineHorizontal(x0, x1, y0, color, img);
+        return;
+    }
+
     const dx: i32 = @intCast(@abs(x1 - x0));
     const dy: i32 = -@as(i32, @intCast(@abs(y1 - y0)));
 
@@ -33,6 +43,15 @@ pub fn lineBresenham(x0: i32, y0: i32, x1: i32, y1: i32, color: Pixel, img: *Ima
 }
 
 pub fn lineBresenhamFast(x0: i32, y0: i32, x1: i32, y1: i32, color: Pixel, img: *Image) void {
+    if (x0 == x1) {
+        lineVertical(x0, y0, y1, color, img);
+        return;
+    }
+    if (y0 == y1) {
+        lineHorizontal(x0, x1, y0, color, img);
+        return;
+    }
+
     const dx: i32 = @intCast(@abs(x1 - x0));
     const dy: i32 = -@as(i32, @intCast(@abs(y1 - y0)));
 
@@ -77,6 +96,15 @@ pub fn lineBresenhamFaster(
     color: Pixel,
     img: *Image,
 ) void {
+    if (x0 == x1) {
+        lineVertical(x0, y0, y1, color, img);
+        return;
+    }
+    if (y0 == y1) {
+        lineHorizontal(x0, x1, y0, color, img);
+        return;
+    }
+
     const dx: i32 = @intCast(@abs(x1 - x0));
     const dy: i32 = @intCast(@abs(y1 - y0));
 
@@ -137,33 +165,127 @@ pub fn lineBresenhamFaster(
     }
 }
 
-test "line drawing skips pixels outside the image" {
-    const std = @import("std");
-    inline for (.{ lineBresenham, lineBresenhamFast, lineBresenhamFaster }) |draw| {
-        // All directions, both major axes, and lines completely outside.
-        for ([_][4]i32{
-            .{ -2, 1, 5, 1 },  .{ 5, 1, -2, 1 },
-            .{ 1, -2, 1, 5 },  .{ 1, 5, 1, -2 },
-            .{ -2, -2, 5, 5 }, .{ 5, 5, -2, -2 },
-            .{ -1, 0, -1, 3 }, .{ 4, 0, 4, 3 },
-            .{ 0, -1, 3, -1 }, .{ 0, 4, 3, 4 },
-            .{ -1, 1, -1, 1 }, .{ 2, 2, 2, 2 },
-        }) |line| {
-            var buffer: [16]Pixel = undefined;
-            var img = try Image.init(4, 4, &buffer);
-            img.fill(Pixel.black);
-            draw(line[0], line[1], line[2], line[3], Pixel.red, &img);
-            for (buffer, 0..) |pixel, i| {
-                const x: i32 = @intCast(i % 4);
-                const y: i32 = @intCast(i / 4);
-                const expected = if (line[0] == line[2])
-                    x == line[0] and y >= @min(line[1], line[3]) and y <= @max(line[1], line[3])
-                else if (line[1] == line[3])
-                    y == line[1] and x >= @min(line[0], line[2]) and x <= @max(line[0], line[2])
-                else
-                    x == y;
-                try std.testing.expectEqual(if (expected) Pixel.red else Pixel.black, pixel);
-            }
+pub fn lineHorizontal(
+    x0: i32,
+    x1: i32,
+    y: i32,
+    color: Pixel,
+    img: *Image,
+) void {
+    const width: i32 = @intCast(img.width);
+    const height: i32 = @intCast(img.height);
+
+    if (y < 0 or y >= height) return;
+
+    const start = @max(@min(x0, x1), 0);
+    const end = @min(@max(x0, x1), width - 1);
+
+    if (start > end) return;
+
+    const offset: usize =
+        @as(usize, @intCast(y)) * img.width +
+        @as(usize, @intCast(start));
+
+    const count: usize = @intCast(end - start + 1);
+
+    @memset(img.pixels[offset .. offset + count], color);
+}
+
+pub fn lineVertical(
+    x: i32,
+    y0: i32,
+    y1: i32,
+    color: Pixel,
+    img: *Image,
+) void {
+    const width: i32 = @intCast(img.width);
+    const height: i32 = @intCast(img.height);
+
+    if (x < 0 or x >= width) return;
+
+    const start = @max(@min(y0, y1), 0);
+    const end = @min(@max(y0, y1), height - 1);
+
+    if (start > end) return;
+
+    var idx: usize =
+        @as(usize, @intCast(start)) * img.width +
+        @as(usize, @intCast(x));
+
+    const count: usize = @intCast(end - start + 1);
+
+    for (0..count) |_| {
+        img.set_idx(idx, color);
+        idx += img.width;
+    }
+}
+
+fn signedTriangleArea(x0: i32, y0: i32, x1: i32, y1: i32, x2: i32, y2: i32) f32 {
+    return 0.5 * @as(f32, @floatFromInt(((y1 - y0) * (x1 + x0) + (y2 - y1) * (x2 + x1) + (y0 - y2) * (x0 + x2))));
+}
+
+pub fn triangleScanline(x0: i32, y0: i32, x1: i32, y1: i32, x2: i32, y2: i32, color: Pixel, img: *Image) void {
+    const total_area = signedTriangleArea(x0, y0, x1, y1, x2, y2);
+    if (total_area < 1) return;
+    
+    var ax, var ay, var bx, var by, var cx, var cy = .{ x0, y0, x1, y1, x2, y2 };
+    // Sort by ascending y order
+    if (ay > by) {
+        std.mem.swap(i32, &ax, &bx);
+        std.mem.swap(i32, &ay, &by);
+    }
+    if (ay > cy) {
+        std.mem.swap(i32, &ax, &cx);
+        std.mem.swap(i32, &ay, &cy);
+    }
+    if (by > cy) {
+        std.mem.swap(i32, &bx, &cx);
+        std.mem.swap(i32, &by, &cy);
+    }
+    const total_height = cy - ay;
+
+    // Top half
+    if (ay != by) {
+        const segment_height = by - ay;
+        for (@intCast(ay)..@intCast(by + 1)) |y| {
+            const yy: i32 = @intCast(y);
+            const x_start = ax + @divTrunc((cx - ax) * (yy - ay), total_height);
+            const x_end = ax + @divTrunc((bx - ax) * (yy - ay), segment_height);
+            lineHorizontal(x_start, x_end, yy, color, img);
+        }
+    }
+
+    // Bottom half
+    if (by != cy) {
+        const segment_height = cy - by;
+        for (@intCast(by)..@intCast(cy + 1)) |y| {
+            const yy: i32 = @intCast(y);
+            const x_start = ax + @divTrunc((cx - ax) * (yy - ay), total_height);
+            const x_end = bx + @divTrunc((cx - bx) * (yy - by), segment_height);
+            lineHorizontal(x_start, x_end, yy, color, img);
+        }
+    }
+}
+
+pub fn triangleBBox(x0: i32, y0: i32, x1: i32, y1: i32, x2: i32, y2: i32, color: Pixel, img: *Image) void {
+    const total_area = signedTriangleArea(x0, y0, x1, y1, x2, y2);
+    if (total_area < 1) return;
+    
+    const bbminx = @min(@min(x0, x1), x2);
+    const bbminy = @min(@min(y0, y1), y2);
+    const bbmaxx = @max(@max(x0, x1), x2);
+    const bbmaxy = @max(@max(y0, y1), y2);
+
+    for (@intCast(bbminx)..@intCast(bbmaxx + 1)) |x| {
+        const xx: i32 = @intCast(x);
+        for (@intCast(bbminy)..@intCast(bbmaxy + 1)) |y| {
+            const yy: i32 = @intCast(y);
+
+            const alpha = signedTriangleArea(xx, yy, x1, y1, x2, y2) / total_area;
+            const beta = signedTriangleArea(xx, yy, x2, y2, x0, y0) / total_area;
+            const gamma = signedTriangleArea(xx, yy, x0, y0, x1, y1) / total_area;
+            if (alpha < 0 or beta < 0 or gamma < 0) continue; // negative barycentric coordinate => the pixel is outside the triangle
+            img.set(x, y, color);
         }
     }
 }

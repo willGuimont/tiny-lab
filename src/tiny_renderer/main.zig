@@ -16,10 +16,10 @@ pub fn main(init: std.process.Init) !void {
     const allocator = init.gpa;
 
     // Random setup
-    // var seed: u64 = undefined;
-    // io.random(std.mem.asBytes(&seed));
-    // var prng = std.Random.DefaultPrng.init(seed);
-    // const rand = prng.random();
+    var seed: u64 = undefined;
+    io.random(std.mem.asBytes(&seed));
+    var prng = std.Random.DefaultPrng.init(seed);
+    const rand = prng.random();
 
     // Load mesh
     var model = try mesh.loadObj(io, allocator, "assets/obj/diablo3_pose/diablo3_pose.obj");
@@ -36,9 +36,12 @@ pub fn main(init: std.process.Init) !void {
     const model_mat = zlm.Mat4.createTranslation(zlm.vec3(0, 0, 0)).mul(zlm.Mat4.createAngleAxis(zlm.vec3(0, 0, 1), 0.0));
     const view_mat = zlm.Mat4.createTranslationXYZ(0, -0.05, -2.75);
     const proj_mat = zlm.Mat4.createPerspective(zlm.toRadians(45.0), width / height, 0.1, 100);
-    // const proj_mat = zlm.Mat4.createOrthogonal(-1.1, 1.1, -1.1, 1.2, 0.1, 100);
     const mvp = model_mat.mul(view_mat.mul(proj_mat));
-    drawing_3d.wireframe(&model, mvp, Pixel.red, &img);
+    drawing_3d.drawRandomColorTriangles(&model, mvp, &img, rand);
+
+    // Triangle
+    // drawing.triangleScanline(100, 100, 200, 400, 600, 900, Pixel.green, &img);
+    // drawing.triangleBBox(400, 100, 500, 400, 900, 900, Pixel.green, &img);
 
     // Write in image
     try writeTGA(io, img);
