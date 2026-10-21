@@ -2,6 +2,7 @@ const std = @import("std");
 const tiny_lab = @import("tiny_lab");
 
 const image = tiny_lab.image;
+const geom = tiny_lab.geometry;
 const Pixel = image.Pixel;
 const Image = image.Image;
 
@@ -220,14 +221,10 @@ pub fn lineVertical(
     }
 }
 
-fn signedTriangleArea(x0: i32, y0: i32, x1: i32, y1: i32, x2: i32, y2: i32) f32 {
-    return 0.5 * @as(f32, @floatFromInt(((y1 - y0) * (x1 + x0) + (y2 - y1) * (x2 + x1) + (y0 - y2) * (x0 + x2))));
-}
-
 pub fn triangleScanline(x0: i32, y0: i32, x1: i32, y1: i32, x2: i32, y2: i32, color: Pixel, img: *Image) void {
-    const total_area = signedTriangleArea(x0, y0, x1, y1, x2, y2);
+    const total_area = geom.signedTriangleArea(x0, y0, x1, y1, x2, y2);
     if (total_area < 1) return;
-    
+
     var ax, var ay, var bx, var by, var cx, var cy = .{ x0, y0, x1, y1, x2, y2 };
     // Sort by ascending y order
     if (ay > by) {
@@ -268,9 +265,9 @@ pub fn triangleScanline(x0: i32, y0: i32, x1: i32, y1: i32, x2: i32, y2: i32, co
 }
 
 pub fn triangleBBox(x0: i32, y0: i32, x1: i32, y1: i32, x2: i32, y2: i32, color: Pixel, img: *Image) void {
-    const total_area = signedTriangleArea(x0, y0, x1, y1, x2, y2);
+    const total_area = geom.signedTriangleArea(x0, y0, x1, y1, x2, y2);
     if (total_area < 1) return;
-    
+
     const bbminx = @min(@min(x0, x1), x2);
     const bbminy = @min(@min(y0, y1), y2);
     const bbmaxx = @max(@max(x0, x1), x2);
@@ -281,10 +278,64 @@ pub fn triangleBBox(x0: i32, y0: i32, x1: i32, y1: i32, x2: i32, y2: i32, color:
         for (@intCast(bbminy)..@intCast(bbmaxy + 1)) |y| {
             const yy: i32 = @intCast(y);
 
-            const alpha = signedTriangleArea(xx, yy, x1, y1, x2, y2) / total_area;
-            const beta = signedTriangleArea(xx, yy, x2, y2, x0, y0) / total_area;
-            const gamma = signedTriangleArea(xx, yy, x0, y0, x1, y1) / total_area;
+            const alpha = geom.signedTriangleArea(xx, yy, x1, y1, x2, y2) / total_area;
+            const beta = geom.signedTriangleArea(xx, yy, x2, y2, x0, y0) / total_area;
+            const gamma = geom.signedTriangleArea(xx, yy, x0, y0, x1, y1) / total_area;
             if (alpha < 0 or beta < 0 or gamma < 0) continue; // negative barycentric coordinate => the pixel is outside the triangle
+            img.set(x, y, color);
+        }
+    }
+}
+
+pub fn triangleBBoxGrayscale(x0: i32, y0: i32, x1: i32, y1: i32, x2: i32, y2: i32, az: u8, bz: u8, cz: u8, img: *Image) void {
+    const total_area = geom.signedTriangleArea(x0, y0, x1, y1, x2, y2);
+    if (total_area < 1) return;
+
+    const bbminx = @min(@min(x0, x1), x2);
+    const bbminy = @min(@min(y0, y1), y2);
+    const bbmaxx = @max(@max(x0, x1), x2);
+    const bbmaxy = @max(@max(y0, y1), y2);
+
+    for (@intCast(bbminx)..@intCast(bbmaxx + 1)) |x| {
+        const xx: i32 = @intCast(x);
+        for (@intCast(bbminy)..@intCast(bbmaxy + 1)) |y| {
+            const yy: i32 = @intCast(y);
+
+            const alpha = geom.signedTriangleArea(xx, yy, x1, y1, x2, y2) / total_area;
+            const beta = geom.signedTriangleArea(xx, yy, x2, y2, x0, y0) / total_area;
+            const gamma = geom.signedTriangleArea(xx, yy, x0, y0, x1, y1) / total_area;
+            if (alpha < 0 or beta < 0 or gamma < 0) continue; // negative barycentric coordinate => the pixel is outside the triangle
+            const c: u8 = @intFromFloat(alpha * az + beta * bz + gamma * cz);
+            const color: Pixel = .{ .r = c, .g = c, .b = c };
+            img.set(x, y, color);
+        }
+    }
+}
+
+pub fn triangleBBoxColor(x0: i32, y0: i32, x1: i32, y1: i32, x2: i32, y2: i32, ac: Pixel, bc: Pixel, cc: Pixel, img: *Image) void {
+    const total_area = geom.signedTriangleArea(x0, y0, x1, y1, x2, y2);
+    if (total_area < 1) return;
+
+    const bbminx = @min(@min(x0, x1), x2);
+    const bbminy = @min(@min(y0, y1), y2);
+    const bbmaxx = @max(@max(x0, x1), x2);
+    const bbmaxy = @max(@max(y0, y1), y2);
+
+    for (@intCast(bbminx)..@intCast(bbmaxx + 1)) |x| {
+        const xx: i32 = @intCast(x);
+        for (@intCast(bbminy)..@intCast(bbmaxy + 1)) |y| {
+            const yy: i32 = @intCast(y);
+
+            const alpha = geom.signedTriangleArea(xx, yy, x1, y1, x2, y2) / total_area;
+            const beta = geom.signedTriangleArea(xx, yy, x2, y2, x0, y0) / total_area;
+            const gamma = geom.signedTriangleArea(xx, yy, x0, y0, x1, y1) / total_area;
+            if (alpha < 0 or beta < 0 or gamma < 0) continue; // negative barycentric coordinate => the pixel is outside the triangle
+
+            const r: u8 = @intFromFloat(alpha * ac.r + beta * bc.r + gamma * cc.r);
+            const g: u8 = @intFromFloat(alpha * ac.g + beta * bc.g + gamma * cc.g);
+            const b: u8 = @intFromFloat(alpha * ac.b + beta * bc.b + gamma * cc.b);
+            const color: Pixel = .{ .r = r, .g = g, .b = b };
+            
             img.set(x, y, color);
         }
     }

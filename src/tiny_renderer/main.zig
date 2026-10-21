@@ -16,10 +16,10 @@ pub fn main(init: std.process.Init) !void {
     const allocator = init.gpa;
 
     // Random setup
-    var seed: u64 = undefined;
-    io.random(std.mem.asBytes(&seed));
-    var prng = std.Random.DefaultPrng.init(seed);
-    const rand = prng.random();
+    // var seed: u64 = undefined;
+    // io.random(std.mem.asBytes(&seed));
+    // var prng = std.Random.DefaultPrng.init(seed);
+    // const rand = prng.random();
 
     // Load mesh
     var model = try mesh.loadObj(io, allocator, "assets/obj/diablo3_pose/diablo3_pose.obj");
@@ -33,15 +33,17 @@ pub fn main(init: std.process.Init) !void {
     img.fill(Pixel.black);
 
     // Wireframe mesh
-    const model_mat = zlm.Mat4.createTranslation(zlm.vec3(0, 0, 0)).mul(zlm.Mat4.createAngleAxis(zlm.vec3(0, 0, 1), 0.0));
-    const view_mat = zlm.Mat4.createTranslationXYZ(0, -0.05, -2.75);
-    const proj_mat = zlm.Mat4.createPerspective(zlm.toRadians(45.0), width / height, 0.1, 100);
-    const mvp = model_mat.mul(view_mat.mul(proj_mat));
-    drawing_3d.drawRandomColorTriangles(&model, mvp, &img, rand);
+    // const model_mat = zlm.Mat4.createTranslation(zlm.vec3(0, 0, 0)).mul(zlm.Mat4.createAngleAxis(zlm.vec3(0, 0, 1), 0.0));
+    // const view_mat = zlm.Mat4.createTranslationXYZ(0, -0.05, -2.75);
+    // const proj_mat = zlm.Mat4.createPerspective(zlm.toRadians(45.0), width / height, 0.1, 100);
+    // const mvp = model_mat.mul(view_mat.mul(proj_mat));
+    // drawing_3d.drawRandomColorTriangles(&model, mvp, &img, rand);
 
     // Triangle
-    // drawing.triangleScanline(100, 100, 200, 400, 600, 900, Pixel.green, &img);
-    // drawing.triangleBBox(400, 100, 500, 400, 900, 900, Pixel.green, &img);
+    // drawing.triangleScanline(100, 100, 400, 900, 200, 900, Pixel.green, &img);
+    // drawing.triangleBBox(500, 100, 800, 900, 400, 900, Pixel.green, &img);
+    // drawing.triangleBBoxGrayscale(500, 100, 1000, 900, 24, 900, 0, 255, 127, &img);
+    drawing.triangleBBoxColor(500, 100, 1000, 900, 24, 900, Pixel.red, Pixel.green, Pixel.blue, &img);
 
     // Write in image
     try writeTGA(io, img);
