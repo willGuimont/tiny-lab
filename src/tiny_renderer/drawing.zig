@@ -3,8 +3,10 @@ const tiny_lab = @import("tiny_lab");
 
 const image = tiny_lab.image;
 const geom = tiny_lab.geometry;
+
 const Pixel = image.Pixel;
 const Image = image.Image;
+const ImageF32 = image.ImageF32;
 
 pub fn lineBresenham(x0: i32, y0: i32, x1: i32, y1: i32, color: Pixel, img: *Image) void {
     if (x0 == x1) {
@@ -265,13 +267,19 @@ pub fn triangleScanline(x0: i32, y0: i32, x1: i32, y1: i32, x2: i32, y2: i32, co
 }
 
 pub fn triangleBBox(x0: i32, y0: i32, x1: i32, y1: i32, x2: i32, y2: i32, color: Pixel, img: *Image) void {
+    triangleBBoxDepth(x0, y0, 0, x1, y1, 0, x2, y2, 0, color, img, null);
+}
+
+pub fn triangleBBoxDepth(x0: i32, y0: i32, z0: f32, x1: i32, y1: i32, z1: f32, x2: i32, y2: i32, z2: f32, color: Pixel, img: *Image, depth: ?*ImageF32) void {
     const total_area = geom.signedTriangleArea(x0, y0, x1, y1, x2, y2);
     if (total_area < 1) return;
 
-    const bbminx = @min(@min(x0, x1), x2);
-    const bbminy = @min(@min(y0, y1), y2);
-    const bbmaxx = @max(@max(x0, x1), x2);
-    const bbmaxy = @max(@max(y0, y1), y2);
+    const bbminx = @max(@min(@min(x0, x1), x2), 0);
+    const bbminy = @max(@min(@min(y0, y1), y2), 0);
+    const bbmaxx = @min(@max(@max(x0, x1), x2), img.width - 1);
+    const bbmaxy = @min(@max(@max(y0, y1), y2), img.height - 1);
+    
+    if (bbminx > bbmaxx or bbminy > bbmaxy) return;
 
     for (@intCast(bbminx)..@intCast(bbmaxx + 1)) |x| {
         const xx: i32 = @intCast(x);
@@ -282,7 +290,16 @@ pub fn triangleBBox(x0: i32, y0: i32, x1: i32, y1: i32, x2: i32, y2: i32, color:
             const beta = geom.signedTriangleArea(xx, yy, x2, y2, x0, y0) / total_area;
             const gamma = geom.signedTriangleArea(xx, yy, x0, y0, x1, y1) / total_area;
             if (alpha < 0 or beta < 0 or gamma < 0) continue; // negative barycentric coordinate => the pixel is outside the triangle
-            img.set(x, y, color);
+
+            const z = alpha * z0 + beta * z1 + gamma * z2;
+            if (depth) |d| {
+                if (d.get(x, y) > z) {
+                    d.set(x, y, z);
+                    img.set(x, y, color);
+                }
+            } else {
+                img.set(x, y, color);
+            }
         }
     }
 }
@@ -305,8 +322,10 @@ pub fn triangleBBoxGrayscale(x0: i32, y0: i32, x1: i32, y1: i32, x2: i32, y2: i3
             const beta = geom.signedTriangleArea(xx, yy, x2, y2, x0, y0) / total_area;
             const gamma = geom.signedTriangleArea(xx, yy, x0, y0, x1, y1) / total_area;
             if (alpha < 0 or beta < 0 or gamma < 0) continue; // negative barycentric coordinate => the pixel is outside the triangle
+
             const c: u8 = @intFromFloat(alpha * az + beta * bz + gamma * cz);
             const color: Pixel = .{ .r = c, .g = c, .b = c };
+
             img.set(x, y, color);
         }
     }
@@ -335,7 +354,7 @@ pub fn triangleBBoxColor(x0: i32, y0: i32, x1: i32, y1: i32, x2: i32, y2: i32, a
             const g: u8 = @intFromFloat(alpha * ac.g + beta * bc.g + gamma * cc.g);
             const b: u8 = @intFromFloat(alpha * ac.b + beta * bc.b + gamma * cc.b);
             const color: Pixel = .{ .r = r, .g = g, .b = b };
-            
+
             img.set(x, y, color);
         }
     }

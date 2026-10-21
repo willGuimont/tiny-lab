@@ -44,7 +44,7 @@ pub const FileType = enum {
     }
 };
 
-pub fn writeImage(writer: *std.Io.Writer, img: anytype) !void {
+pub fn writeImage(comptime I: type, writer: *std.Io.Writer, img: *const I) !void {
     const P = @TypeOf(img.pixels[0]);
     const magic = switch (P) {
         u8 => FileType.P5,
@@ -56,11 +56,17 @@ pub fn writeImage(writer: *std.Io.Writer, img: anytype) !void {
         magic.toString(), img.width, img.height,
     });
 
-    if (P == u8) {
-        try writer.writeAll(img.pixels);
-    } else {
-        for (img.pixels) |pixel| {
-            try writer.writeAll(&.{ pixel.r, pixel.g, pixel.b });
+    for (0..img.height) |row| {
+        const y = img.height - 1 - row;
+        const start = y * img.width;
+        const pixels = img.pixels[start .. start + img.width];
+
+        if (P == u8) {
+            try writer.writeAll(pixels);
+        } else {
+            for (pixels) |pixel| {
+                try writer.writeAll(&.{ pixel.r, pixel.g, pixel.b });
+            }
         }
     }
 }
@@ -74,7 +80,7 @@ test "encode 1x1 RGB PPM" {
     };
     const img = try image.Image.init(1, 1, &pixels);
 
-    try writeImage(&writer, &img);
+    try writeImage(image.Image, &writer, &img);
 
     try std.testing.expectEqualSlices(
         u8,

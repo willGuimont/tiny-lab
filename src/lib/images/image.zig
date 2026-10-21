@@ -15,7 +15,8 @@ pub const Pixel = struct {
 };
 
 pub const Image = ImageOf(Pixel);
-pub const GrayImage = ImageOf(u8);
+pub const ImageGray = ImageOf(u8);
+pub const ImageF32 = ImageOf(f32);
 
 pub fn ImageOf(comptime P: type) type {
     return struct {

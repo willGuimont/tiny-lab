@@ -104,9 +104,9 @@ fn writeHeader(writer: *std.Io.Writer, header: Header) !void {
     try writer.writeByte(descriptor);
 }
 
-fn writeData(comptime P: type, writer: *std.Io.Writer, pixels: []const image.Pixel) !void {
+fn writeData(comptime P: type, writer: *std.Io.Writer, pixels: []const P) !void {
     switch (P) {
-        u8 => writer.writeAll(pixels),
+        u8 => try writer.writeAll(pixels),
         // Write in BGR
         image.Pixel => for (pixels) |pixel| {
             try writer.writeAll(&.{
@@ -120,7 +120,7 @@ fn writeData(comptime P: type, writer: *std.Io.Writer, pixels: []const image.Pix
     }
 }
 
-pub fn write(comptime P: type, writer: *std.Io.Writer, width: u16, height: u16, pixels: []const image.Pixel) !void {
+pub fn write(comptime P: type, writer: *std.Io.Writer, width: u16, height: u16, pixels: []const P) !void {
     if (width == 0 or height == 0)
         return error.InvalidDimensions;
 
@@ -153,7 +153,7 @@ pub fn write(comptime P: type, writer: *std.Io.Writer, width: u16, height: u16, 
             .image_desc = .{
                 .alpha_depth = 8,
                 .right_to_left = false,
-                .top_to_bottom = true,
+                .top_to_bottom = false,
                 .interleaving = .none,
             },
         },
@@ -163,7 +163,7 @@ pub fn write(comptime P: type, writer: *std.Io.Writer, width: u16, height: u16, 
     try writeData(P, writer, pixels);
 }
 
-pub fn writeImage(writer: *std.Io.Writer, img: *const image.Image) !void {
+pub fn writeImage(comptime I: type, writer: *std.Io.Writer, img: *const I) !void {
     if (img.width > 65535 or img.height > 65535)
         return error.InvalidDimensions;
 

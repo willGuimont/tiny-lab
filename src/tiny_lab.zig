@@ -7,6 +7,7 @@ pub const tga = @import("lib/images/tga.zig");
 
 // math
 pub const geometry = @import("lib/math/geometry.zig");
+pub const mathutils = @import("lib/math/mathutils.zig");
 pub const zlm = @import("lib/math/zlm.zig");
 
 // meshes

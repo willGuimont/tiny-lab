@@ -3,11 +3,12 @@ const tiny_lab = @import("tiny_lab");
 const drawing = @import("drawing.zig");
 
 const Image = tiny_lab.image.Image;
+const ImageF32 = tiny_lab.image.ImageF32;
 const Pixel = tiny_lab.image.Pixel;
 const mesh = tiny_lab.mesh;
 const zlm = tiny_lab.zlm.as(f32);
 
-fn project(vertex: zlm.Vec3, mvp: zlm.Mat4, width: usize, height: usize) zlm.Vec2 {
+fn project(vertex: zlm.Vec3, mvp: zlm.Mat4, width: usize, height: usize) zlm.Vec3 {
     const clip = zlm.Vec4.transform(
         vertex.toAffinePosition(),
         mvp,
@@ -19,9 +20,10 @@ fn project(vertex: zlm.Vec3, mvp: zlm.Mat4, width: usize, height: usize) zlm.Vec
     const w: f32 = @floatFromInt(width - 1);
     const h: f32 = @floatFromInt(height - 1);
 
-    return zlm.vec2(
+    return zlm.vec3(
         (ndc.x + 1.0) * 0.5 * w,
-        (1.0 - ndc.y) * 0.5 * h,
+        (ndc.y + 1.0) * 0.5 * h,
+        (ndc.z + 1.0) * 0.5,
     );
 }
 
@@ -46,7 +48,7 @@ pub fn drawWireframe(model: *const mesh.Mesh, mvp: zlm.Mat4, color: Pixel, img: 
     }
 }
 
-pub fn drawRandomColorTriangles(model: *const mesh.Mesh, mvp: zlm.Mat4, img: *Image, rand: std.Random) void {
+pub fn drawRandomColorTriangles(model: *const mesh.Mesh, mvp: zlm.Mat4, img: *Image, depth: *ImageF32, rand: std.Random) void {
     for (model.faces) |face| {
         const vi1, const vi2, const vi3 = face.vertices;
 
@@ -63,6 +65,6 @@ pub fn drawRandomColorTriangles(model: *const mesh.Mesh, mvp: zlm.Mat4, img: *Im
 
         const color: Pixel = .{ .r = rand.int(u8), .g = rand.int(u8), .b = rand.int(u8) };
 
-        drawing.triangleScanline(v1x, v1y, v2x, v2y, v3x, v3y, color, img);
+        drawing.triangleBBoxDepth(v1x, v1y, v1.z, v2x, v2y, v2.z, v3x, v3y, v3.z, color, img, depth);
     }
 }
