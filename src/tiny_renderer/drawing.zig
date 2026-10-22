@@ -3,6 +3,7 @@ const tiny_lab = @import("tiny_lab");
 
 const image = tiny_lab.image;
 const geom = tiny_lab.geometry;
+const zlm = tiny_lab.zlm.as(f32);
 
 const Pixel = image.Pixel;
 const Image = image.Image;
@@ -267,10 +268,23 @@ pub fn triangleScanline(x0: i32, y0: i32, x1: i32, y1: i32, x2: i32, y2: i32, co
 }
 
 pub fn triangleBBox(x0: i32, y0: i32, x1: i32, y1: i32, x2: i32, y2: i32, color: Pixel, img: *Image) void {
-    triangleBBoxDepth(x0, y0, 0, x1, y1, 0, x2, y2, 0, color, img, null);
+    triangleBBoxDepth(
+        zlm.vec3(@floatFromInt(x0), @floatFromInt(y0), 0),
+        zlm.vec3(@floatFromInt(x1), @floatFromInt(y1), 0),
+        zlm.vec3(@floatFromInt(x2), @floatFromInt(y2), 0),
+        color,
+        img,
+        null,
+    );
 }
 
-pub fn triangleBBoxDepth(x0: i32, y0: i32, z0: f32, x1: i32, y1: i32, z1: f32, x2: i32, y2: i32, z2: f32, color: Pixel, img: *Image, depth: ?*ImageF32) void {
+pub fn triangleBBoxDepth(a: zlm.Vec3, b: zlm.Vec3, c: zlm.Vec3, color: Pixel, img: *Image, depth: ?*ImageF32) void {
+    const x0: i32 = @intFromFloat(@round(a.x));
+    const y0: i32 = @intFromFloat(@round(a.y));
+    const x1: i32 = @intFromFloat(@round(b.x));
+    const y1: i32 = @intFromFloat(@round(b.y));
+    const x2: i32 = @intFromFloat(@round(c.x));
+    const y2: i32 = @intFromFloat(@round(c.y));
     const total_area = geom.signedTriangleArea(x0, y0, x1, y1, x2, y2);
     if (total_area < 1) return;
 
@@ -278,7 +292,7 @@ pub fn triangleBBoxDepth(x0: i32, y0: i32, z0: f32, x1: i32, y1: i32, z1: f32, x
     const bbminy = @max(@min(@min(y0, y1), y2), 0);
     const bbmaxx = @min(@max(@max(x0, x1), x2), img.width - 1);
     const bbmaxy = @min(@max(@max(y0, y1), y2), img.height - 1);
-    
+
     if (bbminx > bbmaxx or bbminy > bbmaxy) return;
 
     for (@intCast(bbminx)..@intCast(bbmaxx + 1)) |x| {
@@ -291,7 +305,7 @@ pub fn triangleBBoxDepth(x0: i32, y0: i32, z0: f32, x1: i32, y1: i32, z1: f32, x
             const gamma = geom.signedTriangleArea(xx, yy, x0, y0, x1, y1) / total_area;
             if (alpha < 0 or beta < 0 or gamma < 0) continue; // negative barycentric coordinate => the pixel is outside the triangle
 
-            const z = alpha * z0 + beta * z1 + gamma * z2;
+            const z = alpha * a.z + beta * b.z + gamma * c.z;
             if (depth) |d| {
                 if (d.get(x, y) > z) {
                     d.set(x, y, z);

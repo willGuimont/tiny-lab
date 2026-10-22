@@ -30,10 +30,7 @@ pub const Mesh = struct {
     }
 };
 
-pub fn loadObj(io: std.Io, allocator: std.mem.Allocator, path: []const u8) !Mesh {
-    const file = try std.Io.Dir.cwd().openFile(io, path, .{});
-    defer file.close(io);
-
+pub fn parseObj(allocator: std.mem.Allocator, reader: *std.Io.Reader) !Mesh {
     var positions: std.ArrayList(Vec3) = .empty;
     errdefer positions.deinit(allocator);
 
@@ -45,11 +42,7 @@ pub fn loadObj(io: std.Io, allocator: std.mem.Allocator, path: []const u8) !Mesh
 
     var faces: std.ArrayList(Face) = .empty;
     errdefer faces.deinit(allocator);
-
-    var buffer: [4096]u8 = undefined;
-    var file_reader = file.reader(io, &buffer);
-    const reader = &file_reader.interface;
-
+    
     while (try reader.takeDelimiter('\n')) |line| {
         const trimmed = std.mem.trim(u8, line, " \t\r");
         if (trimmed.len == 0) continue;
@@ -102,4 +95,15 @@ pub fn loadObj(io: std.Io, allocator: std.mem.Allocator, path: []const u8) !Mesh
         .normals = try normals.toOwnedSlice(allocator),
         .faces = try faces.toOwnedSlice(allocator),
     };
+}
+
+pub fn loadObj(io: std.Io, allocator: std.mem.Allocator, path: []const u8) !Mesh {
+    const file = try std.Io.Dir.cwd().openFile(io, path, .{});
+    defer file.close(io);
+
+    var buffer: [4096]u8 = undefined;
+    var file_reader = file.reader(io, &buffer);
+    const reader = &file_reader.interface;
+
+    return parseObj(allocator, reader);
 }

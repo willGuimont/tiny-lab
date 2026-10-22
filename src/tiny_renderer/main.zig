@@ -2,6 +2,7 @@ const std = @import("std");
 const tiny_lab = @import("tiny_lab");
 const drawing = @import("drawing.zig");
 const drawing_3d = @import("drawing_3d.zig");
+const zgl = @import("shaders.zig");
 
 const Image = image.Image;
 const ImageGray = image.ImageGray;
@@ -10,6 +11,11 @@ const Pixel = image.Pixel;
 const image = tiny_lab.image;
 const mesh = tiny_lab.mesh;
 const zlm = tiny_lab.zlm.as(f32);
+
+const OutputType = enum {
+    Netbmp,
+    TGA,
+};
 
 pub fn main(init: std.process.Init) !void {
     const io = init.io;
@@ -42,9 +48,10 @@ pub fn main(init: std.process.Init) !void {
 
     // Wireframe mesh
     const model_mat = zlm.Mat4.createTranslation(zlm.vec3(0, 0, 0)).mul(zlm.Mat4.createAngleAxis(zlm.vec3(0, 1, 0), 0));
-    const view_mat = zlm.Mat4.createTranslationXYZ(0, -0.05, -2.75);
-    // const proj_mat = zlm.Mat4.createPerspective(zlm.toRadians(45.0), width / height, 0.5, 5);
-    const proj_mat = zlm.Mat4.createOrthogonal(-1, 1, -1, 1, 1, 5);
+    const view_mat = zlm.Mat4.createLookAt(zlm.vec3(0, 0, 3), zlm.vec3(0, 0, 0), zlm.vec3(0, 1, 0));
+    // const view_mat = zlm.Mat4.createTranslationXYZ(0, -0.05, -2.75);
+    const proj_mat = zlm.Mat4.createPerspective(zlm.toRadians(45.0), width / height, 0.5, 5);
+    // const proj_mat = zlm.Mat4.createOrthogonal(-1, 1, -1, 1, 1, 5);
     const mvp = model_mat.mul(view_mat.mul(proj_mat));
     drawing_3d.drawRandomColorTriangles(&model, mvp, &img, &depth, rand);
 
@@ -55,8 +62,8 @@ pub fn main(init: std.process.Init) !void {
     // drawing.triangleBBoxColor(500, 100, 1000, 900, 24, 900, Pixel.red, Pixel.green, Pixel.blue, &img);
 
     // Write in image
-    try writeTGA(Image, io, "data/image.tga", img);
-    try writePPM(Image, io, "data/image.ppm", img);
+    try writeImage(OutputType.TGA, Image, io, "data/image.tga", img);
+    try writeImage(OutputType.Netbmp, Image, io, "data/image.ppm", img);
 
     // Remove white background
     for (depth.pixels, 0..) |p, i| {
@@ -64,11 +71,11 @@ pub fn main(init: std.process.Init) !void {
             @round(std.math.clamp(p, 0.0, 1.0) * 255.0),
         ));
     }
-    try writeTGA(ImageGray, io, "data/depth.tga", depth_out);
-    try writePPM(ImageGray, io, "data/depth.ppm", depth_out);
+    try writeImage(OutputType.TGA, ImageGray, io, "data/depth.tga", depth_out);
+    try writeImage(OutputType.Netbmp, ImageGray, io, "data/depth.ppm", depth_out);
 }
 
-fn writeTGA(comptime I: type, io: std.Io, path: []const u8, img: I) !void {
+fn writeImage(comptime T: OutputType, comptime I: type, io: std.Io, path: []const u8, img: I) !void {
     const cwd = std.Io.Dir.cwd();
 
     const file = try cwd.createFile(io, path, .{});
@@ -77,19 +84,10 @@ fn writeTGA(comptime I: type, io: std.Io, path: []const u8, img: I) !void {
     var buffer: [1024]u8 = undefined;
     var file_writer = file.writer(io, &buffer);
 
-    try tiny_lab.tga.writeImage(I, &file_writer.interface, &img);
-    try file_writer.interface.flush();
-}
+    switch (T) {
+        OutputType.Netbmp => try tiny_lab.netbmp.writeImage(I, &file_writer.interface, &img),
+        OutputType.TGA => try tiny_lab.tga.writeImage(I, &file_writer.interface, &img),
+    }
 
-fn writePPM(comptime I: type, io: std.Io, path: []const u8, img: I) !void {
-    const cwd = std.Io.Dir.cwd();
-
-    const file = try cwd.createFile(io, path, .{});
-    defer file.close(io);
-
-    var buffer: [1024]u8 = undefined;
-    var file_writer = file.writer(io, &buffer);
-
-    try tiny_lab.netbmp.writeImage(I, &file_writer.interface, &img);
     try file_writer.interface.flush();
 }

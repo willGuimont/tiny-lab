@@ -56,15 +56,8 @@ pub fn drawRandomColorTriangles(model: *const mesh.Mesh, mvp: zlm.Mat4, img: *Im
         const v2 = project(model.positions[vi2.position - 1], mvp, img.width, img.height);
         const v3 = project(model.positions[vi3.position - 1], mvp, img.width, img.height);
 
-        const v1x: i32 = @intFromFloat(@round(v1.x));
-        const v1y: i32 = @intFromFloat(@round(v1.y));
-        const v2x: i32 = @intFromFloat(@round(v2.x));
-        const v2y: i32 = @intFromFloat(@round(v2.y));
-        const v3x: i32 = @intFromFloat(@round(v3.x));
-        const v3y: i32 = @intFromFloat(@round(v3.y));
-
         const color: Pixel = .{ .r = rand.int(u8), .g = rand.int(u8), .b = rand.int(u8) };
 
-        drawing.triangleBBoxDepth(v1x, v1y, v1.z, v2x, v2y, v2.z, v3x, v3y, v3.z, color, img, depth);
+        drawing.triangleBBoxDepth(v1, v2, v3, color, img, depth);
     }
 }
