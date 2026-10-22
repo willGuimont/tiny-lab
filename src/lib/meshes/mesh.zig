@@ -3,7 +3,7 @@ const zlm = @import("../math/zlm.zig").as(f32);
 
 const Vec3 = zlm.Vec3;
 
-const VertexIndices = struct {
+pub const VertexIndices = struct {
     position: usize,
     texcoord: usize,
     normal: usize,
@@ -42,7 +42,7 @@ pub fn parseObj(allocator: std.mem.Allocator, reader: *std.Io.Reader) !Mesh {
 
     var faces: std.ArrayList(Face) = .empty;
     errdefer faces.deinit(allocator);
-    
+
     while (try reader.takeDelimiter('\n')) |line| {
         const trimmed = std.mem.trim(u8, line, " \t\r");
         if (trimmed.len == 0) continue;

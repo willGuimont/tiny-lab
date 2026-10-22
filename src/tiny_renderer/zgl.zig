@@ -2,21 +2,94 @@ const std = @import("std");
 const tiny_lab = @import("tiny_lab");
 
 const Pixel = tiny_lab.image.Pixel;
+const Image = tiny_lab.image.Image;
+const ImageF32 = tiny_lab.image.ImageF32;
 const mesh = tiny_lab.mesh;
 const zlm = tiny_lab.zlm.as(f32);
 
+// Rendering target
+pub const RenderTarget = struct {
+    const Self = @This();
+
+    image: Image,
+    depth: ImageF32,
+
+    pub fn init(img: Image, depth: ImageF32) !Self {
+        if (img.width != depth.width or img.height != depth.height)
+            return error.InvalidDimensions;
+        return .{
+            .image = img,
+            .depth = depth,
+        };
+    }
+
+    pub fn clear(self: *Self, color: Pixel) void {
+        self.image.fill(color);
+        self.depth.fill(1);
+    }
+};
+
+// Utils
+fn interpolateValue(
+    comptime T: type,
+    a: T,
+    b: T,
+    c: T,
+    w: zlm.Vec3,
+) T {
+    if (T == zlm.Vec2 or T == zlm.Vec3 or T == zlm.Vec4) {
+        return a.scale(w.x)
+            .add(b.scale(w.y))
+            .add(c.scale(w.z));
+    }
+
+    return switch (@typeInfo(T)) {
+        .float => a * @as(T, @floatCast(w.x)) +
+            b * @as(T, @floatCast(w.y)) +
+            c * @as(T, @floatCast(w.z)),
+
+        // Flat interpolation: last vertex is the provoking vertex.
+        else => c,
+    };
+}
+
+pub fn interpolateVaryings(
+    comptime T: type,
+    values: [3]T,
+    weights: zlm.Vec3,
+) T {
+    var result: T = undefined;
+
+    const info = @typeInfo(T).@"struct";
+
+    inline for (info.field_names, info.field_types) |name, FieldType| {
+        @field(result, name) = interpolateValue(
+            FieldType,
+            @field(values[0], name),
+            @field(values[1], name),
+            @field(values[2], name),
+            weights,
+        );
+    }
+
+    return result;
+}
+
 // Shaders
-fn VertexOutput(comptime Varyings: type) type {
+fn VertexOutputOf(comptime Varyings: type) type {
     return struct {
-        clip_position: zlm.Vec4,
+        position: zlm.Vec4,
         varyings: Varyings,
     };
 }
 
-fn FragmentInput(comptime Varyings: type) type {
+fn FragmentInputOf(comptime Varyings: type) type {
     return struct {
-        frag_color: zlm.Vec4,
+        frag_coords: zlm.Vec4,
         front_facing: bool,
+        primitive_id: u32,
+        barycentric: zlm.Vec3,
+
         varyings: Varyings,
     };
 }
@@ -27,45 +100,146 @@ const FragmentOutput = struct {
     discarded: bool = false,
 };
 
-pub const RandomProgram = struct {
+pub const RandomColorShader = struct {
     const Self = @This();
 
     pub const VertexInput = struct {
         position: zlm.Vec3,
-        uv: zlm.Vec2,
     };
 
-    pub const Varyings = struct {
-        uv: zlm.Vec2,
-    };
+    pub const Varyings = struct {};
 
-    pub const VertexOut = VertexOutput(Varyings);
-    pub const FragIn = FragmentInput(Varyings);
+    pub const VertexOutput = VertexOutputOf(Varyings);
+    pub const FragmentInput = FragmentInputOf(Varyings);
 
     // Uniforms
     mvp: zlm.Mat4,
-    color: zlm.Vec4,
+
+    pub fn vertexFromModel(self: *const Self, vi: mesh.VertexIndices, model: *const mesh.Mesh) VertexInput {
+        _ = self;
+        return .{
+            .position = model.positions[vi.position - 1],
+        };
+    }
 
     pub fn vertex(
         self: *const Self,
         input: VertexInput,
-    ) VertexOut {
-        // Compute clip position and varyings.
-        _ = self;
-        _ = input;
-        @panic("Not implemented");
+    ) VertexOutput {
+        return .{
+            .position = input.position.toAffinePosition().transform(self.mvp),
+            .varyings = .{},
+        };
     }
 
     pub fn fragment(
         self: *const Self,
-        input: FragIn,
+        input: FragmentInput,
     ) FragmentOutput {
-        _ = input;
+        _ = self;
+
+        var hash = input.primitive_id +% 0x9e3779b9;
+        hash = (hash ^ (hash >> 16)) *% 0x85ebca6b;
+        hash = (hash ^ (hash >> 13)) *% 0xc2b2ae35;
+        hash ^= hash >> 16;
 
         return .{
-            .color = self.color,
+            .color = zlm.vec4(
+                @as(f32, @floatFromInt(hash & 255)) / 255.0,
+                @as(f32, @floatFromInt((hash >> 8) & 255)) / 255.0,
+                @as(f32, @floatFromInt((hash >> 16) & 255)) / 255.0,
+                1,
+            ),
         };
     }
 };
 
+// Clipping
+fn ClippedPolygonOf(comptime V: type) type {
+    return struct {
+        vertices: [9]V = undefined,
+        len: usize = 0,
 
+        fn append(self: *@This(), vertex: V) void {
+            std.debug.assert(self.len < self.vertices.len);
+            self.vertices[self.len] = vertex;
+            self.len += 1;
+        }
+    };
+}
+
+fn planeDistance(p: zlm.Vec4, plane: usize) f32 {
+    return switch (plane) {
+        0 => p.w + p.x, // left
+        1 => p.w - p.x, // right
+        2 => p.w + p.y, // bottom
+        3 => p.w - p.y, // top
+        4 => p.w + p.z, // near
+        5 => p.w - p.z, // far
+        else => unreachable,
+    };
+}
+
+pub fn clipTriangle(
+    comptime S: type,
+    triangle: [3]S.VertexOutput,
+) ClippedPolygonOf(S.VertexOutput) {
+    const Polygon = ClippedPolygonOf(S.VertexOutput);
+
+    var polygon: Polygon = .{};
+    for (triangle) |vertex| polygon.append(vertex);
+
+    for (0..6) |plane| {
+        if (polygon.len == 0) break;
+
+        var output: Polygon = .{};
+        var a = polygon.vertices[polygon.len - 1];
+        var da = planeDistance(a.position, plane);
+
+        for (polygon.vertices[0..polygon.len]) |b| {
+            const db = planeDistance(b.position, plane);
+            const a_inside = da >= 0;
+            const b_inside = db >= 0;
+
+            if (a_inside != b_inside) {
+                const t = da / (da - db);
+
+                // Reuse the original provoking vertex for flat fields.
+                output.append(.{
+                    .position = a.position.scale(1 - t)
+                        .add(b.position.scale(t)),
+                    .varyings = interpolateVaryings(
+                        S.Varyings,
+                        .{ a.varyings, b.varyings, triangle[2].varyings },
+                        zlm.vec3(1 - t, t, 0),
+                    ),
+                });
+            }
+
+            if (b_inside) output.append(b);
+
+            a = b;
+            da = db;
+        }
+
+        polygon = output;
+    }
+
+    // Surviving vertices must also retain the original flat fields.
+    for (polygon.vertices[0..polygon.len]) |*vertex| {
+        vertex.varyings = interpolateVaryings(
+            S.Varyings,
+            .{ vertex.varyings, vertex.varyings, triangle[2].varyings },
+            zlm.vec3(1, 0, 0),
+        );
+    }
+
+    return polygon;
+}
+
+pub fn perspectiveDivide(clip: zlm.Vec4) zlm.Vec3 {
+    std.debug.assert(clip.w > 0);
+    const inv_w = 1.0 / clip.w;
+
+    return clip.swizzle("xyz").scale(inv_w);
+}

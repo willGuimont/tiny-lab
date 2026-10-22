@@ -2,7 +2,7 @@ const std = @import("std");
 const tiny_lab = @import("tiny_lab");
 const drawing = @import("drawing.zig");
 const drawing_3d = @import("drawing_3d.zig");
-const zgl = @import("shaders.zig");
+const zgl = @import("zgl.zig");
 
 const Image = image.Image;
 const ImageGray = image.ImageGray;
@@ -24,10 +24,10 @@ pub fn main(init: std.process.Init) !void {
     const allocator = init.gpa;
 
     // Random setup
-    var seed: u64 = undefined;
-    io.random(std.mem.asBytes(&seed));
-    var prng = std.Random.DefaultPrng.init(seed);
-    const rand = prng.random();
+    // var seed: u64 = undefined;
+    // io.random(std.mem.asBytes(&seed));
+    // var prng = std.Random.DefaultPrng.init(seed);
+    // const rand = prng.random();
 
     // Load mesh
     var model = try mesh.loadObj(io, allocator, "assets/obj/diablo3_pose/diablo3_pose.obj");
@@ -38,11 +38,11 @@ pub fn main(init: std.process.Init) !void {
     const width = 1024;
     const height = 1024;
     var img_buffer: [width * height]Pixel = undefined;
-    var img = try Image.init(width, height, &img_buffer);
-    img.fill(Pixel.black);
     var depth_buffer: [width * height]f32 = undefined;
-    var depth = try ImageF32.init(width, height, &depth_buffer);
-    depth.fill(1);
+
+    var target = try zgl.RenderTarget.init(try Image.init(width, height, &img_buffer), try ImageF32.init(width, height, &depth_buffer));
+    target.clear(Pixel.black);
+
     var depth_out_buffer: [width * height]u8 = undefined;
     var depth_out = try ImageGray.init(width, height, &depth_out_buffer);
 
@@ -53,7 +53,9 @@ pub fn main(init: std.process.Init) !void {
     const proj_mat = zlm.Mat4.createPerspective(zlm.toRadians(45.0), width / height, 0.5, 5);
     // const proj_mat = zlm.Mat4.createOrthogonal(-1, 1, -1, 1, 1, 5);
     const mvp = model_mat.mul(view_mat.mul(proj_mat));
-    drawing_3d.drawRandomColorTriangles(&model, mvp, &img, &depth, rand);
+    // drawing_3d.drawRandomColorTriangles(&model, mvp, &img, &depth, rand);
+    const shader: zgl.RandomColorShader = .{ .mvp = mvp };
+    drawing_3d.drawMesh(@TypeOf(shader), &shader, &model, &target);
 
     // Triangle
     // drawing.triangleScanline(100, 100, 400, 900, 200, 900, Pixel.green, &img);
@@ -62,11 +64,11 @@ pub fn main(init: std.process.Init) !void {
     // drawing.triangleBBoxColor(500, 100, 1000, 900, 24, 900, Pixel.red, Pixel.green, Pixel.blue, &img);
 
     // Write in image
-    try writeImage(OutputType.TGA, Image, io, "data/image.tga", img);
-    try writeImage(OutputType.Netbmp, Image, io, "data/image.ppm", img);
+    try writeImage(OutputType.TGA, Image, io, "data/image.tga", target.image);
+    try writeImage(OutputType.Netbmp, Image, io, "data/image.ppm", target.image);
 
     // Remove white background
-    for (depth.pixels, 0..) |p, i| {
+    for (target.depth.pixels, 0..) |p, i| {
         depth_out.set_idx(i, @intFromFloat(
             @round(std.math.clamp(p, 0.0, 1.0) * 255.0),
         ));
