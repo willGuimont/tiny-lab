@@ -48,13 +48,22 @@ pub fn main(init: std.process.Init) !void {
 
     // Wireframe mesh
     const model_mat = zlm.Mat4.createTranslation(zlm.vec3(0, 0, 0)).mul(zlm.Mat4.createAngleAxis(zlm.vec3(0, 1, 0), 0));
-    const view_mat = zlm.Mat4.createLookAt(zlm.vec3(0, 0, 3), zlm.vec3(0, 0, 0), zlm.vec3(0, 1, 0));
+    const view_pos = zlm.vec3(0, 0, 3);
+    const view_mat = zlm.Mat4.createLookAt(view_pos, zlm.vec3(0, 0, 0), zlm.vec3(0, 1, 0));
     // const view_mat = zlm.Mat4.createTranslationXYZ(0, -0.05, -2.75);
     const proj_mat = zlm.Mat4.createPerspective(zlm.toRadians(45.0), width / height, 0.5, 5);
     // const proj_mat = zlm.Mat4.createOrthogonal(-1, 1, -1, 1, 1, 5);
     const mvp = model_mat.mul(view_mat.mul(proj_mat));
     // drawing_3d.drawRandomColorTriangles(&model, mvp, &img, &depth, rand);
-    const shader: zgl.RandomColorShader = .{ .mvp = mvp };
+    const shader: zgl.PhongShader = .{
+        .mvp = mvp,
+        .model = model_mat,
+        .object_color = zlm.vec3(1, 0, 0),
+        .light_color = zlm.vec3(1, 1, 1),
+        .light_pos = zlm.vec3(4, 4, 4),
+        .view_pos = view_pos,
+    };
+    // const shader: zgl.RandomColorShader = .{ .mvp = mvp };
     drawing_3d.drawMesh(@TypeOf(shader), &shader, &model, &target);
 
     // Triangle

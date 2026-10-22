@@ -100,60 +100,6 @@ const FragmentOutput = struct {
     discarded: bool = false,
 };
 
-pub const RandomColorShader = struct {
-    const Self = @This();
-
-    pub const VertexInput = struct {
-        position: zlm.Vec3,
-    };
-
-    pub const Varyings = struct {};
-
-    pub const VertexOutput = VertexOutputOf(Varyings);
-    pub const FragmentInput = FragmentInputOf(Varyings);
-
-    // Uniforms
-    mvp: zlm.Mat4,
-
-    pub fn vertexFromModel(self: *const Self, vi: mesh.VertexIndices, model: *const mesh.Mesh) VertexInput {
-        _ = self;
-        return .{
-            .position = model.positions[vi.position - 1],
-        };
-    }
-
-    pub fn vertex(
-        self: *const Self,
-        input: VertexInput,
-    ) VertexOutput {
-        return .{
-            .position = input.position.toAffinePosition().transform(self.mvp),
-            .varyings = .{},
-        };
-    }
-
-    pub fn fragment(
-        self: *const Self,
-        input: FragmentInput,
-    ) FragmentOutput {
-        _ = self;
-
-        var hash = input.primitive_id +% 0x9e3779b9;
-        hash = (hash ^ (hash >> 16)) *% 0x85ebca6b;
-        hash = (hash ^ (hash >> 13)) *% 0xc2b2ae35;
-        hash ^= hash >> 16;
-
-        return .{
-            .color = zlm.vec4(
-                @as(f32, @floatFromInt(hash & 255)) / 255.0,
-                @as(f32, @floatFromInt((hash >> 8) & 255)) / 255.0,
-                @as(f32, @floatFromInt((hash >> 16) & 255)) / 255.0,
-                1,
-            ),
-        };
-    }
-};
-
 // Clipping
 fn ClippedPolygonOf(comptime V: type) type {
     return struct {
@@ -243,3 +189,142 @@ pub fn perspectiveDivide(clip: zlm.Vec4) zlm.Vec3 {
 
     return clip.swizzle("xyz").scale(inv_w);
 }
+
+// Shaders impl
+pub const RandomColorShader = struct {
+    const Self = @This();
+
+    pub const VertexInput = struct {
+        position: zlm.Vec3,
+    };
+
+    pub const Varyings = struct {};
+
+    pub const VertexOutput = VertexOutputOf(Varyings);
+    pub const FragmentInput = FragmentInputOf(Varyings);
+
+    // Uniforms
+    mvp: zlm.Mat4,
+
+    pub fn vertexFromModel(self: *const Self, vi: mesh.VertexIndices, model: *const mesh.Mesh) VertexInput {
+        _ = self;
+        return .{
+            .position = model.positions[vi.position - 1],
+        };
+    }
+
+    pub fn vertex(
+        self: *const Self,
+        input: VertexInput,
+    ) VertexOutput {
+        return .{
+            .position = input.position.toAffinePosition().transform(self.mvp),
+            .varyings = .{},
+        };
+    }
+
+    pub fn fragment(
+        self: *const Self,
+        input: FragmentInput,
+    ) FragmentOutput {
+        _ = self;
+        if (!input.front_facing) return .{ .discarded = true };
+
+        var hash = input.primitive_id +% 0x9e3779b9;
+        hash = (hash ^ (hash >> 16)) *% 0x85ebca6b;
+        hash = (hash ^ (hash >> 13)) *% 0xc2b2ae35;
+        hash ^= hash >> 16;
+
+        return .{
+            .color = zlm.vec4(
+                @as(f32, @floatFromInt(hash & 255)) / 255.0,
+                @as(f32, @floatFromInt((hash >> 8) & 255)) / 255.0,
+                @as(f32, @floatFromInt((hash >> 16) & 255)) / 255.0,
+                1,
+            ),
+        };
+    }
+};
+
+pub const PhongShader = struct {
+    const Self = @This();
+
+    pub const VertexInput = struct {
+        position: zlm.Vec3,
+        normal: zlm.Vec3,
+    };
+
+    pub const Varyings = struct {
+        position: zlm.Vec3,
+        normal: zlm.Vec3,
+    };
+
+    pub const VertexOutput = VertexOutputOf(Varyings);
+    pub const FragmentInput = FragmentInputOf(Varyings);
+
+    // Uniforms
+    mvp: zlm.Mat4,
+    model: zlm.Mat4,
+    object_color: zlm.Vec3,
+    light_color: zlm.Vec3,
+    light_pos: zlm.Vec3,
+    view_pos: zlm.Vec3,
+
+    pub fn vertexFromModel(self: *const Self, vi: mesh.VertexIndices, model: *const mesh.Mesh) VertexInput {
+        _ = self;
+        return .{
+            .position = model.positions[vi.position - 1],
+            .normal = model.normals[vi.normal - 1],
+        };
+    }
+
+    pub fn vertex(
+        self: *const Self,
+        input: VertexInput,
+    ) VertexOutput {
+        const normal = input.normal;
+        const normal_matrix = self.model.invert().?.transpose();
+        const world_normal = normal.transformDirection(normal_matrix).normalize();
+        const position = input.position.toAffinePosition().transform(self.mvp);
+        return .{
+            .position = position,
+            .varyings = .{
+                .normal = world_normal,
+                .position = input.position.transformPosition(self.model),
+            },
+        };
+    }
+
+    fn reflect(i: zlm.Vec3, n: zlm.Vec3) zlm.Vec3 {
+        return i.sub(n.scale(2.0 * n.dot(i)));
+    }
+
+    pub fn fragment(
+        self: *const Self,
+        input: FragmentInput,
+    ) FragmentOutput {
+        const ambient_str: f32 = 0.1;
+        const ambient = self.light_color.scale(ambient_str);
+
+        const norm = input.varyings.normal.normalize();
+        const light_dir = self.light_pos.sub(input.varyings.position).normalize();
+
+        const diff = @max(norm.dot(light_dir), 0);
+        const diffuse = self.light_color.scale(diff);
+
+        const spec_str: f32 = 0.5;
+        const view_dir = self.view_pos.sub(input.varyings.position).normalize();
+        const reflected_dir = reflect(light_dir.neg(), norm);
+
+        const spec: f32 = if (diff > 0)
+            std.math.pow(f32, @max(view_dir.dot(reflected_dir), 0), 32.0)
+        else
+            0;
+        const specular = self.light_color.scale(spec_str * spec);
+        const color = ambient.add(diffuse).mul(self.object_color).add(specular);
+
+        return .{
+            .color = color.swizzle("xyz1"),
+        };
+    }
+};
