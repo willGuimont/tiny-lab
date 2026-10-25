@@ -37,14 +37,17 @@ pub fn main(init: std.process.Init) !void {
     // Image
     const width = 1024;
     const height = 1024;
-    var img_buffer: [width * height]Pixel = undefined;
-    var depth_buffer: [width * height]f32 = undefined;
+    const img_buffer = try allocator.alloc(Pixel, width * height);
+    defer allocator.free(img_buffer);
+    const depth_buffer = try allocator.alloc(f32, width * height);
+    defer allocator.free(depth_buffer);
 
-    var target = try zgl.RenderTarget.init(try Image.init(width, height, &img_buffer), try ImageF32.init(width, height, &depth_buffer));
+    var target = try zgl.RenderTarget.init(try Image.init(width, height, img_buffer), try ImageF32.init(width, height, depth_buffer));
     target.clear(Pixel.black);
 
-    var depth_out_buffer: [width * height]u8 = undefined;
-    var depth_out = try ImageGray.init(width, height, &depth_out_buffer);
+    const depth_out_buffer = try allocator.alloc(u8, width * height);
+    defer allocator.free(depth_out_buffer);
+    var depth_out = try ImageGray.init(width, height, depth_out_buffer);
 
     // Wireframe mesh
     const model_mat = zlm.Mat4.createTranslation(zlm.vec3(0, 0, 0)).mul(zlm.Mat4.createAngleAxis(zlm.vec3(0, 1, 0), 0));
@@ -73,6 +76,7 @@ pub fn main(init: std.process.Init) !void {
     // drawing.triangleBBoxColor(500, 100, 1000, 900, 24, 900, Pixel.red, Pixel.green, Pixel.blue, &img);
 
     // Write in image
+    try std.Io.Dir.cwd().createDirPath(io, "data");
     try writeImage(OutputType.TGA, Image, io, "data/image.tga", target.image);
     try writeImage(OutputType.Netbmp, Image, io, "data/image.ppm", target.image);
 

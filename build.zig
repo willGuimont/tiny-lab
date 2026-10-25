@@ -4,7 +4,7 @@ const projects = [_][]const u8{
     "tiny_renderer",
 };
 
-pub fn build(b: *std.Build) void {
+pub fn build(b: *std.Build) !void {
     const target = b.standardTargetOptions(.{});
     const optimize = b.standardOptimizeOption(.{});
     const shared = b.addModule("tiny_lab", .{
@@ -17,28 +17,69 @@ pub fn build(b: *std.Build) void {
     const shared_tests = b.addRunArtifact(b.addTest(.{ .root_module = shared }));
     test_step.dependOn(&shared_tests.step);
 
+    const raylib_dep = b.dependency("raylib_zig", .{
+        .target = target,
+        .optimize = optimize,
+    });
+    const raylib = raylib_dep.module("raylib");
+    const raygui = raylib_dep.module("raygui");
+    const raylib_artifact = raylib_dep.artifact("raylib");
+
     for (projects) |name| {
-        const exe = b.addExecutable(.{
-            .name = name,
-            .root_module = b.createModule(.{
-                .root_source_file = b.path(b.fmt("src/{s}/main.zig", .{name})),
-                .target = target,
-                .optimize = optimize,
-                .imports = &.{.{ .name = "tiny_lab", .module = shared }},
-            }),
+        const root_module = b.createModule(.{
+            .root_source_file = b.path(b.fmt("src/{s}/main.zig", .{name})),
+            .target = target,
+            .optimize = optimize,
+            .imports = &.{.{ .name = "tiny_lab", .module = shared }},
         });
-        const install = b.addInstallArtifact(exe, .{});
-        b.getInstallStep().dependOn(&install.step);
-        b.step(name, b.fmt("Build and install {s}", .{name})).dependOn(&install.step);
+        root_module.linkLibrary(raylib_artifact);
+        root_module.addImport("raylib", raylib);
+        root_module.addImport("raygui", raygui);
 
-        const run = b.addRunArtifact(exe);
-        run.addPassthruArgs();
-        b.step(b.fmt("run-{s}", .{name}), b.fmt("Run {s}", .{name})).dependOn(&run.step);
+        if (target.result.os.tag == .emscripten) {
+            const emsdk = try b.dependencyLazy("emsdk", .{});
+            const wasm = b.addLibrary(.{
+                .name = b.fmt("{s}.html", .{name}),
+                .root_module = root_module,
+            });
+            const emcc = b.addRunFile(emsdk.path("upstream/emscripten/emcc.py"));
+            switch (optimize) {
+                .Debug => emcc.addArg("-O0"),
+                .ReleaseSafe, .ReleaseFast => emcc.addArg("-O3"),
+                .ReleaseSmall => emcc.addArg("-Oz"),
+            }
+            emcc.addArg("-sUSE_GLFW=3");
+            emcc.addArg("-sFORCE_FILESYSTEM=1");
+            emcc.addArg("--preload-file");
+            emcc.addArg("assets@assets");
+            emcc.addArtifactArg(raylib_artifact);
+            emcc.addArtifactArg(wasm);
+            emcc.addArg("-o");
+            const output = emcc.addOutputFileArg(wasm.name);
+            const install_web = b.addInstallDirectory(.{
+                .source_dir = output.dirname(),
+                .install_dir = .{ .custom = "web" },
+                .install_subdir = "",
+            });
+            install_web.step.dependOn(&emcc.step);
+            b.getInstallStep().dependOn(&install_web.step);
 
-        const tests = b.addRunArtifact(b.addTest(.{ .root_module = exe.root_module }));
-        const project_test_step = b.step(b.fmt("test-{s}", .{name}), b.fmt("Test {s} and the shared library", .{name}));
-        project_test_step.dependOn(&tests.step);
-        project_test_step.dependOn(&shared_tests.step);
-        test_step.dependOn(&tests.step);
+            b.step(name, b.fmt("Build {s} for web", .{name})).dependOn(&install_web.step);
+        } else {
+            const exe = b.addExecutable(.{ .name = name, .root_module = root_module });
+            const install = b.addInstallArtifact(exe, .{});
+            b.getInstallStep().dependOn(&install.step);
+            b.step(name, b.fmt("Build and install {s}", .{name})).dependOn(&install.step);
+
+            const run = b.addRunArtifact(exe);
+            run.addPassthruArgs();
+            b.step(b.fmt("run-{s}", .{name}), b.fmt("Run {s}", .{name})).dependOn(&run.step);
+
+            const tests = b.addRunArtifact(b.addTest(.{ .root_module = root_module }));
+            const project_test_step = b.step(b.fmt("test-{s}", .{name}), b.fmt("Test {s} and the shared library", .{name}));
+            project_test_step.dependOn(&tests.step);
+            project_test_step.dependOn(&shared_tests.step);
+            test_step.dependOn(&tests.step);
+        }
     }
 }
