@@ -54,7 +54,7 @@ pub fn main(init: std.process.Init) !void {
     var timings: RenderTimings = .{};
 
     // Setup rendering
-    const theta: f32 = 0;
+    var theta: f32 = 0;
     var model_mat = zlm.Mat4.identity;
     const view_pos = zlm.vec3(0, 0, 3);
     const view_mat = zlm.Mat4.createLookAt(view_pos, zlm.vec3(0, 0, 0), zlm.vec3(0, 1, 0));
@@ -85,7 +85,7 @@ pub fn main(init: std.process.Init) !void {
 
     while (!rl.windowShouldClose()) {
         // Update mat
-        // theta += 1 * rl.getFrameTime();
+        theta += 1 * rl.getFrameTime();
         shader.model = zlm.Mat4.createAngleAxis(zlm.vec3(0, 1, 0), theta);
         shader.mvp = shader.model.mul(vp_mat);
         shader.normal_matrix = shader.model.invert().?.transpose();
