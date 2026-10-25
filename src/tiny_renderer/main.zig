@@ -4,6 +4,8 @@ const drawing = @import("drawing.zig");
 const drawing_3d = @import("drawing_3d.zig");
 const zgl = @import("zgl.zig");
 
+const rl = @import("raylib");
+
 const Image = image.Image;
 const ImageGray = image.ImageGray;
 const ImageF32 = image.ImageF32;
@@ -18,25 +20,17 @@ const OutputType = enum {
 };
 
 pub fn main(init: std.process.Init) !void {
-    const io = init.io;
-
     // Allocator
     const allocator = init.gpa;
 
-    // Random setup
-    // var seed: u64 = undefined;
-    // io.random(std.mem.asBytes(&seed));
-    // var prng = std.Random.DefaultPrng.init(seed);
-    // const rand = prng.random();
-
     // Load mesh
-    var model = try mesh.loadObj(io, allocator, "assets/obj/diablo3_pose/diablo3_pose.obj");
-    // var model = try mesh.loadObj(io, allocator, "assets/obj/african_head/african_head.obj");
+    var model = try mesh.loadObj(init.io, allocator, "assets/obj/diablo3_pose/diablo3_pose.obj");
+    // var model = try mesh.loadObj(init.io, allocator, "assets/obj/african_head/african_head.obj");
     defer model.deinit(allocator);
 
     // Image
-    const width = 1024;
-    const height = 1024;
+    const width = 512;
+    const height = 512;
     const img_buffer = try allocator.alloc(Pixel, width * height);
     defer allocator.free(img_buffer);
     const depth_buffer = try allocator.alloc(f32, width * height);
@@ -49,36 +43,81 @@ pub fn main(init: std.process.Init) !void {
     defer allocator.free(depth_out_buffer);
     var depth_out = try ImageGray.init(width, height, depth_out_buffer);
 
-    // Wireframe mesh
-    const model_mat = zlm.Mat4.createTranslation(zlm.vec3(0, 0, 0)).mul(zlm.Mat4.createAngleAxis(zlm.vec3(0, 1, 0), 0));
+    // Raylib
+    const screen_width = width * 2;
+    const screen_height = height * 2;
+    rl.initWindow(screen_width, screen_height, "tiny_renderer");
+    defer rl.closeWindow();
+    rl.setTargetFPS(60);
+
+    // Setup rendering
+    var theta: f32 = 0;
+    var model_mat = zlm.Mat4.identity;
     const view_pos = zlm.vec3(0, 0, 3);
     const view_mat = zlm.Mat4.createLookAt(view_pos, zlm.vec3(0, 0, 0), zlm.vec3(0, 1, 0));
-    // const view_mat = zlm.Mat4.createTranslationXYZ(0, -0.05, -2.75);
     const proj_mat = zlm.Mat4.createPerspective(zlm.toRadians(45.0), width / height, 0.5, 5);
-    // const proj_mat = zlm.Mat4.createOrthogonal(-1, 1, -1, 1, 1, 5);
-    const mvp = model_mat.mul(view_mat.mul(proj_mat));
-    // drawing_3d.drawRandomColorTriangles(&model, mvp, &img, &depth, rand);
-    const shader: zgl.PhongShader = .{
-        .mvp = mvp,
+    const vp_mat = view_mat.mul(proj_mat);
+    const mvp_mat = model_mat.mul(vp_mat);
+    // var shader: zgl.RandomColorShader = .{ .mvp = mvp };
+    var shader: zgl.PhongShader = .{
+        .mvp = mvp_mat,
         .model = model_mat,
+        .normal_matrix = model_mat.invert().?.transpose(),
         .object_color = zlm.vec3(1, 0, 0),
         .light_color = zlm.vec3(1, 1, 1),
         .light_pos = zlm.vec3(4, 4, 4),
         .view_pos = view_pos,
     };
-    // const shader: zgl.RandomColorShader = .{ .mvp = mvp };
-    drawing_3d.drawMesh(@TypeOf(shader), &shader, &model, &target);
 
-    // Triangle
-    // drawing.triangleScanline(100, 100, 400, 900, 200, 900, Pixel.green, &img);
-    // drawing.triangleBBox(500, 100, 800, 900, 400, 900, Pixel.green, &img);
-    // drawing.triangleBBoxGrayscale(500, 100, 1000, 900, 24, 900, 0, 255, 127, &img);
-    // drawing.triangleBBoxColor(500, 100, 1000, 900, 24, 900, Pixel.red, Pixel.green, Pixel.blue, &img);
+    const texture = try rl.loadTextureFromImage(.{
+        .data = @ptrCast(target.image.pixels.ptr),
+        .width = @intCast(target.image.width),
+        .height = @intCast(target.image.height),
+        .mipmaps = 1,
+        .format = .uncompressed_r8g8b8a8,
+    });
+    defer rl.unloadTexture(texture);
+
+    while (!rl.windowShouldClose()) {
+        // Update mat
+        theta += 0.01;
+        shader.model = zlm.Mat4.createAngleAxis(zlm.vec3(0, 1, 0), theta);
+        shader.mvp = shader.model.mul(vp_mat);
+        shader.normal_matrix = model_mat.invert().?.transpose();
+
+        // Draw mesh
+        target.clear(Pixel.black);
+        drawing_3d.drawMesh(@TypeOf(shader), &shader, &model, &target);
+        rl.updateTexture(texture, @ptrCast(target.image.pixels.ptr));
+
+        // Raylib
+        rl.beginDrawing();
+        rl.drawTexturePro(
+            texture,
+            .{
+                .x = 0,
+                .y = @floatFromInt(height),
+                .width = @floatFromInt(width),
+                .height = -@as(f32, @floatFromInt(height)),
+            },
+            .{
+                .x = 0,
+                .y = 0,
+                .width = @floatFromInt(screen_width),
+                .height = @floatFromInt(screen_height),
+            },
+            .{ .x = 0, .y = 0 },
+            0,
+            .white,
+        );
+        rl.drawFPS(0, 0);
+        rl.endDrawing();
+    }
 
     // Write in image
-    try std.Io.Dir.cwd().createDirPath(io, "data");
-    try writeImage(OutputType.TGA, Image, io, "data/image.tga", target.image);
-    try writeImage(OutputType.Netbmp, Image, io, "data/image.ppm", target.image);
+    try std.Io.Dir.cwd().createDirPath(init.io, "data");
+    try writeImage(OutputType.TGA, Image, init.io, "data/image.tga", target.image);
+    try writeImage(OutputType.Netbmp, Image, init.io, "data/image.ppm", target.image);
 
     // Remove white background
     for (target.depth.pixels, 0..) |p, i| {
@@ -86,8 +125,8 @@ pub fn main(init: std.process.Init) !void {
             @round(std.math.clamp(p, 0.0, 1.0) * 255.0),
         ));
     }
-    try writeImage(OutputType.TGA, ImageGray, io, "data/depth.tga", depth_out);
-    try writeImage(OutputType.Netbmp, ImageGray, io, "data/depth.ppm", depth_out);
+    try writeImage(OutputType.TGA, ImageGray, init.io, "data/depth.tga", depth_out);
+    try writeImage(OutputType.Netbmp, ImageGray, init.io, "data/depth.ppm", depth_out);
 }
 
 fn writeImage(comptime T: OutputType, comptime I: type, io: std.Io, path: []const u8, img: I) !void {

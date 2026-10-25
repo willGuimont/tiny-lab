@@ -206,10 +206,11 @@ fn rasterizeTriangle(
                 continue;
             }
 
+            const inv_positive_area = 1 / positive_area;
             const weights = zlm.vec3(
-                e0 / positive_area,
-                e1 / positive_area,
-                e2 / positive_area,
+                e0 * inv_positive_area,
+                e1 * inv_positive_area,
+                e2 * inv_positive_area,
             );
 
             // Depth uses screen-space weights.
@@ -224,10 +225,11 @@ fn rasterizeTriangle(
                 weights.z * reciprocal_w[2];
 
             // Varyings use perspective-correct weights.
+            const w = 1 / inv_w;
             const corrected = zlm.vec3(
-                weights.x * reciprocal_w[0] / inv_w,
-                weights.y * reciprocal_w[1] / inv_w,
-                weights.z * reciprocal_w[2] / inv_w,
+                weights.x * reciprocal_w[0] * w,
+                weights.y * reciprocal_w[1] * w,
+                weights.z * reciprocal_w[2] * w,
             );
 
             const input: S.FragmentInput = .{

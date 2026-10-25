@@ -202,6 +202,7 @@ pub const RandomColorShader = struct {
 
     pub const VertexOutput = VertexOutputOf(Varyings);
     pub const FragmentInput = FragmentInputOf(Varyings);
+    pub const cull_back_faces = true;
 
     // Uniforms
     mvp: zlm.Mat4,
@@ -228,8 +229,6 @@ pub const RandomColorShader = struct {
         input: FragmentInput,
     ) FragmentOutput {
         _ = self;
-        if (!input.front_facing) return .{ .discarded = true };
-
         var hash = input.primitive_id +% 0x9e3779b9;
         hash = (hash ^ (hash >> 16)) *% 0x85ebca6b;
         hash = (hash ^ (hash >> 13)) *% 0xc2b2ae35;
@@ -261,10 +260,12 @@ pub const PhongShader = struct {
 
     pub const VertexOutput = VertexOutputOf(Varyings);
     pub const FragmentInput = FragmentInputOf(Varyings);
+    pub const cull_back_faces = true;
 
     // Uniforms
     mvp: zlm.Mat4,
     model: zlm.Mat4,
+    normal_matrix: zlm.Mat4,
     object_color: zlm.Vec3,
     light_color: zlm.Vec3,
     light_pos: zlm.Vec3,
@@ -283,8 +284,7 @@ pub const PhongShader = struct {
         input: VertexInput,
     ) VertexOutput {
         const normal = input.normal;
-        const normal_matrix = self.model.invert().?.transpose();
-        const world_normal = normal.transformDirection(normal_matrix).normalize();
+        const world_normal = normal.transformDirection(self.normal_matrix).normalize();
         const position = input.position.toAffinePosition().transform(self.mvp);
         return .{
             .position = position,
