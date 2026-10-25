@@ -10,7 +10,7 @@ pub const VertexIndices = struct {
 };
 
 const Face = struct {
-    vertices: [3]VertexIndices,
+    vertices: [3]usize,
 };
 
 pub const Mesh = struct {
@@ -19,12 +19,14 @@ pub const Mesh = struct {
     positions: []Vec3,
     textcoords: []Vec3,
     normals: []Vec3,
+    vertices: []VertexIndices,
     faces: []Face,
 
     pub fn deinit(self: *Self, allocator: std.mem.Allocator) void {
         allocator.free(self.positions);
         allocator.free(self.textcoords);
         allocator.free(self.normals);
+        allocator.free(self.vertices);
         allocator.free(self.faces);
         self.* = undefined;
     }
@@ -39,6 +41,12 @@ pub fn parseObj(allocator: std.mem.Allocator, reader: *std.Io.Reader) !Mesh {
 
     var normals: std.ArrayList(Vec3) = .empty;
     errdefer normals.deinit(allocator);
+
+    var vertices: std.ArrayList(VertexIndices) = .empty;
+    errdefer vertices.deinit(allocator);
+
+    var vertex_ids = std.AutoHashMap(VertexIndices, usize).init(allocator);
+    defer vertex_ids.deinit();
 
     var faces: std.ArrayList(Face) = .empty;
     errdefer faces.deinit(allocator);
@@ -81,19 +89,47 @@ pub fn parseObj(allocator: std.mem.Allocator, reader: *std.Io.Reader) !Mesh {
                 const ti = try std.fmt.parseInt(usize, face_iter.next().?, 10);
                 const ni = try std.fmt.parseInt(usize, face_iter.next().?, 10);
 
-                face.vertices[i].position = vi;
-                face.vertices[i].texcoord = ti;
-                face.vertices[i].normal = ni;
+                if (vi == 0 or ti == 0 or ni == 0)
+                    return error.InvalidObjIndex;
+
+                // To zero-indexed
+                const indices: VertexIndices = .{
+                    .position = vi - 1,
+                    .texcoord = ti - 1,
+                    .normal = ni - 1,
+                };
+                const entry = try vertex_ids.getOrPut(indices);
+                if (!entry.found_existing) {
+                    entry.value_ptr.* = vertices.items.len;
+                    try vertices.append(allocator, indices);
+                }
+                face.vertices[i] = entry.value_ptr.*;
             }
             try faces.append(allocator, face);
         }
     }
 
+    const positions_owned = try positions.toOwnedSlice(allocator);
+    errdefer allocator.free(positions_owned);
+
+    const textcoords_owned = try textcoords.toOwnedSlice(allocator);
+    errdefer allocator.free(textcoords_owned);
+
+    const normals_owned = try normals.toOwnedSlice(allocator);
+    errdefer allocator.free(normals_owned);
+
+    const vertices_owned = try vertices.toOwnedSlice(allocator);
+    errdefer allocator.free(vertices_owned);
+
+    const faces_owned = try faces.toOwnedSlice(allocator);
+    errdefer allocator.free(faces_owned);
+
     return Mesh{
-        .positions = try positions.toOwnedSlice(allocator),
-        .textcoords = try textcoords.toOwnedSlice(allocator),
-        .normals = try normals.toOwnedSlice(allocator),
-        .faces = try faces.toOwnedSlice(allocator),
+        .positions = positions_owned,
+        .textcoords = textcoords_owned,
+        .normals = normals_owned,
+        .vertices = vertices_owned,
+        .faces = faces_owned,
     };
 }
 
@@ -106,4 +142,55 @@ pub fn loadObj(io: std.Io, allocator: std.mem.Allocator, path: []const u8) !Mesh
     const reader = &file_reader.interface;
 
     return parseObj(allocator, reader);
+}
+
+test "OBJ deduplicates complete vertex tuples" {
+    var reader: std.Io.Reader = .fixed(
+        \\v 0 0 0
+        \\vt 0 0 0
+        \\vt 1 0 0
+        \\vn 0 0 1
+        \\vn 0 1 0
+        \\f 1/1/1 1/2/1 1/1/2
+        \\f 1/1/2 1/1/1 1/2/1
+        \\
+    );
+
+    var model = try parseObj(std.testing.allocator, &reader);
+    defer model.deinit(std.testing.allocator);
+
+    try std.testing.expectEqual(@as(usize, 3), model.vertices.len);
+    try std.testing.expectEqual(@as(usize, 2), model.faces.len);
+
+    try std.testing.expectEqualSlices(
+        usize,
+        &.{ 0, 1, 2 },
+        &model.faces[0].vertices,
+    );
+    try std.testing.expectEqualSlices(
+        usize,
+        &.{ 2, 0, 1 },
+        &model.faces[1].vertices,
+    );
+
+    const expected = [_]VertexIndices{
+        .{ .position = 0, .texcoord = 0, .normal = 0 },
+        .{ .position = 0, .texcoord = 1, .normal = 0 },
+        .{ .position = 0, .texcoord = 0, .normal = 1 },
+    };
+    try std.testing.expectEqualDeep(expected, model.vertices[0..3].*);
+}
+
+test "OBJ rejects zero indices" {
+    inline for (.{
+        "f 0/1/1 1/1/1 1/1/1\n",
+        "f 1/0/1 1/1/1 1/1/1\n",
+        "f 1/1/0 1/1/1 1/1/1\n",
+    }) |source| {
+        var reader: std.Io.Reader = .fixed(source);
+        try std.testing.expectError(
+            error.InvalidObjIndex,
+            parseObj(std.testing.allocator, &reader),
+        );
+    }
 }

@@ -132,10 +132,25 @@ pub fn clipTriangle(
 ) ClippedPolygonOf(S.VertexOutput) {
     const Polygon = ClippedPolygonOf(S.VertexOutput);
 
+    const fully_inside = inside: {
+        for (triangle) |vertex| {
+            const p = vertex.position;
+            if (!(p.x >= -p.w and p.x <= p.w and
+                p.y >= -p.w and p.y <= p.w and
+                p.z >= -p.w and p.z <= p.w))
+            {
+                break :inside false;
+            }
+        }
+        break :inside true;
+    };
+
     var polygon: Polygon = .{};
     for (triangle) |vertex| polygon.append(vertex);
 
-    for (0..6) |plane| {
+    // Fast path if all points are inside
+    const plane_count: usize = if (fully_inside) 0 else 6;
+    for (0..plane_count) |plane| {
         if (polygon.len == 0) break;
 
         var output: Polygon = .{};
@@ -211,7 +226,7 @@ pub const RandomColorShader = struct {
     pub fn vertexFromModel(self: *const Self, vi: mesh.VertexIndices, model: *const mesh.Mesh) VertexInput {
         _ = self;
         return .{
-            .position = model.positions[vi.position - 1],
+            .position = model.positions[vi.position],
         };
     }
 
@@ -276,8 +291,8 @@ pub const PhongShader = struct {
     pub fn vertexFromModel(self: *const Self, vi: mesh.VertexIndices, model: *const mesh.Mesh) VertexInput {
         _ = self;
         return .{
-            .position = model.positions[vi.position - 1],
-            .normal = model.normals[vi.normal - 1],
+            .position = model.positions[vi.position],
+            .normal = model.normals[vi.normal],
         };
     }
 
@@ -317,7 +332,7 @@ pub const PhongShader = struct {
         const spec_str: f32 = 0.5;
         const view_dir = self.view_pos.sub(input.varyings.position).normalize();
         const reflected_dir = reflect(light_dir.neg(), norm);
-        
+
         var spec: f32 = undefined;
         if (diff > 0) {
             // Same as:

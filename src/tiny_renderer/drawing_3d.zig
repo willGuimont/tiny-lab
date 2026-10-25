@@ -31,11 +31,13 @@ fn project(vertex: zlm.Vec3, mvp: zlm.Mat4, width: usize, height: usize) zlm.Vec
 
 pub fn drawWireframe(model: *const mesh.Mesh, mvp: zlm.Mat4, color: Pixel, img: *Image) void {
     for (model.faces) |face| {
-        const vi1, const vi2, const vi3 = face.vertices;
+        const vi1 = model.vertices[face.vertices[0]];
+        const vi2 = model.vertices[face.vertices[1]];
+        const vi3 = model.vertices[face.vertices[2]];
 
-        const v1 = project(model.positions[vi1.position - 1], mvp, img.width, img.height);
-        const v2 = project(model.positions[vi2.position - 1], mvp, img.width, img.height);
-        const v3 = project(model.positions[vi3.position - 1], mvp, img.width, img.height);
+        const v1 = project(model.positions[vi1.position], mvp, img.width, img.height);
+        const v2 = project(model.positions[vi2.position], mvp, img.width, img.height);
+        const v3 = project(model.positions[vi3.position], mvp, img.width, img.height);
 
         const v1x: i32 = @intFromFloat(@round(v1.x));
         const v1y: i32 = @intFromFloat(@round(v1.y));
@@ -52,11 +54,13 @@ pub fn drawWireframe(model: *const mesh.Mesh, mvp: zlm.Mat4, color: Pixel, img: 
 
 pub fn drawRandomColorTriangles(model: *const mesh.Mesh, mvp: zlm.Mat4, img: *Image, depth: *ImageF32, rand: std.Random) void {
     for (model.faces) |face| {
-        const vi1, const vi2, const vi3 = face.vertices;
+        const vi1 = model.vertices[face.vertices[0]];
+        const vi2 = model.vertices[face.vertices[1]];
+        const vi3 = model.vertices[face.vertices[2]];
 
-        const v1 = project(model.positions[vi1.position - 1], mvp, img.width, img.height);
-        const v2 = project(model.positions[vi2.position - 1], mvp, img.width, img.height);
-        const v3 = project(model.positions[vi3.position - 1], mvp, img.width, img.height);
+        const v1 = project(model.positions[vi1.position], mvp, img.width, img.height);
+        const v2 = project(model.positions[vi2.position], mvp, img.width, img.height);
+        const v3 = project(model.positions[vi3.position], mvp, img.width, img.height);
 
         const color: Pixel = .{ .r = rand.int(u8), .g = rand.int(u8), .b = rand.int(u8) };
 
@@ -64,13 +68,19 @@ pub fn drawRandomColorTriangles(model: *const mesh.Mesh, mvp: zlm.Mat4, img: *Im
     }
 }
 
-pub fn drawMesh(comptime S: type, shader: *const S, model: *const mesh.Mesh, target: *zgl.RenderTarget) void {
+pub fn drawMesh(comptime S: type, shader: *const S, model: *const mesh.Mesh, target: *zgl.RenderTarget, outputs: []S.VertexOutput) void {
+    std.debug.assert(outputs.len == model.vertices.len);
+
+    for (model.vertices, outputs) |indices, *output| {
+        output.* = shader.vertex(shader.vertexFromModel(indices, model));
+    }
+
     for (model.faces, 0..) |face, face_id| {
-        var vertices: [3]S.VertexOutput = undefined;
-        inline for (face.vertices, 0..) |indices, i| {
-            const vo = shader.vertexFromModel(indices, model);
-            vertices[i] = shader.vertex(vo);
-        }
+        const vertices: [3]S.VertexOutput = .{
+            outputs[face.vertices[0]],
+            outputs[face.vertices[1]],
+            outputs[face.vertices[2]],
+        };
 
         const polygon = zgl.clipTriangle(S, vertices);
         if (polygon.len < 3) continue;
@@ -123,10 +133,13 @@ fn rasterizeTriangle(
     primitive_id: u32,
     target: *zgl.RenderTarget,
 ) void {
+    // Shader can define `cull_back_faces` and `writes_depth` for fast paths
+    // cull_back_faces short ciruits back facing triangles without going to the fragment shader
     const cull_back_faces = if (@hasDecl(S, "cull_back_faces"))
         S.cull_back_faces
     else
         false;
+    // Assumes that the shader won't modify the depth, so we can check depth before running the fragment shader
     const writes_depth = if (@hasDecl(S, "writes_depth"))
         S.writes_depth
     else
@@ -201,15 +214,54 @@ fn rasterizeTriangle(
         @ceil(std.math.clamp(@max(a.y, @max(b.y, c.y)), 0, height)),
     );
 
-    for (min_y..max_y) |y| {
-        for (min_x..max_x) |x| {
+    // Instead of computing
+    //   const e0 = geom.edge(b, c, sample) * orientation;
+    //   const e1 = geom.edge(c, a, sample) * orientation;
+    //   const e2 = geom.edge(a, b, sample) * orientation;
+    // For each vertex, we instead use the fact that for E(a, b, p) = (b.x - a.x) * (p.y - a.y) - (b.y - a.y) * (p.x - a.x)
+    // if we move up one pixel of p (p.x += 1, or p.y += 1), we get
+    //   delta_E(a, b, p + (1, 0, 0)) = -(b.y - a.y)
+    //   delta_E(a, b, p + (0, 1, 0)) = (b.x - a.x)
+    // Same for E(b, c, p), E(c, a, p) and E(a, b, p). Represented as Vec3
+    const first_sample = zlm.vec3(
+        @as(f32, @floatFromInt(min_x)) + 0.5,
+        @as(f32, @floatFromInt(min_y)) + 0.5,
+        0,
+    );
+    var row_edges = zlm.vec3(
+        geom.edge(b, c, first_sample) * orientation,
+        geom.edge(c, a, first_sample) * orientation,
+        geom.edge(a, b, first_sample) * orientation,
+    );
+    const step_x = zlm.vec3(
+        b.y - c.y,
+        c.y - a.y,
+        a.y - b.y,
+    ).scale(orientation);
+    const step_y = zlm.vec3(
+        c.x - b.x,
+        a.x - c.x,
+        b.x - a.x,
+    ).scale(orientation);
+
+    var y = min_y;
+    while (y < max_y) : ({
+        y += 1;
+        row_edges = row_edges.add(step_y);
+    }) {
+        var edges = row_edges;
+
+        var x = min_x;
+        while (x < max_x) : ({
+            x += 1;
+            edges = edges.add(step_x);
+        }) {
             const px = @as(f32, @floatFromInt(x)) + 0.5;
             const py = @as(f32, @floatFromInt(y)) + 0.5;
-            const sample = zlm.vec3(px, py, 0);
 
-            const e0 = geom.edge(b, c, sample) * orientation;
-            const e1 = geom.edge(c, a, sample) * orientation;
-            const e2 = geom.edge(a, b, sample) * orientation;
+            const e0 = edges.x;
+            const e1 = edges.y;
+            const e2 = edges.z;
 
             if (!edgeCovered(e0, owns_bc) or
                 !edgeCovered(e1, owns_ca) or

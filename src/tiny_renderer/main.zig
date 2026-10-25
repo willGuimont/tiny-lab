@@ -49,6 +49,9 @@ pub fn main(init: std.process.Init) !void {
     rl.initWindow(screen_width, screen_height, "tiny_renderer");
     defer rl.closeWindow();
     rl.setTargetFPS(1000);
+    var render_times: [300]f64 = undefined;
+    var sample_count: usize = 0;
+    var timings: RenderTimings = .{};
 
     // Setup rendering
     const theta: f32 = 0;
@@ -68,6 +71,8 @@ pub fn main(init: std.process.Init) !void {
         .light_pos = zlm.vec3(4, 4, 4),
         .view_pos = view_pos,
     };
+    const vertex_outputs = try allocator.alloc(@TypeOf(shader).VertexOutput, model.vertices.len);
+    defer allocator.free(vertex_outputs);
 
     const texture = try rl.loadTextureFromImage(.{
         .data = @ptrCast(target.image.pixels.ptr),
@@ -86,8 +91,17 @@ pub fn main(init: std.process.Init) !void {
         shader.normal_matrix = shader.model.invert().?.transpose();
 
         // Draw mesh
+        const start = rl.getTime();
         target.clear(Pixel.black);
-        drawing_3d.drawMesh(@TypeOf(shader), &shader, &model, &target);
+        drawing_3d.drawMesh(@TypeOf(shader), &shader, &model, &target, vertex_outputs);
+        render_times[sample_count] = (rl.getTime() - start);
+        sample_count += 1;
+
+        if (sample_count == render_times.len) {
+            timings = summarizeRenderTimes(&render_times);
+            sample_count = 0;
+        }
+
         rl.updateTexture(texture, @ptrCast(target.image.pixels.ptr));
 
         // Raylib
@@ -110,7 +124,17 @@ pub fn main(init: std.process.Init) !void {
             0,
             .white,
         );
-        rl.drawFPS(0, 0);
+
+        var timing_text: [256]u8 = undefined;
+        const label = try std.mem.printSentinel(
+            &timing_text,
+            "Time: p05 {d:>7.2} | median {d:>7.2} | p95 {d:>7.2} ms\n" ++
+                "FPS:  p05 {d:>7.2} | median {d:>7.2} | p95 {d:>7.2} FPS",
+            .{ timings.seconds[0] * 1000, timings.seconds[1] * 1000, timings.seconds[2] * 1000, timings.fps[0], timings.fps[1], timings.fps[2] },
+            0,
+        );
+        rl.drawText(label, 0, 0, 20, .white);
+
         rl.endDrawing();
     }
 
@@ -127,6 +151,47 @@ pub fn main(init: std.process.Init) !void {
     }
     try writeImage(OutputType.TGA, ImageGray, init.io, "data/depth.tga", depth_out);
     try writeImage(OutputType.Netbmp, ImageGray, init.io, "data/depth.ppm", depth_out);
+}
+
+const RenderTimings = struct {
+    // p05, median, p95.
+    seconds: [3]f64 = .{ 0, 0, 0 },
+    fps: [3]f64 = .{ 0, 0, 0 },
+};
+
+fn summarizeRenderTimes(samples: []f64) RenderTimings {
+    std.debug.assert(samples.len > 0);
+    std.mem.sort(f64, samples, {}, std.sort.asc(f64));
+    const low_rank = (5 * samples.len + 99) / 100;
+    const high_rank = (95 * samples.len + 99) / 100;
+    const lower_mid = (samples.len - 1) / 2;
+    const upper_mid = samples.len / 2;
+    const seconds: [3]f64 = .{
+        samples[low_rank - 1],
+        (samples[lower_mid] + samples[upper_mid]) / 2,
+        samples[high_rank - 1],
+    };
+    // Reciprocals reverse sample order; use nearest ranks in FPS order.
+    for (samples) |*sample| sample.* = if (sample.* > 0) 1 / sample.* else std.math.inf(f64);
+    return .{
+        .seconds = seconds,
+        .fps = .{
+            samples[samples.len - low_rank],
+            (samples[lower_mid] + samples[upper_mid]) / 2,
+            samples[samples.len - high_rank],
+        },
+    };
+}
+
+test "render percentiles reverse FPS ranks and average the middle samples" {
+    var samples: [300]f64 = undefined;
+    for (&samples, 0..) |*sample, i| sample.* = @as(f64, @floatFromInt(300 - i));
+    const timings = summarizeRenderTimes(&samples);
+    try std.testing.expectEqual([3]f64{ 15, 150.5, 285 }, timings.seconds);
+    const expected_fps = [3]f64{ 1.0 / 286.0, (1.0 / 150.0 + 1.0 / 151.0) / 2.0, 1.0 / 16.0 };
+    for (expected_fps, timings.fps) |expected, actual| {
+        try std.testing.expectApproxEqAbs(expected, actual, 1e-12);
+    }
 }
 
 fn writeImage(comptime T: OutputType, comptime I: type, io: std.Io, path: []const u8, img: I) !void {

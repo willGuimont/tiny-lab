@@ -193,7 +193,7 @@ test "encode 1x1 true-color TGA" {
         0, 0, 0, 0, 0, // Color map specification
         0, 0, 0, 0, // X and Y origin
         1, 0, 1, 0, // Width and height
-        32, 0x28, // Depth and descriptor
+        32, 0x08, // 32-bit BGRA, bottom-to-top rows
 
         // Pixel data
         3, // B
