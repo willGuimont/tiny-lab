@@ -151,7 +151,11 @@ pub fn write(comptime P: type, writer: *std.Io.Writer, width: u16, height: u16, 
                 else => @compileError("Unsupported TGA pixel type"),
             },
             .image_desc = .{
-                .alpha_depth = 8,
+                .alpha_depth = switch (P) {
+                    u8 => 0,
+                    image.Pixel => 8,
+                    else => @compileError("Unsupported TGA pixel type"),
+                },
                 .right_to_left = false,
                 .top_to_bottom = false,
                 .interleaving = .none,
@@ -175,6 +179,166 @@ pub fn writeImage(comptime I: type, writer: *std.Io.Writer, img: *const I) !void
         @intCast(img.height),
         img.pixels,
     );
+}
+
+fn readPixel(reader: *std.Io.Reader, depth: u8) !image.Pixel {
+    var color: [4]u8 = .{ 0, 0, 0, 255 };
+    try reader.readSliceAll(color[0 .. depth / 8]);
+
+    // Read BGRA
+    return .{
+        .r = color[2],
+        .g = color[1],
+        .b = color[0],
+        .a = color[3],
+    };
+}
+
+fn readRle(
+    reader: *std.Io.Reader,
+    depth: u8,
+    pixels: []image.Pixel,
+    width: usize,
+    height: usize,
+    right_to_left: bool,
+    top_to_bottom: bool,
+) !void {
+    var i: usize = 0;
+
+    while (i < pixels.len) {
+        const packet = try reader.takeByte();
+        const count: usize = @as(usize, packet & 0x7F) + 1;
+        const is_rle = (packet & 0x80) != 0;
+
+        if (count > pixels.len - i)
+            return error.InvalidRlePacket;
+
+        if (is_rle) {
+            const pixel = try readPixel(reader, depth);
+
+            for (0..count) |_| {
+                const index = pixelIndex(i, width, height, right_to_left, top_to_bottom);
+                pixels[index] = pixel;
+                i += 1;
+            }
+        } else {
+            for (0..count) |_| {
+                const index = pixelIndex(i, width, height, right_to_left, top_to_bottom);
+                pixels[index] = try readPixel(reader, depth);
+                i += 1;
+            }
+        }
+    }
+}
+
+fn pixelIndex(
+    i: usize,
+    width: usize,
+    height: usize,
+    right_to_left: bool,
+    top_to_bottom: bool,
+) usize {
+    const src_x = i % width;
+    const src_y = i / width;
+
+    const x = if (right_to_left) width - 1 - src_x else src_x;
+    const y = if (top_to_bottom) src_y else height - 1 - src_y;
+
+    return y * width + x;
+}
+
+fn parseTga(comptime I: type, allocator: std.mem.Allocator, reader: *std.Io.Reader) !I {
+    const Slice = @FieldType(I, "pixels");
+    const P = @typeInfo(Slice).pointer.child;
+
+    var header: [18]u8 = undefined;
+    try reader.readSliceAll(&header);
+
+    const id_len = header[0];
+    const color_map_type = header[1];
+    const image_type: ImageType = @fromBackingInt(@intCast(header[2]));
+
+    const width = std.mem.readInt(u16, header[12..14], .little);
+    const height = std.mem.readInt(u16, header[14..16], .little);
+    const depth = header[16];
+    const descriptor = header[17];
+
+    if (width == 0 or height == 0)
+        return error.InvalidDimensions;
+
+    if (color_map_type != 0)
+        return error.UnsupportedColorMap;
+
+    switch (image_type) {
+        .grayscale => {
+            if (P != u8 or depth != 8)
+                return error.UnsupportedPixelFormat;
+        },
+        .true_color, .rle_true_color => {
+            if (P != image.Pixel or (depth != 24 and depth != 32))
+                return error.UnsupportedPixelFormat;
+        },
+        else => return error.UnsupportedImageType,
+    }
+
+    if (descriptor & 0xC0 != 0)
+        return error.UnsupportedInterleaving;
+
+    const right_to_left = (descriptor & 0x10) != 0;
+    const top_to_bottom = (descriptor & 0x20) != 0;
+
+    // Discard image ID
+    try reader.discardAll(id_len);
+
+    const w: usize = width;
+    const h: usize = height;
+
+    const pixels = try allocator.alloc(P, w * h);
+    errdefer allocator.free(pixels);
+
+    if (P == image.Pixel) {
+        switch (image_type) {
+            .rle_true_color => try readRle(reader, depth, pixels, w, h, right_to_left, top_to_bottom),
+            .true_color => {
+                for (0..pixels.len) |i| {
+                    const index = pixelIndex(i, width, height, right_to_left, top_to_bottom);
+                    pixels[index] = try readPixel(reader, depth);
+                }
+            },
+            else => unreachable,
+        }
+    } else if (P == u8) {
+        for (0..pixels.len) |i| {
+            const index = pixelIndex(
+                i,
+                w,
+                h,
+                right_to_left,
+                top_to_bottom,
+            );
+            pixels[index] = try reader.takeByte();
+        }
+    }
+    else {
+        return error.UnsupportedPixelFormat;
+    }
+
+    return .{
+        .width = width,
+        .height = height,
+        .pixels = pixels,
+    };
+}
+
+pub fn loadImage(comptime I: type, io: std.Io, allocator: std.mem.Allocator, path: []const u8) !I {
+    const file = try std.Io.Dir.cwd().openFile(io, path, .{});
+    defer file.close(io);
+
+    var buffer: [2048]u8 = undefined;
+    var file_reader = file.reader(io, &buffer);
+    const reader = &file_reader.interface;
+
+    return parseTga(I, allocator, reader);
 }
 
 test "encode 1x1 true-color TGA" {

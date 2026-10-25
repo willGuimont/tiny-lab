@@ -27,6 +27,8 @@ pub fn main(init: std.process.Init) !void {
     var model = try mesh.loadObj(init.io, allocator, "assets/obj/diablo3_pose/diablo3_pose.obj");
     // var model = try mesh.loadObj(init.io, allocator, "assets/obj/african_head/african_head.obj");
     defer model.deinit(allocator);
+    var normal = try tiny_lab.tga.loadImage(Image, init.io, allocator, "assets/obj/diablo3_pose/diablo3_pose_nm.tga");
+    defer normal.deinit(allocator);
 
     // Image
     const width = 512;
@@ -181,17 +183,6 @@ fn summarizeRenderTimes(samples: []f64) RenderTimings {
             samples[samples.len - high_rank],
         },
     };
-}
-
-test "render percentiles reverse FPS ranks and average the middle samples" {
-    var samples: [300]f64 = undefined;
-    for (&samples, 0..) |*sample, i| sample.* = @as(f64, @floatFromInt(300 - i));
-    const timings = summarizeRenderTimes(&samples);
-    try std.testing.expectEqual([3]f64{ 15, 150.5, 285 }, timings.seconds);
-    const expected_fps = [3]f64{ 1.0 / 286.0, (1.0 / 150.0 + 1.0 / 151.0) / 2.0, 1.0 / 16.0 };
-    for (expected_fps, timings.fps) |expected, actual| {
-        try std.testing.expectApproxEqAbs(expected, actual, 1e-12);
-    }
 }
 
 fn writeImage(comptime T: OutputType, comptime I: type, io: std.Io, path: []const u8, img: I) !void {

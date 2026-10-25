@@ -46,6 +46,11 @@ pub fn ImageOf(comptime P: type) type {
             };
         }
 
+        pub fn deinit(self: *Self, allocator: std.mem.Allocator) void {
+            allocator.free(self.pixels);
+            self.* = undefined;
+        }
+
         pub fn index(self: *const Self, x: usize, y: usize) usize {
             std.debug.assert(x < self.width);
             std.debug.assert(y < self.height);
