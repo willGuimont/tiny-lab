@@ -48,10 +48,10 @@ pub fn main(init: std.process.Init) !void {
     const screen_height = height * 2;
     rl.initWindow(screen_width, screen_height, "tiny_renderer");
     defer rl.closeWindow();
-    rl.setTargetFPS(60);
+    rl.setTargetFPS(1000);
 
     // Setup rendering
-    var theta: f32 = 0;
+    const theta: f32 = 0;
     var model_mat = zlm.Mat4.identity;
     const view_pos = zlm.vec3(0, 0, 3);
     const view_mat = zlm.Mat4.createLookAt(view_pos, zlm.vec3(0, 0, 0), zlm.vec3(0, 1, 0));
@@ -80,10 +80,10 @@ pub fn main(init: std.process.Init) !void {
 
     while (!rl.windowShouldClose()) {
         // Update mat
-        theta += 0.01;
+        // theta += 1 * rl.getFrameTime();
         shader.model = zlm.Mat4.createAngleAxis(zlm.vec3(0, 1, 0), theta);
         shader.mvp = shader.model.mul(vp_mat);
-        shader.normal_matrix = model_mat.invert().?.transpose();
+        shader.normal_matrix = shader.model.invert().?.transpose();
 
         // Draw mesh
         target.clear(Pixel.black);

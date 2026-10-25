@@ -202,6 +202,7 @@ pub const RandomColorShader = struct {
 
     pub const VertexOutput = VertexOutputOf(Varyings);
     pub const FragmentInput = FragmentInputOf(Varyings);
+    pub const writes_depth = false;
     pub const cull_back_faces = true;
 
     // Uniforms
@@ -260,6 +261,7 @@ pub const PhongShader = struct {
 
     pub const VertexOutput = VertexOutputOf(Varyings);
     pub const FragmentInput = FragmentInputOf(Varyings);
+    pub const writes_depth = false;
     pub const cull_back_faces = true;
 
     // Uniforms
@@ -315,11 +317,20 @@ pub const PhongShader = struct {
         const spec_str: f32 = 0.5;
         const view_dir = self.view_pos.sub(input.varyings.position).normalize();
         const reflected_dir = reflect(light_dir.neg(), norm);
-
-        const spec: f32 = if (diff > 0)
-            std.math.pow(f32, @max(view_dir.dot(reflected_dir), 0), 32.0)
-        else
-            0;
+        
+        var spec: f32 = undefined;
+        if (diff > 0) {
+            // Same as:
+            //   std.math.pow(f32, @max(view_dir.dot(reflected_dir), 0), 32)
+            const x = @max(view_dir.dot(reflected_dir), 0);
+            const x2 = x * x;
+            const x4 = x2 * x2;
+            const x8 = x4 * x4;
+            const x16 = x8 * x8;
+            spec = x16 * x16;
+        } else {
+            spec = 0;
+        }
         const specular = self.light_color.scale(spec_str * spec);
         const color = ambient.add(diffuse).mul(self.object_color).add(specular);
 

@@ -123,6 +123,15 @@ fn rasterizeTriangle(
     primitive_id: u32,
     target: *zgl.RenderTarget,
 ) void {
+    const cull_back_faces = if (@hasDecl(S, "cull_back_faces"))
+        S.cull_back_faces
+    else
+        false;
+    const writes_depth = if (@hasDecl(S, "writes_depth"))
+        S.writes_depth
+    else
+        true;
+
     var screen: [3]zlm.Vec3 = undefined;
     var reciprocal_w: [3]f32 = undefined;
 
@@ -154,8 +163,11 @@ fn rasterizeTriangle(
     if (area == 0) return;
 
     const front_facing = area > 0;
+    if (cull_back_faces and !front_facing) return;
+
     const orientation: f32 = if (front_facing) 1 else -1;
     const positive_area = area * orientation;
+    const inv_positive_area = 1 / positive_area;
 
     // Reverse clockwise edges when deciding boundary ownership.
     const owns_bc = if (front_facing)
@@ -206,7 +218,6 @@ fn rasterizeTriangle(
                 continue;
             }
 
-            const inv_positive_area = 1 / positive_area;
             const weights = zlm.vec3(
                 e0 * inv_positive_area,
                 e1 * inv_positive_area,
@@ -218,6 +229,8 @@ fn rasterizeTriangle(
                 weights.x * a.z +
                 weights.y * b.z +
                 weights.z * c.z;
+            const target_depth = target.depth.get(x, y);
+            if (!writes_depth and interpolated_depth >= target_depth) continue;
 
             const inv_w =
                 weights.x * reciprocal_w[0] +
@@ -259,7 +272,7 @@ fn rasterizeTriangle(
             const z = output.depth orelse interpolated_depth;
             if (!std.math.isFinite(z) or z < 0 or z > 1)
                 continue;
-            if (z >= target.depth.get(x, y)) continue;
+            if (z >= target_depth) continue;
 
             target.depth.set(x, y, z);
 
