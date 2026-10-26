@@ -35,7 +35,17 @@ const Model = struct {
         errdefer diffuse.deinit(allocator);
         var specular = try tiny_lab.tga.loadImage(Image, io, allocator, model_path ++ "_spec.tga");
         errdefer specular.deinit(allocator);
-        const normal = try tiny_lab.tga.loadImage(Image, io, allocator, model_path ++ "_nm.tga");
+        var normal = try tiny_lab.tga.loadImage(Image, io, allocator, model_path ++ "_nm_tangent.tga");
+        errdefer normal.deinit(allocator);
+
+        if (diffuse.width != specular.width or
+            diffuse.height != specular.height or
+            diffuse.width != normal.width or
+            diffuse.height != normal.height)
+        {
+            return error.TextureDimensionsMismatch;
+        }
+
         return .{
             .mesh = model,
             .diffuse = diffuse,
@@ -64,7 +74,7 @@ pub fn main(init: std.process.Init) !void {
         // "african_head/african_head_eye_outer",
         "diablo3_pose/diablo3_pose",
     };
-    std.debug.assert(model_names.len > 0);
+
     var models: [model_names.len]Model = undefined;
     var loaded: usize = 0;
     defer {
@@ -93,8 +103,8 @@ pub fn main(init: std.process.Init) !void {
     var depth_out = try ImageGray.init(width, height, depth_out_buffer);
 
     // Raylib
-    const screen_width = width * 2;
-    const screen_height = height * 2;
+    const screen_width = width * 3;
+    const screen_height = height * 3;
     rl.initWindow(screen_width, screen_height, "tiny_renderer");
     defer rl.closeWindow();
     rl.setTargetFPS(1000);
@@ -103,7 +113,7 @@ pub fn main(init: std.process.Init) !void {
     var timings: RenderTimings = .{};
 
     // Setup rendering
-    var theta: f32 = 0;
+    const theta: f32 = 0;
     var model_mat = zlm.Mat4.identity;
     const view_pos = zlm.vec3(0, 0, 3);
     const view_mat = zlm.Mat4.createLookAt(view_pos, zlm.vec3(0, 0, 0), zlm.vec3(0, 1, 0));
@@ -137,7 +147,7 @@ pub fn main(init: std.process.Init) !void {
 
     while (!rl.windowShouldClose()) {
         // Update mat
-        theta += 1 * rl.getFrameTime();
+        // theta += 1 * rl.getFrameTime();
         shader.model = zlm.Mat4.createAngleAxis(zlm.vec3(0, 1, 0), theta);
         shader.mvp = shader.model.mul(vp_mat);
         shader.normal_matrix = shader.model.invert().?.transpose();

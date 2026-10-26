@@ -75,6 +75,10 @@ pub fn interpolateVaryings(
     return result;
 }
 
+fn reflect(i: zlm.Vec3, n: zlm.Vec3) zlm.Vec3 {
+    return i.sub(n.scale(2.0 * n.dot(i)));
+}
+
 // Shaders
 fn VertexOutputOf(comptime Varyings: type) type {
     return struct {
@@ -149,8 +153,9 @@ pub fn clipTriangle(
     for (triangle) |vertex| polygon.append(vertex);
 
     // Fast path if all points are inside
-    const plane_count: usize = if (fully_inside) 0 else 6;
-    for (0..plane_count) |plane| {
+    if (fully_inside) return polygon;
+
+    for (0..6) |plane| {
         if (polygon.len == 0) break;
 
         var output: Polygon = .{};
@@ -267,12 +272,14 @@ pub const PhongShader = struct {
     pub const VertexInput = struct {
         position: zlm.Vec3,
         normal: zlm.Vec3,
+        tangent: zlm.Vec4,
         uv: zlm.Vec3,
     };
 
     pub const Varyings = struct {
         position: zlm.Vec3,
         normal: zlm.Vec3,
+        tangent: zlm.Vec4,
         uv: zlm.Vec3,
     };
 
@@ -298,6 +305,7 @@ pub const PhongShader = struct {
         return .{
             .position = model.positions[vi.position],
             .normal = model.normals[vi.normal],
+            .tangent = model.tangents[vi.tangent],
             .uv = model.textcoords[vi.texcoord],
         };
     }
@@ -306,63 +314,85 @@ pub const PhongShader = struct {
         self: *const Self,
         input: VertexInput,
     ) VertexOutput {
-        const normal = input.normal;
-        const world_normal = normal.transformDirection(self.normal_matrix).normalize();
-        const position = input.position.toAffinePosition().transform(self.mvp);
+        const world_normal = input.normal
+            .transformDirection(self.normal_matrix)
+            .normalize();
+        const world_tangent = input.tangent
+            .swizzle("xyz")
+            .transformDirection(self.model)
+            .normalize();
+        const position = input.position
+            .toAffinePosition()
+            .transform(self.mvp);
         return .{
             .position = position,
             .varyings = .{
                 .normal = world_normal,
+                .tangent = zlm.vec4(
+                    world_tangent.x,
+                    world_tangent.y,
+                    world_tangent.z,
+                    input.tangent.w,
+                ),
                 .position = input.position.transformPosition(self.model),
                 .uv = input.uv,
             },
         };
     }
 
-    fn reflect(i: zlm.Vec3, n: zlm.Vec3) zlm.Vec3 {
-        return i.sub(n.scale(2.0 * n.dot(i)));
-    }
-
     pub fn fragment(
         self: *const Self,
         input: FragmentInput,
     ) FragmentOutput {
+        const map_w = @as(f32, @floatFromInt(self.diffuse_map.width));
+        const map_h = @as(f32, @floatFromInt(self.diffuse_map.height));
         const uv = input.varyings.uv.swizzle("xy");
+        const ux: usize = @intFromFloat(std.math.clamp(
+            uv.x * map_w,
+            0,
+            map_w - 1,
+        ));
+        const uy: usize = @intFromFloat(std.math.clamp(
+            uv.y * map_h,
+            0,
+            map_h - 1,
+        ));
+        const texel_index = uy * self.diffuse_map.width + ux;
 
         const sampleRgba = struct {
-            fn sample(map: anytype, tex_uv: zlm.Vec2) zlm.Vec4 {
-                const x: usize = @intFromFloat(std.math.clamp(
-                    tex_uv.x * @as(f32, @floatFromInt(map.width)),
-                    0,
-                    @as(f32, @floatFromInt(map.width - 1)),
-                ));
-                const y: usize = @intFromFloat(std.math.clamp(
-                    tex_uv.y * @as(f32, @floatFromInt(map.height)),
-                    0,
-                    @as(f32, @floatFromInt(map.height - 1)),
-                ));
-
-                return map.get(x, y)
+            fn sample(map: anytype, index: usize) zlm.Vec4 {
+                return map.get_idx(index)
                     .asVec4()
                     .scale(1.0 / 255.0);
             }
         }.sample;
 
-        const diffuse_sample = sampleRgba(self.diffuse_map, uv);
+        const diffuse_sample = sampleRgba(self.diffuse_map, texel_index);
         const albedo = diffuse_sample.swizzle("xyz").mul(self.object_color);
-        const specular_color = sampleRgba(self.specular_map, uv).swizzle("xyz");
 
-        const norm = sampleRgba(self.normal_map, uv).swizzle("xyz")
-            .scale(2)
-            .sub(zlm.Vec3.all(1.0))
-            .transformDirection(self.normal_matrix)
+        // Reconstruct world-space TBN frame
+        const n = input.varyings.normal.normalize();
+        const tangent = input.varyings.tangent;
+
+        // Gram-Schmidt ortho
+        const t0 = tangent.swizzle("xyz");
+        const t = t0.sub(n.scale(n.dot(t0))).normalize();
+
+        // Reconstruct bitangent using handedness.
+        const sign: f32 = if (tangent.w < 0) -1.0 else 1.0;
+        const b = n.cross(t).scale(sign);
+
+        const sampled_normal = sampleRgba(self.normal_map, texel_index)
+            .swizzle("xyz")
+            .scale(2.0)
+            .sub(zlm.Vec3.all(1.0));
+
+        const norm = t.scale(sampled_normal.x)
+            .add(b.scale(sampled_normal.y))
+            .add(n.scale(sampled_normal.z))
             .normalize();
 
         const light_dir = self.light_pos
-            .sub(input.varyings.position)
-            .normalize();
-
-        const view_dir = self.view_pos
             .sub(input.varyings.position)
             .normalize();
 
@@ -376,7 +406,12 @@ pub const PhongShader = struct {
         const reflected_dir = reflect(light_dir.neg(), norm);
 
         var spec: f32 = 0.0;
+        var specular_color = zlm.Vec3.all(0.0);
         if (diff > 0) {
+            specular_color = sampleRgba(self.specular_map, texel_index).swizzle("xyz");
+            const view_dir = self.view_pos
+                .sub(input.varyings.position)
+                .normalize();
             // Same as:
             //   std.math.pow(f32, @max(view_dir.dot(reflected_dir), 0.0), 32)
             const x = @max(view_dir.dot(reflected_dir), 0.0);

@@ -2,11 +2,13 @@ const std = @import("std");
 const zlm = @import("../math/zlm.zig").as(f32);
 
 const Vec3 = zlm.Vec3;
+const Vec4 = zlm.Vec4;
 
 pub const VertexIndices = struct {
     position: usize,
     texcoord: usize,
     normal: usize,
+    tangent: usize,
 };
 
 const Face = struct {
@@ -20,6 +22,7 @@ pub const Mesh = struct {
     textcoords: []Vec3,
     normals: []Vec3,
     vertices: []VertexIndices,
+    tangents: []Vec4, // xyz = tangent, w = handedness
     faces: []Face,
 
     pub fn deinit(self: *Self, allocator: std.mem.Allocator) void {
@@ -27,10 +30,102 @@ pub const Mesh = struct {
         allocator.free(self.textcoords);
         allocator.free(self.normals);
         allocator.free(self.vertices);
+        allocator.free(self.tangents);
         allocator.free(self.faces);
         self.* = undefined;
     }
 };
+
+fn computeTangents(
+    allocator: std.mem.Allocator,
+    mesh: *Mesh,
+) !void {
+    const count = mesh.vertices.len;
+    std.debug.assert(mesh.tangents.len == count);
+
+    const tangent_sum = try allocator.alloc(Vec3, count);
+    defer allocator.free(tangent_sum);
+
+    const bitangent_sum = try allocator.alloc(Vec3, count);
+    defer allocator.free(bitangent_sum);
+
+    @memset(tangent_sum, zlm.vec3(0, 0, 0));
+    @memset(bitangent_sum, zlm.vec3(0, 0, 0));
+
+    // Accumulate tangent and bitangent contributions.
+    for (mesh.faces) |face| {
+        const ids = face.vertices;
+
+        const v0 = mesh.vertices[ids[0]];
+        const v1 = mesh.vertices[ids[1]];
+        const v2 = mesh.vertices[ids[2]];
+
+        const p0 = mesh.positions[v0.position];
+        const p1 = mesh.positions[v1.position];
+        const p2 = mesh.positions[v2.position];
+
+        const uv0 = mesh.textcoords[v0.texcoord];
+        const uv1 = mesh.textcoords[v1.texcoord];
+        const uv2 = mesh.textcoords[v2.texcoord];
+
+        const e1 = p1.sub(p0);
+        const e2 = p2.sub(p0);
+
+        const du1 = uv1.x - uv0.x;
+        const dv1 = uv1.y - uv0.y;
+        const du2 = uv2.x - uv0.x;
+        const dv2 = uv2.y - uv0.y;
+
+        const det = du1 * dv2 - du2 * dv1;
+        if (@abs(det) < 1e-8) continue;
+
+        const r = 1.0 / det;
+
+        const tangent = e1.scale(dv2)
+            .sub(e2.scale(dv1))
+            .scale(r);
+
+        const bitangent = e2.scale(du1)
+            .sub(e1.scale(du2))
+            .scale(r);
+
+        for (ids) |i| {
+            tangent_sum[i] = tangent_sum[i].add(tangent);
+            bitangent_sum[i] = bitangent_sum[i].add(bitangent);
+        }
+    }
+
+    // Orthogonalize and compute handedness.
+    for (mesh.vertices, 0..) |*vertex, i| {
+        vertex.tangent = i;
+        
+        const n = mesh.normals[vertex.normal].normalize();
+
+        // Gram-Schmidt orthogonalization.
+        var t = tangent_sum[i]
+            .sub(n.scale(n.dot(tangent_sum[i])));
+
+        // Fallback for degenerate UV coordinates.
+        if (t.dot(t) < 1e-12) {
+            const axis = if (@abs(n.z) < 0.999)
+                zlm.vec3(0, 0, 1)
+            else
+                zlm.vec3(0, 1, 0);
+
+            t = axis.cross(n);
+        }
+
+        t = t.normalize();
+
+        // Preserve mirrored UV orientation.
+        const sign: f32 = if (n.cross(t).dot(bitangent_sum[i]) < 0)
+            -1.0
+        else
+            1.0;
+
+        mesh.tangents[i] = zlm.vec4(t.x, t.y, t.z, sign);
+    }
+}
 
 pub fn parseObj(allocator: std.mem.Allocator, reader: *std.Io.Reader) !Mesh {
     var positions: std.ArrayList(Vec3) = .empty;
@@ -97,6 +192,7 @@ pub fn parseObj(allocator: std.mem.Allocator, reader: *std.Io.Reader) !Mesh {
                     .position = vi - 1,
                     .texcoord = ti - 1,
                     .normal = ni - 1,
+                    .tangent = 0, // init to zero, populate when computed
                 };
                 const entry = try vertex_ids.getOrPut(indices);
                 if (!entry.found_existing) {
@@ -121,16 +217,25 @@ pub fn parseObj(allocator: std.mem.Allocator, reader: *std.Io.Reader) !Mesh {
     const vertices_owned = try vertices.toOwnedSlice(allocator);
     errdefer allocator.free(vertices_owned);
 
+    const tangents_owned = try allocator.alloc(Vec4, vertices_owned.len);
+    errdefer allocator.free(tangents_owned);
+
     const faces_owned = try faces.toOwnedSlice(allocator);
     errdefer allocator.free(faces_owned);
 
-    return Mesh{
+    @memset(tangents_owned, Vec4.all(0));
+
+    var model = Mesh{
         .positions = positions_owned,
         .textcoords = textcoords_owned,
         .normals = normals_owned,
         .vertices = vertices_owned,
+        .tangents = tangents_owned,
         .faces = faces_owned,
     };
+
+    try computeTangents(allocator, &model);
+    return model;
 }
 
 pub fn loadObj(io: std.Io, allocator: std.mem.Allocator, path: []const u8) !Mesh {
@@ -174,9 +279,9 @@ test "OBJ deduplicates complete vertex tuples" {
     );
 
     const expected = [_]VertexIndices{
-        .{ .position = 0, .texcoord = 0, .normal = 0 },
-        .{ .position = 0, .texcoord = 1, .normal = 0 },
-        .{ .position = 0, .texcoord = 0, .normal = 1 },
+        .{ .position = 0, .texcoord = 0, .normal = 0, .tangent = 0 },
+        .{ .position = 0, .texcoord = 1, .normal = 0, .tangent = 1 },
+        .{ .position = 0, .texcoord = 0, .normal = 1, .tangent = 2 },
     };
     try std.testing.expectEqualDeep(expected, model.vertices[0..3].*);
 }

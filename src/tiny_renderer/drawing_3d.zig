@@ -202,18 +202,26 @@ fn rasterizeTriangle(
     const width: f32 = @floatFromInt(target.image.width);
     const height: f32 = @floatFromInt(target.image.height);
 
-    const min_x: usize = @intFromFloat(
-        @floor(std.math.clamp(@min(a.x, @min(b.x, c.x)), 0, width)),
-    );
-    const max_x: usize = @intFromFloat(
-        @ceil(std.math.clamp(@max(a.x, @max(b.x, c.x)), 0, width)),
-    );
-    const min_y: usize = @intFromFloat(
-        @floor(std.math.clamp(@min(a.y, @min(b.y, c.y)), 0, height)),
-    );
-    const max_y: usize = @intFromFloat(
-        @ceil(std.math.clamp(@max(a.y, @max(b.y, c.y)), 0, height)),
-    );
+    const min_x: usize = @intFromFloat(std.math.clamp(
+        @ceil(@min(a.x, @min(b.x, c.x)) - 0.5),
+        0,
+        width,
+    ));
+    const max_x: usize = @intFromFloat(std.math.clamp(
+        @floor(@max(a.x, @max(b.x, c.x)) - 0.5) + 1,
+        0,
+        width,
+    ));
+    const min_y: usize = @intFromFloat(std.math.clamp(
+        @ceil(@min(a.y, @min(b.y, c.y)) - 0.5),
+        0,
+        height,
+    ));
+    const max_y: usize = @intFromFloat(std.math.clamp(
+        @floor(@max(a.y, @max(b.y, c.y)) - 0.5) + 1,
+        0,
+        height,
+    ));
 
     // Instead of computing
     //   const e0 = geom.edge(b, c, sample) * orientation;
