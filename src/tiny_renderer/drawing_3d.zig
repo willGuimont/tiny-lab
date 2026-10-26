@@ -72,9 +72,12 @@ pub fn drawMesh(comptime S: type, shader: *const S, model: *const mesh.Mesh, tar
     std.debug.assert(outputs.len == model.vertices.len);
 
     for (model.vertices, outputs) |indices, *output| {
-        output.* = shader.vertex(shader.vertexFromModel(indices, model));
+        // TODO cache vi to model
+        const vi = shader.vertexFromModel(indices, model);
+        output.* = shader.vertex(vi);
     }
 
+    // TODO sort triangles by mean depth (near to far)
     for (model.faces, 0..) |face, face_id| {
         const vertices: [3]S.VertexOutput = .{
             outputs[face.vertices[0]],
@@ -146,6 +149,7 @@ fn rasterizeTriangle(
     else
         true;
 
+    // TODO could cache this
     var screen: [3]zlm.Vec3 = undefined;
     var reciprocal_w: [3]f32 = undefined;
 
