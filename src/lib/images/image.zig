@@ -1,6 +1,6 @@
 const std = @import("std");
 
-pub const Pixel = struct {
+pub const Pixel = extern struct {
     r: u8,
     g: u8,
     b: u8,

@@ -29,6 +29,8 @@ pub fn main(init: std.process.Init) !void {
     defer model.deinit(allocator);
     var normal = try tiny_lab.tga.loadImage(Image, init.io, allocator, "assets/obj/diablo3_pose/diablo3_pose_nm.tga");
     defer normal.deinit(allocator);
+    var texture = try tiny_lab.tga.loadImage(Image, init.io, allocator, "assets/obj/diablo3_pose/diablo3_pose_diffuse.tga");
+    defer texture.deinit(allocator);
 
     // Image
     const width = 512;
@@ -76,14 +78,14 @@ pub fn main(init: std.process.Init) !void {
     const vertex_outputs = try allocator.alloc(@TypeOf(shader).VertexOutput, model.vertices.len);
     defer allocator.free(vertex_outputs);
 
-    const texture = try rl.loadTextureFromImage(.{
+    const surface = try rl.loadTextureFromImage(.{
         .data = @ptrCast(target.image.pixels.ptr),
         .width = @intCast(target.image.width),
         .height = @intCast(target.image.height),
         .mipmaps = 1,
         .format = .uncompressed_r8g8b8a8,
     });
-    defer rl.unloadTexture(texture);
+    defer rl.unloadTexture(surface);
 
     while (!rl.windowShouldClose()) {
         // Update mat
@@ -104,12 +106,12 @@ pub fn main(init: std.process.Init) !void {
             sample_count = 0;
         }
 
-        rl.updateTexture(texture, @ptrCast(target.image.pixels.ptr));
+        rl.updateTexture(surface, @ptrCast(target.image.pixels.ptr));
 
         // Raylib
         rl.beginDrawing();
         rl.drawTexturePro(
-            texture,
+            surface,
             .{
                 .x = 0,
                 .y = @floatFromInt(height),
