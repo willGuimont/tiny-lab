@@ -267,11 +267,13 @@ pub const PhongShader = struct {
     pub const VertexInput = struct {
         position: zlm.Vec3,
         normal: zlm.Vec3,
+        uv: zlm.Vec3,
     };
 
     pub const Varyings = struct {
         position: zlm.Vec3,
         normal: zlm.Vec3,
+        uv: zlm.Vec3,
     };
 
     pub const VertexOutput = VertexOutputOf(Varyings);
@@ -287,12 +289,16 @@ pub const PhongShader = struct {
     light_color: zlm.Vec3,
     light_pos: zlm.Vec3,
     view_pos: zlm.Vec3,
+    diffuse_map: *const Image,
+    specular_map: *const Image,
+    normal_map: *const Image,
 
     pub fn vertexFromModel(self: *const Self, vi: mesh.VertexIndices, model: *const mesh.Mesh) VertexInput {
         _ = self;
         return .{
             .position = model.positions[vi.position],
             .normal = model.normals[vi.normal],
+            .uv = model.textcoords[vi.texcoord],
         };
     }
 
@@ -308,6 +314,7 @@ pub const PhongShader = struct {
             .varyings = .{
                 .normal = world_normal,
                 .position = input.position.transformPosition(self.model),
+                .uv = input.uv,
             },
         };
     }
@@ -320,34 +327,72 @@ pub const PhongShader = struct {
         self: *const Self,
         input: FragmentInput,
     ) FragmentOutput {
+        const uv = input.varyings.uv.swizzle("xy");
+
+        const sampleRgb = struct {
+            fn sample(map: anytype, tex_uv: zlm.Vec2) zlm.Vec3 {
+                const x: usize = @intFromFloat(std.math.clamp(
+                    tex_uv.x * @as(f32, @floatFromInt(map.width)),
+                    0,
+                    @as(f32, @floatFromInt(map.width - 1)),
+                ));
+                const y: usize = @intFromFloat(std.math.clamp(
+                    tex_uv.y * @as(f32, @floatFromInt(map.height)),
+                    0,
+                    @as(f32, @floatFromInt(map.height - 1)),
+                ));
+
+                return map.get(x, y)
+                    .asVec3()
+                    .scale(1.0 / 255.0);
+            }
+        }.sample;
+
+        const albedo = sampleRgb(self.diffuse_map, uv).mul(self.object_color);
+        const specular_color = sampleRgb(self.specular_map, uv);
+
+        const norm = sampleRgb(self.normal_map, uv)
+            .scale(2)
+            .sub(zlm.Vec3.all(1.0))
+            .transformDirection(self.normal_matrix)
+            .normalize();
+
+        const light_dir = self.light_pos
+            .sub(input.varyings.position)
+            .normalize();
+
+        const view_dir = self.view_pos
+            .sub(input.varyings.position)
+            .normalize();
+
         const ambient_str: f32 = 0.1;
         const ambient = self.light_color.scale(ambient_str);
 
-        const norm = input.varyings.normal.normalize();
-        const light_dir = self.light_pos.sub(input.varyings.position).normalize();
-
-        const diff = @max(norm.dot(light_dir), 0);
+        const diff = @max(norm.dot(light_dir), 0.0);
         const diffuse = self.light_color.scale(diff);
 
         const spec_str: f32 = 0.5;
-        const view_dir = self.view_pos.sub(input.varyings.position).normalize();
         const reflected_dir = reflect(light_dir.neg(), norm);
 
-        var spec: f32 = undefined;
+        var spec: f32 = 0.0;
         if (diff > 0) {
             // Same as:
-            //   std.math.pow(f32, @max(view_dir.dot(reflected_dir), 0), 32)
-            const x = @max(view_dir.dot(reflected_dir), 0);
+            //   std.math.pow(f32, @max(view_dir.dot(reflected_dir), 0.0), 32)
+            const x = @max(view_dir.dot(reflected_dir), 0.0);
             const x2 = x * x;
             const x4 = x2 * x2;
             const x8 = x4 * x4;
             const x16 = x8 * x8;
             spec = x16 * x16;
-        } else {
-            spec = 0;
         }
-        const specular = self.light_color.scale(spec_str * spec);
-        const color = ambient.add(diffuse).mul(self.object_color).add(specular);
+        const specular = self.light_color
+            .mul(specular_color)
+            .scale(spec_str * spec);
+
+        const color = ambient
+            .add(diffuse)
+            .mul(albedo)
+            .add(specular);
 
         return .{
             .color = color.swizzle("xyz1"),

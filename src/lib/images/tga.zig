@@ -182,6 +182,11 @@ pub fn writeImage(comptime I: type, writer: *std.Io.Writer, img: *const I) !void
 }
 
 fn readPixel(reader: *std.Io.Reader, depth: u8) !image.Pixel {
+    if (depth == 8) {
+        const v = try reader.takeByte();
+        return .{ .r = v, .g = v, .b = v, .a = 255 };
+    }
+
     var color: [4]u8 = .{ 0, 0, 0, 255 };
     try reader.readSliceAll(color[0 .. depth / 8]);
 
@@ -195,9 +200,10 @@ fn readPixel(reader: *std.Io.Reader, depth: u8) !image.Pixel {
 }
 
 fn readRle(
+    comptime P: type,
     reader: *std.Io.Reader,
     depth: u8,
-    pixels: []image.Pixel,
+    pixels: []P,
     width: usize,
     height: usize,
     right_to_left: bool,
@@ -214,7 +220,11 @@ fn readRle(
             return error.InvalidRlePacket;
 
         if (is_rle) {
-            const pixel = try readPixel(reader, depth);
+            // Repeated packet:
+            const pixel = if (P == u8)
+                try reader.takeByte()
+            else
+                try readPixel(reader, depth);
 
             for (0..count) |_| {
                 const index = pixelIndex(i, width, height, right_to_left, top_to_bottom);
@@ -224,7 +234,11 @@ fn readRle(
         } else {
             for (0..count) |_| {
                 const index = pixelIndex(i, width, height, right_to_left, top_to_bottom);
-                pixels[index] = try readPixel(reader, depth);
+                // Literal packet:
+                pixels[index] = if (P == u8)
+                    try reader.takeByte()
+                else
+                    try readPixel(reader, depth);
                 i += 1;
             }
         }
@@ -242,7 +256,7 @@ fn pixelIndex(
     const src_y = i / width;
 
     const x = if (right_to_left) width - 1 - src_x else src_x;
-    const y = if (top_to_bottom) src_y else height - 1 - src_y;
+    const y = if (top_to_bottom) height - 1 - src_y else src_y;
 
     return y * width + x;
 }
@@ -270,8 +284,8 @@ fn parseTga(comptime I: type, allocator: std.mem.Allocator, reader: *std.Io.Read
         return error.UnsupportedColorMap;
 
     switch (image_type) {
-        .grayscale => {
-            if (P != u8 or depth != 8)
+        .grayscale, .rle_grayscale => {
+            if ((P != u8 and P != image.Pixel) or depth != 8)
                 return error.UnsupportedPixelFormat;
         },
         .true_color, .rle_true_color => {
@@ -298,8 +312,8 @@ fn parseTga(comptime I: type, allocator: std.mem.Allocator, reader: *std.Io.Read
 
     if (P == image.Pixel) {
         switch (image_type) {
-            .rle_true_color => try readRle(reader, depth, pixels, w, h, right_to_left, top_to_bottom),
-            .true_color => {
+            .rle_true_color, .rle_grayscale => try readRle(P, reader, depth, pixels, w, h, right_to_left, top_to_bottom),
+            .true_color, .grayscale => {
                 for (0..pixels.len) |i| {
                     const index = pixelIndex(i, width, height, right_to_left, top_to_bottom);
                     pixels[index] = try readPixel(reader, depth);
@@ -308,18 +322,21 @@ fn parseTga(comptime I: type, allocator: std.mem.Allocator, reader: *std.Io.Read
             else => unreachable,
         }
     } else if (P == u8) {
-        for (0..pixels.len) |i| {
-            const index = pixelIndex(
-                i,
-                w,
-                h,
-                right_to_left,
-                top_to_bottom,
-            );
-            pixels[index] = try reader.takeByte();
+        if (image_type == .rle_grayscale) {
+            try readRle(P, reader, depth, pixels, w, h, right_to_left, top_to_bottom);
+        } else {
+            for (0..pixels.len) |i| {
+                const index = pixelIndex(
+                    i,
+                    w,
+                    h,
+                    right_to_left,
+                    top_to_bottom,
+                );
+                pixels[index] = try reader.takeByte();
+            }
         }
-    }
-    else {
+    } else {
         return error.UnsupportedPixelFormat;
     }
 
@@ -371,4 +388,56 @@ test "encode 1x1 true-color TGA" {
         &expected,
         buffer[0..writer.end],
     );
+}
+
+test "decode grayscale and RLE grayscale into u8 or RGBA" {
+    inline for (.{ image.ImageGray, image.Image }) |I| {
+        for ([_]u8{ 3, 11 }) |image_type| {
+            for ([_]u8{ 0, 0x10, 0x20, 0x30 }) |descriptor| {
+                var data = [_]u8{
+                    0, 0, image_type, 0, 0, 0,          0, 0, 0, 0, 0, 0,
+                    2, 0, 2,          0, 8, descriptor, 0, 0, 0, 0, 0,
+                };
+                const payload: []const u8 = if (image_type == 11)
+                    &.{ 0x81, 10, 0x01, 20, 30 }
+                else
+                    &.{ 10, 10, 20, 30 };
+                @memcpy(data[18..][0..payload.len], payload);
+                var reader: std.Io.Reader = .fixed(data[0 .. 18 + payload.len]);
+                var img = try parseTga(I, std.testing.allocator, &reader);
+                defer img.deinit(std.testing.allocator);
+
+                const expected: [4]u8 = switch (descriptor) {
+                    0 => .{ 10, 10, 20, 30 },
+                    0x10 => .{ 10, 10, 30, 20 },
+                    0x20 => .{ 20, 30, 10, 10 },
+                    0x30 => .{ 30, 20, 10, 10 },
+                    else => unreachable,
+                };
+                for (img.pixels, expected) |pixel, v| {
+                    if (I == image.ImageGray) {
+                        try std.testing.expectEqual(v, pixel);
+                    } else {
+                        try std.testing.expectEqualDeep(image.Pixel{ .r = v, .g = v, .b = v, .a = 255 }, pixel);
+                    }
+                }
+            }
+        }
+    }
+}
+
+test "reject oversized and truncated grayscale RLE packets" {
+    inline for (.{ image.ImageGray, image.Image }) |I| {
+        const header = [_]u8{ 0, 0, 11, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 1, 0, 8, 0 };
+        for ([_]u8{ 0x02, 0x82 }) |packet| {
+            const data = header ++ [_]u8{packet};
+            var reader: std.Io.Reader = .fixed(&data);
+            try std.testing.expectError(error.InvalidRlePacket, parseTga(I, std.testing.allocator, &reader));
+        }
+        for ([_]u8{ 0x01, 0x81 }) |packet| {
+            const data = header ++ [_]u8{packet};
+            var reader: std.Io.Reader = .fixed(&data);
+            try std.testing.expectError(error.EndOfStream, parseTga(I, std.testing.allocator, &reader));
+        }
+    }
 }

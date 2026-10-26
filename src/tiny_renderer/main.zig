@@ -19,18 +19,63 @@ const OutputType = enum {
     TGA,
 };
 
+const Model = struct {
+    const Self = @This();
+
+    mesh: mesh.Mesh,
+    diffuse: Image,
+    specular: Image,
+    normal: Image,
+
+    pub fn load(comptime name: []const u8, allocator: std.mem.Allocator, io: std.Io) !Self {
+        const model_path = "assets/obj/" ++ name;
+        var model = try mesh.loadObj(io, allocator, model_path ++ ".obj");
+        errdefer model.deinit(allocator);
+        var diffuse = try tiny_lab.tga.loadImage(Image, io, allocator, model_path ++ "_diffuse.tga");
+        errdefer diffuse.deinit(allocator);
+        var specular = try tiny_lab.tga.loadImage(Image, io, allocator, model_path ++ "_spec.tga");
+        errdefer specular.deinit(allocator);
+        const normal = try tiny_lab.tga.loadImage(Image, io, allocator, model_path ++ "_nm.tga");
+        return .{
+            .mesh = model,
+            .diffuse = diffuse,
+            .specular = specular,
+            .normal = normal,
+        };
+    }
+
+    pub fn deinit(self: *Self, allocator: std.mem.Allocator) void {
+        self.mesh.deinit(allocator);
+        self.diffuse.deinit(allocator);
+        self.specular.deinit(allocator);
+        self.normal.deinit(allocator);
+        self.* = undefined;
+    }
+};
+
 pub fn main(init: std.process.Init) !void {
     // Allocator
     const allocator = init.gpa;
 
-    // Load mesh
-    var model = try mesh.loadObj(init.io, allocator, "assets/obj/diablo3_pose/diablo3_pose.obj");
-    // var model = try mesh.loadObj(init.io, allocator, "assets/obj/african_head/african_head.obj");
-    defer model.deinit(allocator);
-    var normal = try tiny_lab.tga.loadImage(Image, init.io, allocator, "assets/obj/diablo3_pose/diablo3_pose_nm.tga");
-    defer normal.deinit(allocator);
-    var texture = try tiny_lab.tga.loadImage(Image, init.io, allocator, "assets/obj/diablo3_pose/diablo3_pose_diffuse.tga");
-    defer texture.deinit(allocator);
+    // Load models
+    const model_names = [_][]const u8{
+        "african_head/african_head",
+        "african_head/african_head_eye_outer",
+        "african_head/african_head_eye_inner",
+        // "diablo3_pose/diablo3_pose",
+    };
+    std.debug.assert(model_names.len > 0);
+    var models: [model_names.len]Model = undefined;
+    var loaded: usize = 0;
+    defer {
+        for (models[0..loaded]) |*model| model.deinit(allocator);
+    }
+    var max_vertices: usize = 0;
+    inline for (model_names) |name| {
+        models[loaded] = try Model.load(name, allocator, init.io);
+        max_vertices = @max(max_vertices, models[loaded].mesh.vertices.len);
+        loaded += 1;
+    }
 
     // Image
     const width = 512;
@@ -70,12 +115,15 @@ pub fn main(init: std.process.Init) !void {
         .mvp = mvp_mat,
         .model = model_mat,
         .normal_matrix = model_mat.invert().?.transpose(),
-        .object_color = zlm.vec3(1, 0, 0),
+        .object_color = zlm.vec3(1, 1, 1),
         .light_color = zlm.vec3(1, 1, 1),
         .light_pos = zlm.vec3(4, 4, 4),
         .view_pos = view_pos,
+        .diffuse_map = &models[0].diffuse,
+        .specular_map = &models[0].specular,
+        .normal_map = &models[0].normal,
     };
-    const vertex_outputs = try allocator.alloc(@TypeOf(shader).VertexOutput, model.vertices.len);
+    const vertex_outputs = try allocator.alloc(@TypeOf(shader).VertexOutput, max_vertices);
     defer allocator.free(vertex_outputs);
 
     const surface = try rl.loadTextureFromImage(.{
@@ -94,10 +142,15 @@ pub fn main(init: std.process.Init) !void {
         shader.mvp = shader.model.mul(vp_mat);
         shader.normal_matrix = shader.model.invert().?.transpose();
 
-        // Draw mesh
+        // Draw meshes
         const start = rl.getTime();
         target.clear(Pixel.black);
-        drawing_3d.drawMesh(@TypeOf(shader), &shader, &model, &target, vertex_outputs);
+        for (&models) |*model| {
+            shader.diffuse_map = &model.diffuse;
+            shader.specular_map = &model.specular;
+            shader.normal_map = &model.normal;
+            drawing_3d.drawMesh(@TypeOf(shader), &shader, &model.mesh, &target, vertex_outputs[0..model.mesh.vertices.len]);
+        }
         render_times[sample_count] = (rl.getTime() - start);
         sample_count += 1;
 
