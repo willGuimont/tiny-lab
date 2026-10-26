@@ -15,6 +15,7 @@ pub const Pixel = extern struct {
     pub const green: Pixel = .{ .r = 0, .g = 255, .b = 0 };
     pub const blue: Pixel = .{ .r = 0, .g = 0, .b = 255 };
     pub const yellow: Pixel = .{ .r = 255, .g = 200, .b = 0 };
+    pub const transparent: Pixel = .{ .r = 0, .g = 0, .b = 0, .a = 0 };
 
     pub fn asVec3(self: *const Self) zlm.Vec3 {
         return zlm.vec3(@floatFromInt(self.r), @floatFromInt(self.g), @floatFromInt(self.b));

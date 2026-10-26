@@ -86,7 +86,7 @@ pub fn main(init: std.process.Init) !void {
     defer allocator.free(depth_buffer);
 
     var target = try zgl.RenderTarget.init(try Image.init(width, height, img_buffer), try ImageF32.init(width, height, depth_buffer));
-    target.clear(Pixel.black);
+    target.clear(Pixel.transparent);
 
     const depth_out_buffer = try allocator.alloc(u8, width * height);
     defer allocator.free(depth_out_buffer);
