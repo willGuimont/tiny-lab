@@ -59,10 +59,10 @@ pub fn main(init: std.process.Init) !void {
 
     // Load models
     const model_names = [_][]const u8{
-        "african_head/african_head",
-        "african_head/african_head_eye_outer",
-        "african_head/african_head_eye_inner",
-        // "diablo3_pose/diablo3_pose",
+        // "african_head/african_head",
+        // "african_head/african_head_eye_inner",
+        // "african_head/african_head_eye_outer",
+        "diablo3_pose/diablo3_pose",
     };
     std.debug.assert(model_names.len > 0);
     var models: [model_names.len]Model = undefined;
@@ -144,12 +144,24 @@ pub fn main(init: std.process.Init) !void {
 
         // Draw meshes
         const start = rl.getTime();
-        target.clear(Pixel.black);
-        for (&models) |*model| {
+        target.clear(Pixel.transparent);
+        for (&models, model_names) |*model, name| {
             shader.diffuse_map = &model.diffuse;
             shader.specular_map = &model.specular;
             shader.normal_map = &model.normal;
-            drawing_3d.drawMesh(@TypeOf(shader), &shader, &model.mesh, &target, vertex_outputs[0..model.mesh.vertices.len]);
+            const transparent = std.mem.eql(
+                u8,
+                name,
+                "african_head/african_head_eye_outer",
+            );
+            drawing_3d.drawMesh(
+                @TypeOf(shader),
+                &shader,
+                &model.mesh,
+                &target,
+                vertex_outputs[0..model.mesh.vertices.len],
+                transparent,
+            );
         }
         render_times[sample_count] = (rl.getTime() - start);
         sample_count += 1;
@@ -163,6 +175,7 @@ pub fn main(init: std.process.Init) !void {
 
         // Raylib
         rl.beginDrawing();
+        rl.clearBackground(.black);
         rl.drawTexturePro(
             surface,
             .{

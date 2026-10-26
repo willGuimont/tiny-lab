@@ -68,7 +68,7 @@ pub fn drawRandomColorTriangles(model: *const mesh.Mesh, mvp: zlm.Mat4, img: *Im
     }
 }
 
-pub fn drawMesh(comptime S: type, shader: *const S, model: *const mesh.Mesh, target: *zgl.RenderTarget, outputs: []S.VertexOutput) void {
+pub fn drawMesh(comptime S: type, shader: *const S, model: *const mesh.Mesh, target: *zgl.RenderTarget, outputs: []S.VertexOutput, transparent: bool) void {
     std.debug.assert(outputs.len == model.vertices.len);
 
     for (model.vertices, outputs) |indices, *output| {
@@ -89,7 +89,7 @@ pub fn drawMesh(comptime S: type, shader: *const S, model: *const mesh.Mesh, tar
             const v1 = polygon.vertices[0];
             const v2 = polygon.vertices[i];
             const v3 = polygon.vertices[i + 1];
-            rasterizeTriangle(S, shader, .{ v1, v2, v3 }, @intCast(face_id), target);
+            rasterizeTriangle(S, shader, .{ v1, v2, v3 }, @intCast(face_id), target, transparent);
         }
     }
 }
@@ -132,6 +132,7 @@ fn rasterizeTriangle(
     tri: [3]S.VertexOutput,
     primitive_id: u32,
     target: *zgl.RenderTarget,
+    transparent: bool,
 ) void {
     // Shader can define `cull_back_faces` and `writes_depth` for fast paths
     // cull_back_faces short ciruits back facing triangles without going to the fragment shader
@@ -326,14 +327,30 @@ fn rasterizeTriangle(
                 continue;
             if (z >= target_depth) continue;
 
-            target.depth.set(x, y, z);
+            if (!transparent) target.depth.set(x, y, z);
 
             if (output.color) |color| {
+                var result = color;
+                if (transparent) {
+                    const alpha = std.math.clamp(color.w, 0, 1);
+                    if (alpha == 0) continue;
+
+                    const dst = target.image.get(x, y).asVec4().scale(1.0 / 255.0);
+                    const dst_weight = dst.w * (1 - alpha);
+                    const out_alpha = alpha + dst_weight;
+                    const rgb = color.swizzle("xyz").scale(alpha)
+                        .add(dst.swizzle("xyz").scale(dst_weight))
+                        .scale(1.0 / out_alpha);
+                    result = zlm.vec4(rgb.x, rgb.y, rgb.z, out_alpha);
+                } else {
+                    result.w = 1;
+                }
+
                 target.image.set(x, y, .{
-                    .r = channel(color.x),
-                    .g = channel(color.y),
-                    .b = channel(color.z),
-                    .a = channel(color.w),
+                    .r = channel(result.x),
+                    .g = channel(result.y),
+                    .b = channel(result.z),
+                    .a = channel(result.w),
                 });
             }
         }

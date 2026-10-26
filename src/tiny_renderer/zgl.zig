@@ -329,8 +329,8 @@ pub const PhongShader = struct {
     ) FragmentOutput {
         const uv = input.varyings.uv.swizzle("xy");
 
-        const sampleRgb = struct {
-            fn sample(map: anytype, tex_uv: zlm.Vec2) zlm.Vec3 {
+        const sampleRgba = struct {
+            fn sample(map: anytype, tex_uv: zlm.Vec2) zlm.Vec4 {
                 const x: usize = @intFromFloat(std.math.clamp(
                     tex_uv.x * @as(f32, @floatFromInt(map.width)),
                     0,
@@ -343,15 +343,16 @@ pub const PhongShader = struct {
                 ));
 
                 return map.get(x, y)
-                    .asVec3()
+                    .asVec4()
                     .scale(1.0 / 255.0);
             }
         }.sample;
 
-        const albedo = sampleRgb(self.diffuse_map, uv).mul(self.object_color);
-        const specular_color = sampleRgb(self.specular_map, uv);
+        const diffuse_sample = sampleRgba(self.diffuse_map, uv);
+        const albedo = diffuse_sample.swizzle("xyz").mul(self.object_color);
+        const specular_color = sampleRgba(self.specular_map, uv).swizzle("xyz");
 
-        const norm = sampleRgb(self.normal_map, uv)
+        const norm = sampleRgba(self.normal_map, uv).swizzle("xyz")
             .scale(2)
             .sub(zlm.Vec3.all(1.0))
             .transformDirection(self.normal_matrix)
@@ -394,8 +395,6 @@ pub const PhongShader = struct {
             .mul(albedo)
             .add(specular);
 
-        return .{
-            .color = color.swizzle("xyz1"),
-        };
+        return .{ .color = zlm.vec4(color.x, color.y, color.z, diffuse_sample.w) };
     }
 };
