@@ -137,12 +137,14 @@ pub fn main(init: std.process.Init) !void {
     };
 
     var vertex_inputs: [model_names.len][](@TypeOf(shader).VertexInput) = undefined;
-    inline for (models, 0..) |model, i| {
-        vertex_inputs[i] = try model.mesh.prepareVertexInput(@TypeOf(shader), &shader, allocator);
-    }
-    defer inline for (vertex_inputs) |vis| {
+    var prepared: usize = 0;
+    defer for (vertex_inputs[0..prepared]) |vis| {
         allocator.free(vis);
     };
+    inline for (models, 0..) |model, i| {
+        vertex_inputs[i] = try model.mesh.prepareVertexInput(@TypeOf(shader), &shader, allocator);
+        prepared += 1;
+    }
 
     const vertex_outputs = try allocator.alloc(@TypeOf(shader).VertexOutput, max_vertices);
     defer allocator.free(vertex_outputs);
