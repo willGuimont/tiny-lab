@@ -1,5 +1,9 @@
 const std = @import("std");
-const image = @import("image.zig");
+const images = @import("images.zig");
+
+const Pixel = images.Pixel;
+const Image = images.Image;
+const ImageGray = images.ImageGray;
 
 // Header
 const ColorMapType = enum(u8) {
@@ -60,12 +64,6 @@ pub const ImageData = struct {
     image_data: []const u8,
 };
 
-// Full image
-pub const Image = struct {
-    header: Header,
-    data: ImageData,
-};
-
 fn writeU16Le(writer: *std.Io.Writer, value: u16) !void {
     const bytes: [2]u8 = .{
         @truncate(value),
@@ -108,7 +106,7 @@ fn writeData(comptime P: type, writer: *std.Io.Writer, pixels: []const P) !void 
     switch (P) {
         u8 => try writer.writeAll(pixels),
         // Write in BGR
-        image.Pixel => for (pixels) |pixel| {
+        Pixel => for (pixels) |pixel| {
             try writer.writeAll(&.{
                 pixel.b,
                 pixel.g,
@@ -132,7 +130,7 @@ pub fn write(comptime P: type, writer: *std.Io.Writer, width: u16, height: u16, 
         .color_map = .none,
         .image_type = switch (P) {
             u8 => .grayscale,
-            image.Pixel => .true_color,
+            Pixel => .true_color,
             else => @compileError("Unsupported TGA pixel type"),
         },
         .color_map_spec = .{
@@ -147,13 +145,13 @@ pub fn write(comptime P: type, writer: *std.Io.Writer, width: u16, height: u16, 
             .height = height,
             .pixel_depth = switch (P) {
                 u8 => 8,
-                image.Pixel => 32,
+                Pixel => 32,
                 else => @compileError("Unsupported TGA pixel type"),
             },
             .image_desc = .{
                 .alpha_depth = switch (P) {
                     u8 => 0,
-                    image.Pixel => 8,
+                    Pixel => 8,
                     else => @compileError("Unsupported TGA pixel type"),
                 },
                 .right_to_left = false,
@@ -181,7 +179,7 @@ pub fn writeImage(comptime I: type, writer: *std.Io.Writer, img: *const I) !void
     );
 }
 
-fn readPixel(reader: *std.Io.Reader, depth: u8) !image.Pixel {
+fn readPixel(reader: *std.Io.Reader, depth: u8) !Pixel {
     if (depth == 8) {
         const v = try reader.takeByte();
         return .{ .r = v, .g = v, .b = v, .a = 255 };
@@ -285,11 +283,11 @@ fn parseTga(comptime I: type, allocator: std.mem.Allocator, reader: *std.Io.Read
 
     switch (image_type) {
         .grayscale, .rle_grayscale => {
-            if ((P != u8 and P != image.Pixel) or depth != 8)
+            if ((P != u8 and P != Pixel) or depth != 8)
                 return error.UnsupportedPixelFormat;
         },
         .true_color, .rle_true_color => {
-            if (P != image.Pixel or (depth != 24 and depth != 32))
+            if (P != Pixel or (depth != 24 and depth != 32))
                 return error.UnsupportedPixelFormat;
         },
         else => return error.UnsupportedImageType,
@@ -310,7 +308,7 @@ fn parseTga(comptime I: type, allocator: std.mem.Allocator, reader: *std.Io.Read
     const pixels = try allocator.alloc(P, w * h);
     errdefer allocator.free(pixels);
 
-    if (P == image.Pixel) {
+    if (P == Pixel) {
         switch (image_type) {
             .rle_true_color, .rle_grayscale => try readRle(P, reader, depth, pixels, w, h, right_to_left, top_to_bottom),
             .true_color, .grayscale => {
@@ -362,11 +360,11 @@ test "encode 1x1 true-color TGA" {
     var buffer: [22]u8 = undefined;
     var writer: std.Io.Writer = .fixed(&buffer);
 
-    const pixels = [_]image.Pixel{
+    const pixels = [_]Pixel{
         .{ .r = 1, .g = 2, .b = 3 },
     };
 
-    try write(image.Pixel, &writer, 1, 1, &pixels);
+    try write(Pixel, &writer, 1, 1, &pixels);
 
     const expected = [_]u8{
         // Header
@@ -391,7 +389,7 @@ test "encode 1x1 true-color TGA" {
 }
 
 test "decode grayscale and RLE grayscale into u8 or RGBA" {
-    inline for (.{ image.ImageGray, image.Image }) |I| {
+    inline for (.{ ImageGray, Image }) |I| {
         for ([_]u8{ 3, 11 }) |image_type| {
             for ([_]u8{ 0, 0x10, 0x20, 0x30 }) |descriptor| {
                 var data = [_]u8{
@@ -415,10 +413,10 @@ test "decode grayscale and RLE grayscale into u8 or RGBA" {
                     else => unreachable,
                 };
                 for (img.pixels, expected) |pixel, v| {
-                    if (I == image.ImageGray) {
+                    if (I == ImageGray) {
                         try std.testing.expectEqual(v, pixel);
                     } else {
-                        try std.testing.expectEqualDeep(image.Pixel{ .r = v, .g = v, .b = v, .a = 255 }, pixel);
+                        try std.testing.expectEqualDeep(Pixel{ .r = v, .g = v, .b = v, .a = 255 }, pixel);
                     }
                 }
             }
@@ -427,7 +425,7 @@ test "decode grayscale and RLE grayscale into u8 or RGBA" {
 }
 
 test "reject oversized and truncated grayscale RLE packets" {
-    inline for (.{ image.ImageGray, image.Image }) |I| {
+    inline for (.{ ImageGray, Image }) |I| {
         const header = [_]u8{ 0, 0, 11, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 1, 0, 8, 0 };
         for ([_]u8{ 0x02, 0x82 }) |packet| {
             const data = header ++ [_]u8{packet};

@@ -34,6 +34,16 @@ pub const Mesh = struct {
         allocator.free(self.faces);
         self.* = undefined;
     }
+
+    pub fn prepareVertexInput(self: *const Self, comptime S: type, shader: *S, allocator: std.mem.Allocator) ![]S.VertexInput {
+        const inputs = try allocator.alloc(S.VertexInput, self.vertices.len);
+        errdefer allocator.free(inputs);
+        for (self.vertices, inputs) |indices, *input| {
+            const vi = shader.vertexFromModel(indices, self);
+            input.* = vi;
+        }
+        return inputs;
+    }
 };
 
 fn computeTangents(
@@ -98,7 +108,7 @@ fn computeTangents(
     // Orthogonalize and compute handedness.
     for (mesh.vertices, 0..) |*vertex, i| {
         vertex.tangent = i;
-        
+
         const n = mesh.normals[vertex.normal].normalize();
 
         // Gram-Schmidt orthogonalization.

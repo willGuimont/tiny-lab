@@ -1,5 +1,8 @@
 const std = @import("std");
-const image = @import("image.zig");
+const images = @import("images.zig");
+
+const Pixel = images.Pixel;
+const Image = images.Image;
 
 pub const FileType = enum {
     P1, // ASCII bitmap
@@ -48,7 +51,7 @@ pub fn writeImage(comptime I: type, writer: *std.Io.Writer, img: *const I) !void
     const P = @TypeOf(img.pixels[0]);
     const magic = switch (P) {
         u8 => FileType.P5,
-        image.Pixel => FileType.P6,
+        Pixel => FileType.P6,
         else => @compileError("Expected grayscale or RGB pixels"),
     };
 
@@ -75,12 +78,12 @@ test "encode 1x1 RGB PPM" {
     var buffer: [14]u8 = undefined;
     var writer: std.Io.Writer = .fixed(&buffer);
 
-    var pixels = [_]image.Pixel{
+    var pixels = [_]Pixel{
         .{ .r = 1, .g = 2, .b = 3 },
     };
-    const img = try image.Image.init(1, 1, &pixels);
+    const img = try Image.init(1, 1, &pixels);
 
-    try writeImage(image.Image, &writer, &img);
+    try writeImage(Image, &writer, &img);
 
     try std.testing.expectEqualSlices(
         u8,

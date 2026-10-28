@@ -1,10 +1,10 @@
 const std = @import("std");
 const tiny_lab = @import("tiny_lab");
 
-const Pixel = tiny_lab.image.Pixel;
-const Image = tiny_lab.image.Image;
-const ImageF32 = tiny_lab.image.ImageF32;
-const mesh = tiny_lab.mesh;
+const Pixel = tiny_lab.images.Pixel;
+const Image = tiny_lab.images.Image;
+const ImageF32 = tiny_lab.images.ImageF32;
+const meshes = tiny_lab.meshes;
 const zlm = tiny_lab.zlm.as(f32);
 
 // Rendering target
@@ -228,7 +228,7 @@ pub const RandomColorShader = struct {
     // Uniforms
     mvp: zlm.Mat4,
 
-    pub fn vertexFromModel(self: *const Self, vi: mesh.VertexIndices, model: *const mesh.Mesh) VertexInput {
+    pub fn vertexFromModel(self: *const Self, vi: meshes.VertexIndices, model: *const meshes.Mesh) VertexInput {
         _ = self;
         return .{
             .position = model.positions[vi.position],
@@ -300,7 +300,7 @@ pub const PhongShader = struct {
     specular_map: *const Image,
     normal_map: *const Image,
 
-    pub fn vertexFromModel(self: *const Self, vi: mesh.VertexIndices, model: *const mesh.Mesh) VertexInput {
+    pub fn vertexFromModel(self: *const Self, vi: meshes.VertexIndices, model: *const meshes.Mesh) VertexInput {
         _ = self;
         return .{
             .position = model.positions[vi.position],

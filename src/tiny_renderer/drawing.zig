@@ -1,13 +1,13 @@
 const std = @import("std");
 const tiny_lab = @import("tiny_lab");
 
-const image = tiny_lab.image;
+const images = tiny_lab.images;
 const geom = tiny_lab.geometry;
 const zlm = tiny_lab.zlm.as(f32);
 
-const Pixel = image.Pixel;
-const Image = image.Image;
-const ImageF32 = image.ImageF32;
+const Pixel = images.Pixel;
+const Image = images.Image;
+const ImageF32 = images.ImageF32;
 
 pub fn lineBresenham(x0: i32, y0: i32, x1: i32, y1: i32, color: Pixel, img: *Image) void {
     if (x0 == x1) {

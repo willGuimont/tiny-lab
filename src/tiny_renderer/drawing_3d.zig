@@ -3,12 +3,13 @@ const tiny_lab = @import("tiny_lab");
 const drawing = @import("drawing.zig");
 const zgl = @import("zgl.zig");
 
-const Image = tiny_lab.image.Image;
+const geom = tiny_lab.geometry;
+const zlm = tiny_lab.zlm.as(f32);
+
+const Mesh = tiny_lab.meshes.Mesh;
+const Image = tiny_lab.images.Image;
 const ImageF32 = tiny_lab.image.ImageF32;
 const Pixel = tiny_lab.image.Pixel;
-const geom = tiny_lab.geometry;
-const mesh = tiny_lab.mesh;
-const zlm = tiny_lab.zlm.as(f32);
 
 fn project(vertex: zlm.Vec3, mvp: zlm.Mat4, width: usize, height: usize) zlm.Vec3 {
     const clip = zlm.Vec4.transform(
@@ -29,15 +30,15 @@ fn project(vertex: zlm.Vec3, mvp: zlm.Mat4, width: usize, height: usize) zlm.Vec
     );
 }
 
-pub fn drawWireframe(model: *const mesh.Mesh, mvp: zlm.Mat4, color: Pixel, img: *Image) void {
-    for (model.faces) |face| {
-        const vi1 = model.vertices[face.vertices[0]];
-        const vi2 = model.vertices[face.vertices[1]];
-        const vi3 = model.vertices[face.vertices[2]];
+pub fn drawWireframe(mesh: *const Mesh, mvp: zlm.Mat4, color: Pixel, img: *Image) void {
+    for (mesh.faces) |face| {
+        const vi1 = mesh.vertices[face.vertices[0]];
+        const vi2 = mesh.vertices[face.vertices[1]];
+        const vi3 = mesh.vertices[face.vertices[2]];
 
-        const v1 = project(model.positions[vi1.position], mvp, img.width, img.height);
-        const v2 = project(model.positions[vi2.position], mvp, img.width, img.height);
-        const v3 = project(model.positions[vi3.position], mvp, img.width, img.height);
+        const v1 = project(mesh.positions[vi1.position], mvp, img.width, img.height);
+        const v2 = project(mesh.positions[vi2.position], mvp, img.width, img.height);
+        const v3 = project(mesh.positions[vi3.position], mvp, img.width, img.height);
 
         const v1x: i32 = @intFromFloat(@round(v1.x));
         const v1y: i32 = @intFromFloat(@round(v1.y));
@@ -52,15 +53,15 @@ pub fn drawWireframe(model: *const mesh.Mesh, mvp: zlm.Mat4, color: Pixel, img: 
     }
 }
 
-pub fn drawRandomColorTriangles(model: *const mesh.Mesh, mvp: zlm.Mat4, img: *Image, depth: *ImageF32, rand: std.Random) void {
-    for (model.faces) |face| {
-        const vi1 = model.vertices[face.vertices[0]];
-        const vi2 = model.vertices[face.vertices[1]];
-        const vi3 = model.vertices[face.vertices[2]];
+pub fn drawRandomColorTriangles(mesh: *const Mesh, mvp: zlm.Mat4, img: *Image, depth: *ImageF32, rand: std.Random) void {
+    for (mesh.faces) |face| {
+        const vi1 = mesh.vertices[face.vertices[0]];
+        const vi2 = mesh.vertices[face.vertices[1]];
+        const vi3 = mesh.vertices[face.vertices[2]];
 
-        const v1 = project(model.positions[vi1.position], mvp, img.width, img.height);
-        const v2 = project(model.positions[vi2.position], mvp, img.width, img.height);
-        const v3 = project(model.positions[vi3.position], mvp, img.width, img.height);
+        const v1 = project(mesh.positions[vi1.position], mvp, img.width, img.height);
+        const v2 = project(mesh.positions[vi2.position], mvp, img.width, img.height);
+        const v3 = project(mesh.positions[vi3.position], mvp, img.width, img.height);
 
         const color: Pixel = .{ .r = rand.int(u8), .g = rand.int(u8), .b = rand.int(u8) };
 
@@ -68,17 +69,15 @@ pub fn drawRandomColorTriangles(model: *const mesh.Mesh, mvp: zlm.Mat4, img: *Im
     }
 }
 
-pub fn drawMesh(comptime S: type, shader: *const S, model: *const mesh.Mesh, target: *zgl.RenderTarget, outputs: []S.VertexOutput, transparent: bool) void {
-    std.debug.assert(outputs.len == model.vertices.len);
+pub fn drawMesh(comptime S: type, shader: *const S, mesh: *const Mesh, target: *zgl.RenderTarget, inputs: []S.VertexInput, outputs: []S.VertexOutput, transparent: bool) void {
+    std.debug.assert(outputs.len == mesh.vertices.len);
 
-    for (model.vertices, outputs) |indices, *output| {
-        // TODO cache vi to model
-        const vi = shader.vertexFromModel(indices, model);
+    for (inputs, outputs) |vi, *output| {
         output.* = shader.vertex(vi);
     }
 
     // TODO sort triangles by mean depth (near to far)
-    for (model.faces, 0..) |face, face_id| {
+    for (mesh.faces, 0..) |face, face_id| {
         const vertices: [3]S.VertexOutput = .{
             outputs[face.vertices[0]],
             outputs[face.vertices[1]],

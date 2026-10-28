@@ -6,13 +6,15 @@ const zgl = @import("zgl.zig");
 
 const rl = @import("raylib");
 
-const Image = image.Image;
-const ImageGray = image.ImageGray;
-const ImageF32 = image.ImageF32;
-const Pixel = image.Pixel;
-const image = tiny_lab.image;
-const mesh = tiny_lab.mesh;
+const images = tiny_lab.images;
+const meshes = tiny_lab.meshes;
 const zlm = tiny_lab.zlm.as(f32);
+
+const Image = images.Image;
+const ImageGray = images.ImageGray;
+const ImageF32 = images.ImageF32;
+const Pixel = images.Pixel;
+const Mesh = meshes.Mesh;
 
 const OutputType = enum {
     Netbmp,
@@ -22,14 +24,14 @@ const OutputType = enum {
 const Model = struct {
     const Self = @This();
 
-    mesh: mesh.Mesh,
+    mesh: Mesh,
     diffuse: Image,
     specular: Image,
     normal: Image,
 
     pub fn load(comptime name: []const u8, allocator: std.mem.Allocator, io: std.Io) !Self {
         const model_path = "assets/obj/" ++ name;
-        var model = try mesh.loadObj(io, allocator, model_path ++ ".obj");
+        var model = try meshes.loadObj(io, allocator, model_path ++ ".obj");
         errdefer model.deinit(allocator);
         var diffuse = try tiny_lab.tga.loadImage(Image, io, allocator, model_path ++ "_diffuse.tga");
         errdefer diffuse.deinit(allocator);
@@ -133,6 +135,15 @@ pub fn main(init: std.process.Init) !void {
         .specular_map = &models[0].specular,
         .normal_map = &models[0].normal,
     };
+
+    var vertex_inputs: [model_names.len][](@TypeOf(shader).VertexInput) = undefined;
+    inline for (models, 0..) |model, i| {
+        vertex_inputs[i] = try model.mesh.prepareVertexInput(@TypeOf(shader), &shader, allocator);
+    }
+    defer inline for (vertex_inputs) |vis| {
+        allocator.free(vis);
+    };
+
     const vertex_outputs = try allocator.alloc(@TypeOf(shader).VertexOutput, max_vertices);
     defer allocator.free(vertex_outputs);
 
@@ -155,7 +166,7 @@ pub fn main(init: std.process.Init) !void {
         // Draw meshes
         const start = rl.getTime();
         target.clear(Pixel.transparent);
-        for (&models, model_names) |*model, name| {
+        for (&models, &vertex_inputs, model_names) |*model, vis, name| {
             shader.diffuse_map = &model.diffuse;
             shader.specular_map = &model.specular;
             shader.normal_map = &model.normal;
@@ -169,6 +180,7 @@ pub fn main(init: std.process.Init) !void {
                 &shader,
                 &model.mesh,
                 &target,
+                vis,
                 vertex_outputs[0..model.mesh.vertices.len],
                 transparent,
             );
