@@ -40,14 +40,6 @@ const Model = struct {
         var normal = try tiny_lab.tga.loadImage(Image, io, allocator, model_path ++ "_nm_tangent.tga");
         errdefer normal.deinit(allocator);
 
-        if (diffuse.width != specular.width or
-            diffuse.height != specular.height or
-            diffuse.width != normal.width or
-            diffuse.height != normal.height)
-        {
-            return error.TextureDimensionsMismatch;
-        }
-
         return .{
             .mesh = model,
             .diffuse = diffuse,
@@ -75,6 +67,7 @@ pub fn main(init: std.process.Init) !void {
         // "african_head/african_head_eye_inner",
         // "african_head/african_head_eye_outer",
         "diablo3_pose/diablo3_pose",
+        "floor",
     };
 
     var models: [model_names.len]Model = undefined;
@@ -92,13 +85,11 @@ pub fn main(init: std.process.Init) !void {
     // Image
     const width = 512;
     const height = 512;
-    const img_buffer = try allocator.alloc(Pixel, width * height);
-    defer allocator.free(img_buffer);
-    const depth_buffer = try allocator.alloc(f32, width * height);
-    defer allocator.free(depth_buffer);
 
-    var target = try zgl.RenderTarget.init(try Image.init(width, height, img_buffer), try ImageF32.init(width, height, depth_buffer));
-    target.clear(Pixel.transparent);
+    var target = try zgl.RenderTarget.init(width, height, allocator);
+    defer target.deinit(allocator);
+    var target_light = try zgl.RenderTarget.init(width, height, allocator);
+    defer target_light.deinit(allocator);
 
     const depth_out_buffer = try allocator.alloc(u8, width * height);
     defer allocator.free(depth_out_buffer);
@@ -115,25 +106,47 @@ pub fn main(init: std.process.Init) !void {
     var timings: RenderTimings = .{};
 
     // Setup rendering
-    const theta: f32 = 0;
+    var theta: f32 = 0;
+
     var model_mat = zlm.Mat4.identity;
     const view_pos = zlm.vec3(0, 0, 3);
-    const view_mat = zlm.Mat4.createLookAt(view_pos, zlm.vec3(0, 0, 0), zlm.vec3(0, 1, 0));
+    const view_mat = zlm.Mat4.createLookAt(view_pos, zlm.Vec3.zero, zlm.Vec3.unitY);
     const proj_mat = zlm.Mat4.createPerspective(zlm.toRadians(45.0), width / height, 0.5, 5);
     const vp_mat = view_mat.mul(proj_mat);
     const mvp_mat = model_mat.mul(vp_mat);
-    // var shader: zgl.RandomColorShader = .{ .mvp = mvp };
+    const light_pos = zlm.vec3(4, 4, 4);
+    const light_view = zlm.Mat4.createLookAt(
+        light_pos,
+        zlm.Vec3.zero,
+        zlm.Vec3.unitY,
+    );
+    const light_proj = zlm.Mat4.createOrthogonal(
+        -2,
+        2,
+        -2,
+        2,
+        0.5,
+        20,
+    );
+
+    var shader_light: zgl.LightShader = .{
+        .mvp = model_mat.mul(light_view).mul(light_proj),
+    };
     var shader: zgl.PhongShader = .{
         .mvp = mvp_mat,
         .model = model_mat,
         .normal_matrix = model_mat.invert().?.transpose(),
         .object_color = zlm.vec3(1, 1, 1),
+        .ambient_str = 0.4,
         .light_color = zlm.vec3(1, 1, 1),
-        .light_pos = zlm.vec3(4, 4, 4),
+        .light_pos = light_pos,
         .view_pos = view_pos,
         .diffuse_map = &models[0].diffuse,
         .specular_map = &models[0].specular,
+        .spec_str = 0.5,
         .normal_map = &models[0].normal,
+        .light_mat = shader_light.mvp,
+        .light_depth = &target_light.depth,
     };
 
     var vertex_inputs: [model_names.len][](@TypeOf(shader).VertexInput) = undefined;
@@ -148,6 +161,8 @@ pub fn main(init: std.process.Init) !void {
 
     const vertex_outputs = try allocator.alloc(@TypeOf(shader).VertexOutput, max_vertices);
     defer allocator.free(vertex_outputs);
+    const vertex_light_outputs = try allocator.alloc(@TypeOf(shader_light).VertexOutput, max_vertices);
+    defer allocator.free(vertex_light_outputs);
 
     const surface = try rl.loadTextureFromImage(.{
         .data = @ptrCast(target.image.pixels.ptr),
@@ -159,14 +174,40 @@ pub fn main(init: std.process.Init) !void {
     defer rl.unloadTexture(surface);
 
     while (!rl.windowShouldClose()) {
-        // Update mat
-        // theta += 1 * rl.getFrameTime();
-        shader.model = zlm.Mat4.createAngleAxis(zlm.vec3(0, 1, 0), theta);
-        shader.mvp = shader.model.mul(vp_mat);
-        shader.normal_matrix = shader.model.invert().?.transpose();
+        theta += rl.getFrameTime();
+        shader.light_pos = zlm.vec3(
+            light_pos.x * @cos(theta) + light_pos.z * @sin(theta),
+            light_pos.y,
+            -light_pos.x * @sin(theta) + light_pos.z * @cos(theta),
+        );
+        shader_light.mvp = shader.model.mul(zlm.Mat4.createLookAt(
+            shader.light_pos,
+            zlm.Vec3.zero,
+            zlm.Vec3.unitY,
+        )).mul(light_proj);
+        shader.light_mat = shader_light.mvp;
+
+        const start = rl.getTime();
+        // Light pass
+        target_light.clear(Pixel.transparent);
+        for (&models, &vertex_inputs, model_names) |*model, vis, name| {
+            const transparent = std.mem.eql(
+                u8,
+                name,
+                "african_head/african_head_eye_outer",
+            );
+            drawing_3d.drawMesh(
+                @TypeOf(shader_light),
+                &shader_light,
+                &model.mesh,
+                &target_light,
+                vis,
+                vertex_light_outputs[0..model.mesh.vertices.len],
+                transparent,
+            );
+        }
 
         // Draw meshes
-        const start = rl.getTime();
         target.clear(Pixel.transparent);
         for (&models, &vertex_inputs, model_names) |*model, vis, name| {
             shader.diffuse_map = &model.diffuse;
@@ -292,4 +333,8 @@ fn writeImage(comptime T: OutputType, comptime I: type, io: std.Io, path: []cons
     }
 
     try file_writer.interface.flush();
+}
+
+test {
+    std.testing.refAllDecls(zgl);
 }

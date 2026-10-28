@@ -170,10 +170,10 @@ pub fn parseObj(allocator: std.mem.Allocator, reader: *std.Io.Reader) !Mesh {
 
             try positions.append(allocator, zlm.vec3(x, y, z));
         } else if (std.mem.eql(u8, kind, "vt")) {
-            // Texture coordinate (u v w)
+            // Texture coordinate (u v w) or (u v)
             const u = try std.fmt.parseFloat(f32, iter.next().?);
             const v = try std.fmt.parseFloat(f32, iter.next().?);
-            const w = try std.fmt.parseFloat(f32, iter.next().?);
+            const w = if (iter.next()) |token| try std.fmt.parseFloat(f32, token) else 0;
 
             try textcoords.append(allocator, zlm.vec3(u, v, w));
         } else if (std.mem.eql(u8, kind, "vn")) {
