@@ -7,6 +7,15 @@ const projects = [_][]const u8{
 pub fn build(b: *std.Build) !void {
     const target = b.standardTargetOptions(.{});
     const optimize = b.standardOptimizeOption(.{});
+    if (target.result.os.tag == .emscripten) {
+        b.getInstallStep().dependOn(&b.addInstallFileWithDir(b.path("web/index.html"), .{ .custom = "web" }, "index.html").step);
+        b.getInstallStep().dependOn(&b.addInstallFileWithDir(b.path("web/fonts.css"), .{ .custom = "web" }, "fonts.css").step);
+        b.getInstallStep().dependOn(&b.addInstallDirectory(.{
+            .source_dir = b.path("web/fonts"),
+            .install_dir = .{ .custom = "web" },
+            .install_subdir = "fonts",
+        }).step);
+    }
     const shared = b.addModule("tiny_lab", .{
         .root_source_file = b.path("src/tiny_lab.zig"),
         .target = target,
@@ -50,6 +59,10 @@ pub fn build(b: *std.Build) !void {
             }
             emcc.addArg("-sUSE_GLFW=3");
             emcc.addArg("-sFORCE_FILESYSTEM=1");
+            emcc.addArg("-sALLOW_MEMORY_GROWTH=1");
+            emcc.addArg("-sASYNCIFY");
+            emcc.addArg("--shell-file");
+            emcc.addFileArg(b.path("web/tiny_renderer.html"));
             emcc.addArg("--preload-file");
             emcc.addArg("assets@assets");
             emcc.addArtifactArg(raylib_artifact);

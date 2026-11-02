@@ -374,6 +374,7 @@ pub const PhongShader = struct {
 
         const diffuse_sample = sampleTexture(self.diffuse_map, uv);
         const albedo = diffuse_sample.swizzle("xyz").mul(self.object_color);
+        // TODO add ambient occlusion (SSAO)
         const ambient = self.light_color.scale(self.ambient_str);
 
         // Shadow test before expensive lighting computations.

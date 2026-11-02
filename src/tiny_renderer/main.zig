@@ -1,4 +1,5 @@
 const std = @import("std");
+const builtin = @import("builtin");
 const tiny_lab = @import("tiny_lab");
 const drawing = @import("drawing.zig");
 const drawing_3d = @import("drawing_3d.zig");
@@ -101,7 +102,7 @@ pub fn main(init: std.process.Init) !void {
     rl.initWindow(screen_width, screen_height, "tiny_renderer");
     defer rl.closeWindow();
     rl.setTargetFPS(1000);
-    var render_times: [300]f64 = undefined;
+    var render_times: [if (builtin.os.tag == .emscripten) 30 else 300]f64 = undefined;
     var sample_count: usize = 0;
     var timings: RenderTimings = .{};
 

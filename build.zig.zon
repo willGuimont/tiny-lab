@@ -18,6 +18,8 @@
         "build.zig",
         "build.zig.zon",
         "src",
+        "web",
+        "assets",
         "README.md",
     },
 }
