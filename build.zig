@@ -66,6 +66,9 @@ pub fn build(b: *std.Build) !void {
     const raylib_artifact = raylib_dep.artifact("raylib");
 
     for (projects) |name| {
+        // The serial CLI uses Linux terminal APIs and cannot run in a browser.
+        if (target.result.os.tag == .emscripten and std.mem.eql(u8, name, "tiny_can")) continue;
+
         const root_module = b.createModule(.{
             .root_source_file = b.path(b.fmt("src/{s}/main.zig", .{name})),
             .target = target,
@@ -82,7 +85,6 @@ pub fn build(b: *std.Build) !void {
                 .name = b.fmt("{s}.html", .{name}),
                 .root_module = root_module,
             });
-            if (std.mem.eql(u8, name, "tiny_can")) wasm.step.dependOn(&fmt_can_gen.step);
             const emcc = b.addRunFile(emsdk.path("upstream/emscripten/emcc.py"));
             switch (optimize) {
                 .Debug => emcc.addArg("-O0"),

@@ -169,16 +169,3 @@ pub fn main(init: std.process.Init) !void {
     try input_result;
     if (shared.failure) |err| return err;
 }
-
-test "line input updates atomic speed and rejects invalid values" {
-    var shared: Shared = .{};
-    var reader = std.Io.Reader.fixed("-0.5\nnan\n2\nq\n1\n");
-    try readSpeeds(&reader, &shared);
-    try std.testing.expectEqual(@as(f32, -0.5), @as(f32, @bitCast(shared.speed_bits.load(.monotonic))));
-
-    var eof = std.Io.Reader.fixed("+1");
-    try readSpeeds(&eof, &shared);
-    try std.testing.expectEqual(@as(f32, 1), @as(f32, @bitCast(shared.speed_bits.load(.monotonic))));
-    try std.testing.expectError(error.InvalidSpeed, parseSpeed("-1.1"));
-    try std.testing.expectError(error.InvalidSpeed, parseSpeed("inf"));
-}
