@@ -80,9 +80,10 @@ fn generateFrames(writer: *std.Io.Writer, frames: std.json.ArrayHashMap(Frame), 
         const frame = entry.value_ptr.*;
         if (frame.lengthBytes > 8 or frame.arbId > 0x1fffffff or frame.arbId & 0x3f != 0) return error.InvalidFrame;
 
-        try writer.print("\npub const {s} = struct {{\n    const Self = @This();\n    pub const arb_id: u32 = 0x{x};\n    pub const length: u8 = {d};\n    pub const is_rtr = {};\n", .{ name, frame.arbId, frame.lengthBytes, frame.rtr orelse false });
+        try writer.print("\npub const {s} = struct {{\n    const Self = @This();\n\n    pub const arb_id: u32 = 0x{x};\n    pub const length: u8 = {d};\n    pub const is_rtr = {};\n", .{ name, frame.arbId, frame.lengthBytes, frame.rtr orelse false });
         if (frame.defaultPeriodMs) |period| try writer.print("    pub const default_period_ms: u32 = {d};\n", .{period});
         if (frame.enabledByDefault) |enabled| try writer.print("    pub const enabled_by_default = {};\n", .{enabled});
+        try writer.print("\n", .{});
 
         var signals = frame.signals.map.iterator();
 
@@ -137,7 +138,7 @@ fn generateFrames(writer: *std.Io.Writer, frames: std.json.ArrayHashMap(Frame), 
         try writer.writeAll("        };\n    }\n");
 
         if (builders) {
-            try writer.writeAll("\n    pub fn encode(self: Self, device_id: u6) CanFrame {\n        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };\n");
+            try writer.writeAll("\n    pub fn encode(self: Self, device_id: u6) CanFrame {\n        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };\n");
             var fields: usize = 0;
             if (!(frame.rtr orelse false)) {
                 signals = frame.signals.map.iterator();

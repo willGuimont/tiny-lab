@@ -7,11 +7,13 @@ const spark_device_id_mask: u32 = 0x3f;
 
 pub const LEGACY_STATUS_0 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2051800;
     pub const length: u8 = 8;
     pub const is_rtr = false;
     pub const default_period_ms: u32 = 1000;
     pub const enabled_by_default = true;
+
     APPLIED_OUTPUT: u16 = 0,
     FAULTS_AND_STICKY_FAULTS: u32 = 0,
     OTHER_SIGNALS: u16 = 0,
@@ -38,11 +40,13 @@ pub const LEGACY_STATUS_0 = struct {
 
 pub const BOOTLOADER_0 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x205b000;
     pub const length: u8 = 8;
     pub const is_rtr = false;
     pub const default_period_ms: u32 = 200;
     pub const enabled_by_default = true;
+
     BL_MAJOR: u8 = 0,
     BL_MINOR: u8 = 0,
     PRODUCT_ID: u16 = 0,
@@ -72,11 +76,13 @@ pub const BOOTLOADER_0 = struct {
 
 pub const STATUS_0 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x205b800;
     pub const length: u8 = 8;
     pub const is_rtr = false;
     pub const default_period_ms: u32 = 10;
     pub const enabled_by_default = true;
+
     APPLIED_OUTPUT: i16 = 0,
     VOLTAGE: u12 = 0,
     CURRENT: u12 = 0,
@@ -127,11 +133,13 @@ pub const STATUS_0 = struct {
 
 pub const STATUS_1 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x205b840;
     pub const length: u8 = 8;
     pub const is_rtr = false;
     pub const default_period_ms: u32 = 250;
     pub const enabled_by_default = true;
+
     OTHER_FAULT: bool = false,
     MOTOR_TYPE_FAULT: bool = false,
     SENSOR_FAULT: bool = false,
@@ -248,11 +256,13 @@ pub const STATUS_1 = struct {
 
 pub const STATUS_2 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x205b880;
     pub const length: u8 = 8;
     pub const is_rtr = false;
     pub const default_period_ms: u32 = 20;
     pub const enabled_by_default = false;
+
     PRIMARY_ENCODER_VELOCITY: f32 = 0,
     PRIMARY_ENCODER_POSITION: f32 = 0,
 
@@ -276,11 +286,13 @@ pub const STATUS_2 = struct {
 
 pub const STATUS_3 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x205b8c0;
     pub const length: u8 = 8;
     pub const is_rtr = false;
     pub const default_period_ms: u32 = 20;
     pub const enabled_by_default = false;
+
     ANALOG_VOLTAGE: u10 = 0,
     ANALOG_VELOCITY: i22 = 0,
     ANALOG_POSITION: f32 = 0,
@@ -307,11 +319,13 @@ pub const STATUS_3 = struct {
 
 pub const STATUS_4 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x205b900;
     pub const length: u8 = 8;
     pub const is_rtr = false;
     pub const default_period_ms: u32 = 20;
     pub const enabled_by_default = false;
+
     EXTERNAL_OR_ALT_ENCODER_VELOCITY: f32 = 0,
     EXTERNAL_OR_ALT_ENCODER_POSITION: f32 = 0,
 
@@ -335,11 +349,13 @@ pub const STATUS_4 = struct {
 
 pub const STATUS_5 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x205b940;
     pub const length: u8 = 8;
     pub const is_rtr = false;
     pub const default_period_ms: u32 = 20;
     pub const enabled_by_default = false;
+
     DUTY_CYCLE_ENCODER_VELOCITY: f32 = 0,
     DUTY_CYCLE_ENCODER_POSITION: f32 = 0,
 
@@ -363,11 +379,13 @@ pub const STATUS_5 = struct {
 
 pub const STATUS_6 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x205b980;
     pub const length: u8 = 8;
     pub const is_rtr = false;
     pub const default_period_ms: u32 = 20;
     pub const enabled_by_default = false;
+
     UNADJUSTED_DUTY_CYCLE: u16 = 0,
     DUTY_CYCLE_PERIOD: u16 = 0,
     DUTY_CYCLE_NO_SIGNAL: bool = false,
@@ -394,11 +412,13 @@ pub const STATUS_6 = struct {
 
 pub const STATUS_7 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x205b9c0;
     pub const length: u8 = 8;
     pub const is_rtr = false;
     pub const default_period_ms: u32 = 20;
     pub const enabled_by_default = false;
+
     I_ACCUMULATION: f32 = 0,
 
     pub const scaling = struct {
@@ -419,11 +439,13 @@ pub const STATUS_7 = struct {
 
 pub const STATUS_8 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x205ba00;
     pub const length: u8 = 8;
     pub const is_rtr = false;
     pub const default_period_ms: u32 = 20;
     pub const enabled_by_default = false;
+
     SETPOINT: f32 = 0,
     IS_AT_SETPOINT: bool = false,
     SELECTED_PID_SLOT: u4 = 0,
@@ -450,11 +472,13 @@ pub const STATUS_8 = struct {
 
 pub const STATUS_9 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x205ba40;
     pub const length: u8 = 8;
     pub const is_rtr = false;
     pub const default_period_ms: u32 = 100;
     pub const enabled_by_default = false;
+
     MAXMOTION_POSITION_SETPOINT: f32 = 0,
     MAXMOTION_VELOCITY_SETPOINT: f32 = 0,
 
@@ -478,11 +502,13 @@ pub const STATUS_9 = struct {
 
 pub const UNIQUE_ID_BROADCAST = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x205bc00;
     pub const length: u8 = 4;
     pub const is_rtr = false;
     pub const default_period_ms: u32 = 2000;
     pub const enabled_by_default = true;
+
     UNIQUE_ID: u32 = 0,
 
     pub const scaling = struct {
@@ -503,9 +529,11 @@ pub const UNIQUE_ID_BROADCAST = struct {
 
 pub const VELOCITY_SETPOINT = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2050000;
     pub const length: u8 = 8;
     pub const is_rtr = false;
+
     SETPOINT: f32 = 0,
     ARBITRARY_FEEDFORWARD: i16 = 0,
     PID_SLOT: u2 = 0,
@@ -533,7 +561,7 @@ pub const VELOCITY_SETPOINT = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u32, &frame.data, 0, @bitCast(self.SETPOINT), .little);
         std.mem.writePackedInt(i16, &frame.data, 32, self.ARBITRARY_FEEDFORWARD, .little);
         std.mem.writePackedInt(u2, &frame.data, 48, self.PID_SLOT, .little);
@@ -544,9 +572,11 @@ pub const VELOCITY_SETPOINT = struct {
 
 pub const DUTY_CYCLE_SETPOINT = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2050080;
     pub const length: u8 = 8;
     pub const is_rtr = false;
+
     SETPOINT: f32 = 0,
     ARBITRARY_FEEDFORWARD: i16 = 0,
     PID_SLOT: u2 = 0,
@@ -574,7 +604,7 @@ pub const DUTY_CYCLE_SETPOINT = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u32, &frame.data, 0, @bitCast(self.SETPOINT), .little);
         std.mem.writePackedInt(i16, &frame.data, 32, self.ARBITRARY_FEEDFORWARD, .little);
         std.mem.writePackedInt(u2, &frame.data, 48, self.PID_SLOT, .little);
@@ -585,9 +615,11 @@ pub const DUTY_CYCLE_SETPOINT = struct {
 
 pub const POSITION_SETPOINT = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2050100;
     pub const length: u8 = 8;
     pub const is_rtr = false;
+
     SETPOINT: f32 = 0,
     ARBITRARY_FEEDFORWARD: i16 = 0,
     PID_SLOT: u2 = 0,
@@ -615,7 +647,7 @@ pub const POSITION_SETPOINT = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u32, &frame.data, 0, @bitCast(self.SETPOINT), .little);
         std.mem.writePackedInt(i16, &frame.data, 32, self.ARBITRARY_FEEDFORWARD, .little);
         std.mem.writePackedInt(u2, &frame.data, 48, self.PID_SLOT, .little);
@@ -626,9 +658,11 @@ pub const POSITION_SETPOINT = struct {
 
 pub const VOLTAGE_SETPOINT = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2050140;
     pub const length: u8 = 8;
     pub const is_rtr = false;
+
     SETPOINT: f32 = 0,
     ARBITRARY_FEEDFORWARD: i16 = 0,
     PID_SLOT: u2 = 0,
@@ -656,7 +690,7 @@ pub const VOLTAGE_SETPOINT = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u32, &frame.data, 0, @bitCast(self.SETPOINT), .little);
         std.mem.writePackedInt(i16, &frame.data, 32, self.ARBITRARY_FEEDFORWARD, .little);
         std.mem.writePackedInt(u2, &frame.data, 48, self.PID_SLOT, .little);
@@ -667,9 +701,11 @@ pub const VOLTAGE_SETPOINT = struct {
 
 pub const CURRENT_SETPOINT = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2050180;
     pub const length: u8 = 8;
     pub const is_rtr = false;
+
     SETPOINT: f32 = 0,
     ARBITRARY_FEEDFORWARD: i16 = 0,
     PID_SLOT: u2 = 0,
@@ -697,7 +733,7 @@ pub const CURRENT_SETPOINT = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u32, &frame.data, 0, @bitCast(self.SETPOINT), .little);
         std.mem.writePackedInt(i16, &frame.data, 32, self.ARBITRARY_FEEDFORWARD, .little);
         std.mem.writePackedInt(u2, &frame.data, 48, self.PID_SLOT, .little);
@@ -708,9 +744,11 @@ pub const CURRENT_SETPOINT = struct {
 
 pub const MAXMOTION_POSITION_SETPOINT = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2050200;
     pub const length: u8 = 8;
     pub const is_rtr = false;
+
     SETPOINT: f32 = 0,
     ARBITRARY_FEEDFORWARD: i16 = 0,
     PID_SLOT: u2 = 0,
@@ -738,7 +776,7 @@ pub const MAXMOTION_POSITION_SETPOINT = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u32, &frame.data, 0, @bitCast(self.SETPOINT), .little);
         std.mem.writePackedInt(i16, &frame.data, 32, self.ARBITRARY_FEEDFORWARD, .little);
         std.mem.writePackedInt(u2, &frame.data, 48, self.PID_SLOT, .little);
@@ -749,9 +787,11 @@ pub const MAXMOTION_POSITION_SETPOINT = struct {
 
 pub const MAXMOTION_VELOCITY_SETPOINT = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2050240;
     pub const length: u8 = 8;
     pub const is_rtr = false;
+
     SETPOINT: f32 = 0,
     ARBITRARY_FEEDFORWARD: i16 = 0,
     PID_SLOT: u2 = 0,
@@ -779,7 +819,7 @@ pub const MAXMOTION_VELOCITY_SETPOINT = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u32, &frame.data, 0, @bitCast(self.SETPOINT), .little);
         std.mem.writePackedInt(i16, &frame.data, 32, self.ARBITRARY_FEEDFORWARD, .little);
         std.mem.writePackedInt(u2, &frame.data, 48, self.PID_SLOT, .little);
@@ -790,9 +830,11 @@ pub const MAXMOTION_VELOCITY_SETPOINT = struct {
 
 pub const SET_STATUSES_ENABLED = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2050400;
     pub const length: u8 = 4;
     pub const is_rtr = false;
+
     MASK: u16 = 0,
     ENABLED_BITFIELD: u16 = 0,
 
@@ -814,7 +856,7 @@ pub const SET_STATUSES_ENABLED = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u16, &frame.data, 0, self.MASK, .little);
         std.mem.writePackedInt(u16, &frame.data, 16, self.ENABLED_BITFIELD, .little);
         return frame;
@@ -823,9 +865,11 @@ pub const SET_STATUSES_ENABLED = struct {
 
 pub const SET_STATUSES_ENABLED_RESPONSE = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2050440;
     pub const length: u8 = 5;
     pub const is_rtr = false;
+
     RESULT_CODE: u8 = 0,
     SPECIFIED_MASK: u16 = 0,
     ENABLED_BITFIELD: u16 = 0,
@@ -850,7 +894,7 @@ pub const SET_STATUSES_ENABLED_RESPONSE = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u8, &frame.data, 0, self.RESULT_CODE, .little);
         std.mem.writePackedInt(u16, &frame.data, 8, self.SPECIFIED_MASK, .little);
         std.mem.writePackedInt(u16, &frame.data, 24, self.ENABLED_BITFIELD, .little);
@@ -860,9 +904,11 @@ pub const SET_STATUSES_ENABLED_RESPONSE = struct {
 
 pub const PERSIST_PARAMETERS_RESPONSE = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2050500;
     pub const length: u8 = 1;
     pub const is_rtr = false;
+
     RESULT_CODE: u8 = 0,
 
     pub const scaling = struct {
@@ -881,7 +927,7 @@ pub const PERSIST_PARAMETERS_RESPONSE = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u8, &frame.data, 0, self.RESULT_CODE, .little);
         return frame;
     }
@@ -889,9 +935,11 @@ pub const PERSIST_PARAMETERS_RESPONSE = struct {
 
 pub const RESET_SAFE_PARAMETERS = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2050540;
     pub const length: u8 = 2;
     pub const is_rtr = false;
+
     MAGIC_NUMBER: u16 = 0,
 
     pub const scaling = struct {
@@ -910,7 +958,7 @@ pub const RESET_SAFE_PARAMETERS = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u16, &frame.data, 0, self.MAGIC_NUMBER, .little);
         return frame;
     }
@@ -918,9 +966,11 @@ pub const RESET_SAFE_PARAMETERS = struct {
 
 pub const RESET_SAFE_PARAMETERS_RESPONSE = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2050580;
     pub const length: u8 = 1;
     pub const is_rtr = false;
+
     RESULT_CODE: u8 = 0,
 
     pub const scaling = struct {
@@ -939,7 +989,7 @@ pub const RESET_SAFE_PARAMETERS_RESPONSE = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u8, &frame.data, 0, self.RESULT_CODE, .little);
         return frame;
     }
@@ -947,9 +997,11 @@ pub const RESET_SAFE_PARAMETERS_RESPONSE = struct {
 
 pub const COMPLETE_FACTORY_RESET = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x20505c0;
     pub const length: u8 = 2;
     pub const is_rtr = false;
+
     MAGIC_NUMBER: u16 = 0,
 
     pub const scaling = struct {
@@ -968,7 +1020,7 @@ pub const COMPLETE_FACTORY_RESET = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u16, &frame.data, 0, self.MAGIC_NUMBER, .little);
         return frame;
     }
@@ -976,9 +1028,11 @@ pub const COMPLETE_FACTORY_RESET = struct {
 
 pub const COMPLETE_FACTORY_RESET_RESPONSE = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2050600;
     pub const length: u8 = 1;
     pub const is_rtr = false;
+
     RESULT_CODE: u8 = 0,
 
     pub const scaling = struct {
@@ -997,7 +1051,7 @@ pub const COMPLETE_FACTORY_RESET_RESPONSE = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u8, &frame.data, 0, self.RESULT_CODE, .little);
         return frame;
     }
@@ -1005,6 +1059,7 @@ pub const COMPLETE_FACTORY_RESET_RESPONSE = struct {
 
 pub const CLEAR_FAULTS = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2051b80;
     pub const length: u8 = 0;
     pub const is_rtr = false;
@@ -1021,7 +1076,7 @@ pub const CLEAR_FAULTS = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -1030,9 +1085,11 @@ pub const CLEAR_FAULTS = struct {
 
 pub const IDENTIFY_UNIQUE_SPARK = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2051d80;
     pub const length: u8 = 4;
     pub const is_rtr = false;
+
     UNIQUE_ID: u32 = 0,
 
     pub const scaling = struct {
@@ -1051,7 +1108,7 @@ pub const IDENTIFY_UNIQUE_SPARK = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u32, &frame.data, 0, self.UNIQUE_ID, .little);
         return frame;
     }
@@ -1059,6 +1116,7 @@ pub const IDENTIFY_UNIQUE_SPARK = struct {
 
 pub const IDENTIFY = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2051dc0;
     pub const length: u8 = 0;
     pub const is_rtr = false;
@@ -1075,7 +1133,7 @@ pub const IDENTIFY = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -1084,6 +1142,7 @@ pub const IDENTIFY = struct {
 
 pub const NACK = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2052000;
     pub const length: u8 = 0;
     pub const is_rtr = false;
@@ -1100,7 +1159,7 @@ pub const NACK = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -1109,6 +1168,7 @@ pub const NACK = struct {
 
 pub const ACK = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2052040;
     pub const length: u8 = 0;
     pub const is_rtr = false;
@@ -1125,7 +1185,7 @@ pub const ACK = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -1134,6 +1194,7 @@ pub const ACK = struct {
 
 pub const LED_SYNC = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x20524c0;
     pub const length: u8 = 0;
     pub const is_rtr = false;
@@ -1150,7 +1211,7 @@ pub const LED_SYNC = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -1159,9 +1220,11 @@ pub const LED_SYNC = struct {
 
 pub const SET_CAN_ID = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2052540;
     pub const length: u8 = 5;
     pub const is_rtr = false;
+
     UNIQUE_ID: u32 = 0,
     CAN_ID: u8 = 0,
 
@@ -1183,7 +1246,7 @@ pub const SET_CAN_ID = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u32, &frame.data, 0, self.UNIQUE_ID, .little);
         std.mem.writePackedInt(u8, &frame.data, 32, self.CAN_ID, .little);
         return frame;
@@ -1192,9 +1255,11 @@ pub const SET_CAN_ID = struct {
 
 pub const GET_FIRMWARE_VERSION = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2052600;
     pub const length: u8 = 8;
     pub const is_rtr = true;
+
     MAJOR: u8 = 0,
     MINOR: u8 = 0,
     BUILD: u16 = 0,
@@ -1225,7 +1290,7 @@ pub const GET_FIRMWARE_VERSION = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -1234,9 +1299,11 @@ pub const GET_FIRMWARE_VERSION = struct {
 
 pub const SWDL_DATA = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2052700;
     pub const length: u8 = 8;
     pub const is_rtr = false;
+
     DATA: u64 = 0,
 
     pub const scaling = struct {
@@ -1255,7 +1322,7 @@ pub const SWDL_DATA = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u64, &frame.data, 0, self.DATA, .little);
         return frame;
     }
@@ -1263,9 +1330,11 @@ pub const SWDL_DATA = struct {
 
 pub const SWDL_CHECKSUM = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2052740;
     pub const length: u8 = 8;
     pub const is_rtr = false;
+
     CHECKSUM: u64 = 0,
 
     pub const scaling = struct {
@@ -1284,7 +1353,7 @@ pub const SWDL_CHECKSUM = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u64, &frame.data, 0, self.CHECKSUM, .little);
         return frame;
     }
@@ -1292,6 +1361,7 @@ pub const SWDL_CHECKSUM = struct {
 
 pub const SWDL_RETRANSMIT = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2052780;
     pub const length: u8 = 0;
     pub const is_rtr = false;
@@ -1308,7 +1378,7 @@ pub const SWDL_RETRANSMIT = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -1317,9 +1387,11 @@ pub const SWDL_RETRANSMIT = struct {
 
 pub const SET_PRIMARY_ENCODER_POSITION = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2052800;
     pub const length: u8 = 5;
     pub const is_rtr = false;
+
     POSITION: f32 = 0,
     DATA_TYPE: u8 = 0,
 
@@ -1341,7 +1413,7 @@ pub const SET_PRIMARY_ENCODER_POSITION = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u32, &frame.data, 0, @bitCast(self.POSITION), .little);
         std.mem.writePackedInt(u8, &frame.data, 32, self.DATA_TYPE, .little);
         return frame;
@@ -1350,9 +1422,11 @@ pub const SET_PRIMARY_ENCODER_POSITION = struct {
 
 pub const SET_I_ACCUMULATION = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2052880;
     pub const length: u8 = 5;
     pub const is_rtr = false;
+
     I_ACCUMULATION: f32 = 0,
     DATA_TYPE: u8 = 0,
 
@@ -1374,7 +1448,7 @@ pub const SET_I_ACCUMULATION = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u32, &frame.data, 0, @bitCast(self.I_ACCUMULATION), .little);
         std.mem.writePackedInt(u8, &frame.data, 32, self.DATA_TYPE, .little);
         return frame;
@@ -1383,9 +1457,11 @@ pub const SET_I_ACCUMULATION = struct {
 
 pub const SET_ANALOG_POSITION = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x20528c0;
     pub const length: u8 = 5;
     pub const is_rtr = false;
+
     POSITION: f32 = 0,
     DATA_TYPE: u8 = 0,
 
@@ -1407,7 +1483,7 @@ pub const SET_ANALOG_POSITION = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u32, &frame.data, 0, @bitCast(self.POSITION), .little);
         std.mem.writePackedInt(u8, &frame.data, 32, self.DATA_TYPE, .little);
         return frame;
@@ -1416,9 +1492,11 @@ pub const SET_ANALOG_POSITION = struct {
 
 pub const SET_EXT_OR_ALT_ENCODER_POSITION = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2052900;
     pub const length: u8 = 5;
     pub const is_rtr = false;
+
     POSITION: f32 = 0,
     DATA_TYPE: u8 = 0,
 
@@ -1440,7 +1518,7 @@ pub const SET_EXT_OR_ALT_ENCODER_POSITION = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u32, &frame.data, 0, @bitCast(self.POSITION), .little);
         std.mem.writePackedInt(u8, &frame.data, 32, self.DATA_TYPE, .little);
         return frame;
@@ -1449,9 +1527,11 @@ pub const SET_EXT_OR_ALT_ENCODER_POSITION = struct {
 
 pub const SET_DUTY_CYCLE_POSITION = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2052940;
     pub const length: u8 = 5;
     pub const is_rtr = false;
+
     POSITION: f32 = 0,
     DATA_TYPE: u8 = 0,
 
@@ -1473,7 +1553,7 @@ pub const SET_DUTY_CYCLE_POSITION = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u32, &frame.data, 0, @bitCast(self.POSITION), .little);
         std.mem.writePackedInt(u8, &frame.data, 32, self.DATA_TYPE, .little);
         return frame;
@@ -1482,9 +1562,11 @@ pub const SET_DUTY_CYCLE_POSITION = struct {
 
 pub const SECONDARY_HEARTBEAT = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2052c80;
     pub const length: u8 = 8;
     pub const is_rtr = false;
+
     ENABLED_SPARKS_BITFIELD: u64 = 0,
 
     pub const scaling = struct {
@@ -1503,7 +1585,7 @@ pub const SECONDARY_HEARTBEAT = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u64, &frame.data, 0, self.ENABLED_SPARKS_BITFIELD, .little);
         return frame;
     }
@@ -1511,6 +1593,7 @@ pub const SECONDARY_HEARTBEAT = struct {
 
 pub const USB_ONLY_IDENTIFY = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2052cc0;
     pub const length: u8 = 0;
     pub const is_rtr = true;
@@ -1527,7 +1610,7 @@ pub const USB_ONLY_IDENTIFY = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -1536,9 +1619,11 @@ pub const USB_ONLY_IDENTIFY = struct {
 
 pub const USB_ONLY_ENTER_DFU_BOOTLOADER = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2052d00;
     pub const length: u8 = 2;
     pub const is_rtr = false;
+
     MAGIC_NUMBER: u16 = 0,
 
     pub const scaling = struct {
@@ -1557,7 +1642,7 @@ pub const USB_ONLY_ENTER_DFU_BOOTLOADER = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u16, &frame.data, 0, self.MAGIC_NUMBER, .little);
         return frame;
     }
@@ -1565,9 +1650,11 @@ pub const USB_ONLY_ENTER_DFU_BOOTLOADER = struct {
 
 pub const GET_TEMPERATURES = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2053000;
     pub const length: u8 = 8;
     pub const is_rtr = true;
+
     MOTOR_TEMPERATURE: u8 = 0,
     MICROCONTROLLER_TEMPERATURE: u8 = 0,
     FET_TEMPERATURE: u8 = 0,
@@ -1604,7 +1691,7 @@ pub const GET_TEMPERATURES = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -1613,9 +1700,11 @@ pub const GET_TEMPERATURES = struct {
 
 pub const GET_MOTOR_INTERFACE = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2053140;
     pub const length: u8 = 3;
     pub const is_rtr = true;
+
     MOTOR_INTERFACE: u16 = 0,
     PRIMARY_SENSOR_TYPE: u8 = 0,
 
@@ -1637,7 +1726,7 @@ pub const GET_MOTOR_INTERFACE = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -1646,9 +1735,11 @@ pub const GET_MOTOR_INTERFACE = struct {
 
 pub const GET_PARAMETER_0_TO_15_TYPES = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2053400;
     pub const length: u8 = 8;
     pub const is_rtr = true;
+
     TYPE_0: u4 = 0,
     TYPE_1: u4 = 0,
     TYPE_2: u4 = 0,
@@ -1712,7 +1803,7 @@ pub const GET_PARAMETER_0_TO_15_TYPES = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -1721,9 +1812,11 @@ pub const GET_PARAMETER_0_TO_15_TYPES = struct {
 
 pub const GET_PARAMETER_16_TO_31_TYPES = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2053440;
     pub const length: u8 = 8;
     pub const is_rtr = true;
+
     TYPE_0: u4 = 0,
     TYPE_1: u4 = 0,
     TYPE_2: u4 = 0,
@@ -1787,7 +1880,7 @@ pub const GET_PARAMETER_16_TO_31_TYPES = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -1796,9 +1889,11 @@ pub const GET_PARAMETER_16_TO_31_TYPES = struct {
 
 pub const GET_PARAMETER_32_TO_47_TYPES = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2053480;
     pub const length: u8 = 8;
     pub const is_rtr = true;
+
     TYPE_0: u4 = 0,
     TYPE_1: u4 = 0,
     TYPE_2: u4 = 0,
@@ -1862,7 +1957,7 @@ pub const GET_PARAMETER_32_TO_47_TYPES = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -1871,9 +1966,11 @@ pub const GET_PARAMETER_32_TO_47_TYPES = struct {
 
 pub const GET_PARAMETER_48_TO_63_TYPES = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x20534c0;
     pub const length: u8 = 8;
     pub const is_rtr = true;
+
     TYPE_0: u4 = 0,
     TYPE_1: u4 = 0,
     TYPE_2: u4 = 0,
@@ -1937,7 +2034,7 @@ pub const GET_PARAMETER_48_TO_63_TYPES = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -1946,9 +2043,11 @@ pub const GET_PARAMETER_48_TO_63_TYPES = struct {
 
 pub const GET_PARAMETER_64_TO_79_TYPES = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2053500;
     pub const length: u8 = 8;
     pub const is_rtr = true;
+
     TYPE_0: u4 = 0,
     TYPE_1: u4 = 0,
     TYPE_2: u4 = 0,
@@ -2012,7 +2111,7 @@ pub const GET_PARAMETER_64_TO_79_TYPES = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -2021,9 +2120,11 @@ pub const GET_PARAMETER_64_TO_79_TYPES = struct {
 
 pub const GET_PARAMETER_80_TO_95_TYPES = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2053540;
     pub const length: u8 = 8;
     pub const is_rtr = true;
+
     TYPE_0: u4 = 0,
     TYPE_1: u4 = 0,
     TYPE_2: u4 = 0,
@@ -2087,7 +2188,7 @@ pub const GET_PARAMETER_80_TO_95_TYPES = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -2096,9 +2197,11 @@ pub const GET_PARAMETER_80_TO_95_TYPES = struct {
 
 pub const GET_PARAMETER_96_TO_111_TYPES = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2053580;
     pub const length: u8 = 8;
     pub const is_rtr = true;
+
     TYPE_0: u4 = 0,
     TYPE_1: u4 = 0,
     TYPE_2: u4 = 0,
@@ -2162,7 +2265,7 @@ pub const GET_PARAMETER_96_TO_111_TYPES = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -2171,9 +2274,11 @@ pub const GET_PARAMETER_96_TO_111_TYPES = struct {
 
 pub const GET_PARAMETER_112_TO_127_TYPES = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x20535c0;
     pub const length: u8 = 8;
     pub const is_rtr = true;
+
     TYPE_0: u4 = 0,
     TYPE_1: u4 = 0,
     TYPE_2: u4 = 0,
@@ -2237,7 +2342,7 @@ pub const GET_PARAMETER_112_TO_127_TYPES = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -2246,9 +2351,11 @@ pub const GET_PARAMETER_112_TO_127_TYPES = struct {
 
 pub const GET_PARAMETER_128_TO_143_TYPES = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2053600;
     pub const length: u8 = 8;
     pub const is_rtr = true;
+
     TYPE_0: u4 = 0,
     TYPE_1: u4 = 0,
     TYPE_2: u4 = 0,
@@ -2312,7 +2419,7 @@ pub const GET_PARAMETER_128_TO_143_TYPES = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -2321,9 +2428,11 @@ pub const GET_PARAMETER_128_TO_143_TYPES = struct {
 
 pub const GET_PARAMETER_144_TO_159_TYPES = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2053640;
     pub const length: u8 = 8;
     pub const is_rtr = true;
+
     TYPE_0: u4 = 0,
     TYPE_1: u4 = 0,
     TYPE_2: u4 = 0,
@@ -2387,7 +2496,7 @@ pub const GET_PARAMETER_144_TO_159_TYPES = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -2396,9 +2505,11 @@ pub const GET_PARAMETER_144_TO_159_TYPES = struct {
 
 pub const GET_PARAMETER_160_TO_175_TYPES = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2053680;
     pub const length: u8 = 8;
     pub const is_rtr = true;
+
     TYPE_0: u4 = 0,
     TYPE_1: u4 = 0,
     TYPE_2: u4 = 0,
@@ -2462,7 +2573,7 @@ pub const GET_PARAMETER_160_TO_175_TYPES = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -2471,9 +2582,11 @@ pub const GET_PARAMETER_160_TO_175_TYPES = struct {
 
 pub const GET_PARAMETER_176_TO_191_TYPES = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x20536c0;
     pub const length: u8 = 8;
     pub const is_rtr = true;
+
     TYPE_0: u4 = 0,
     TYPE_1: u4 = 0,
     TYPE_2: u4 = 0,
@@ -2537,7 +2650,7 @@ pub const GET_PARAMETER_176_TO_191_TYPES = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -2546,9 +2659,11 @@ pub const GET_PARAMETER_176_TO_191_TYPES = struct {
 
 pub const GET_PARAMETER_192_TO_207_TYPES = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2053700;
     pub const length: u8 = 8;
     pub const is_rtr = true;
+
     TYPE_0: u4 = 0,
     TYPE_1: u4 = 0,
     TYPE_2: u4 = 0,
@@ -2612,7 +2727,7 @@ pub const GET_PARAMETER_192_TO_207_TYPES = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -2621,9 +2736,11 @@ pub const GET_PARAMETER_192_TO_207_TYPES = struct {
 
 pub const GET_PARAMETER_208_TO_223_TYPES = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2053740;
     pub const length: u8 = 8;
     pub const is_rtr = true;
+
     TYPE_0: u4 = 0,
     TYPE_1: u4 = 0,
     TYPE_2: u4 = 0,
@@ -2687,7 +2804,7 @@ pub const GET_PARAMETER_208_TO_223_TYPES = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -2696,9 +2813,11 @@ pub const GET_PARAMETER_208_TO_223_TYPES = struct {
 
 pub const GET_PARAMETER_224_TO_239_TYPES = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2053780;
     pub const length: u8 = 8;
     pub const is_rtr = true;
+
     TYPE_0: u4 = 0,
     TYPE_1: u4 = 0,
     TYPE_2: u4 = 0,
@@ -2762,7 +2881,7 @@ pub const GET_PARAMETER_224_TO_239_TYPES = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -2771,9 +2890,11 @@ pub const GET_PARAMETER_224_TO_239_TYPES = struct {
 
 pub const GET_PARAMETER_240_TO_255_TYPES = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x20537c0;
     pub const length: u8 = 8;
     pub const is_rtr = true;
+
     TYPE_0: u4 = 0,
     TYPE_1: u4 = 0,
     TYPE_2: u4 = 0,
@@ -2837,7 +2958,7 @@ pub const GET_PARAMETER_240_TO_255_TYPES = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -2846,9 +2967,11 @@ pub const GET_PARAMETER_240_TO_255_TYPES = struct {
 
 pub const PARAMETER_WRITE = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2053800;
     pub const length: u8 = 5;
     pub const is_rtr = false;
+
     PARAMETER_ID: u8 = 0,
     VALUE: u32 = 0,
 
@@ -2870,7 +2993,7 @@ pub const PARAMETER_WRITE = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u8, &frame.data, 0, self.PARAMETER_ID, .little);
         std.mem.writePackedInt(u32, &frame.data, 8, self.VALUE, .little);
         return frame;
@@ -2879,9 +3002,11 @@ pub const PARAMETER_WRITE = struct {
 
 pub const PARAMETER_WRITE_RESPONSE = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2053840;
     pub const length: u8 = 7;
     pub const is_rtr = false;
+
     PARAMETER_ID: u8 = 0,
     PARAMETER_TYPE: u8 = 0,
     VALUE: u32 = 0,
@@ -2909,7 +3034,7 @@ pub const PARAMETER_WRITE_RESPONSE = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u8, &frame.data, 0, self.PARAMETER_ID, .little);
         std.mem.writePackedInt(u8, &frame.data, 8, self.PARAMETER_TYPE, .little);
         std.mem.writePackedInt(u32, &frame.data, 16, self.VALUE, .little);
@@ -2920,9 +3045,11 @@ pub const PARAMETER_WRITE_RESPONSE = struct {
 
 pub const READ_PARAMETER_0_AND_1 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2053c00;
     pub const length: u8 = 8;
     pub const is_rtr = true;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -2944,7 +3071,7 @@ pub const READ_PARAMETER_0_AND_1 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -2953,9 +3080,11 @@ pub const READ_PARAMETER_0_AND_1 = struct {
 
 pub const READ_PARAMETER_2_AND_3 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2053c40;
     pub const length: u8 = 8;
     pub const is_rtr = true;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -2977,7 +3106,7 @@ pub const READ_PARAMETER_2_AND_3 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -2986,9 +3115,11 @@ pub const READ_PARAMETER_2_AND_3 = struct {
 
 pub const READ_PARAMETER_4_AND_5 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2053c80;
     pub const length: u8 = 8;
     pub const is_rtr = true;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -3010,7 +3141,7 @@ pub const READ_PARAMETER_4_AND_5 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -3019,9 +3150,11 @@ pub const READ_PARAMETER_4_AND_5 = struct {
 
 pub const READ_PARAMETER_6_AND_7 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2053cc0;
     pub const length: u8 = 8;
     pub const is_rtr = true;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -3043,7 +3176,7 @@ pub const READ_PARAMETER_6_AND_7 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -3052,9 +3185,11 @@ pub const READ_PARAMETER_6_AND_7 = struct {
 
 pub const READ_PARAMETER_8_AND_9 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2053d00;
     pub const length: u8 = 8;
     pub const is_rtr = true;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -3076,7 +3211,7 @@ pub const READ_PARAMETER_8_AND_9 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -3085,9 +3220,11 @@ pub const READ_PARAMETER_8_AND_9 = struct {
 
 pub const READ_PARAMETER_10_AND_11 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2053d40;
     pub const length: u8 = 8;
     pub const is_rtr = true;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -3109,7 +3246,7 @@ pub const READ_PARAMETER_10_AND_11 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -3118,9 +3255,11 @@ pub const READ_PARAMETER_10_AND_11 = struct {
 
 pub const READ_PARAMETER_12_AND_13 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2053d80;
     pub const length: u8 = 8;
     pub const is_rtr = true;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -3142,7 +3281,7 @@ pub const READ_PARAMETER_12_AND_13 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -3151,9 +3290,11 @@ pub const READ_PARAMETER_12_AND_13 = struct {
 
 pub const READ_PARAMETER_14_AND_15 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2053dc0;
     pub const length: u8 = 8;
     pub const is_rtr = true;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -3175,7 +3316,7 @@ pub const READ_PARAMETER_14_AND_15 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -3184,9 +3325,11 @@ pub const READ_PARAMETER_14_AND_15 = struct {
 
 pub const READ_PARAMETER_16_AND_17 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2053e00;
     pub const length: u8 = 8;
     pub const is_rtr = true;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -3208,7 +3351,7 @@ pub const READ_PARAMETER_16_AND_17 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -3217,9 +3360,11 @@ pub const READ_PARAMETER_16_AND_17 = struct {
 
 pub const READ_PARAMETER_18_AND_19 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2053e40;
     pub const length: u8 = 8;
     pub const is_rtr = true;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -3241,7 +3386,7 @@ pub const READ_PARAMETER_18_AND_19 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -3250,9 +3395,11 @@ pub const READ_PARAMETER_18_AND_19 = struct {
 
 pub const READ_PARAMETER_20_AND_21 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2053e80;
     pub const length: u8 = 8;
     pub const is_rtr = true;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -3274,7 +3421,7 @@ pub const READ_PARAMETER_20_AND_21 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -3283,9 +3430,11 @@ pub const READ_PARAMETER_20_AND_21 = struct {
 
 pub const READ_PARAMETER_22_AND_23 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2053ec0;
     pub const length: u8 = 8;
     pub const is_rtr = true;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -3307,7 +3456,7 @@ pub const READ_PARAMETER_22_AND_23 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -3316,9 +3465,11 @@ pub const READ_PARAMETER_22_AND_23 = struct {
 
 pub const READ_PARAMETER_24_AND_25 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2053f00;
     pub const length: u8 = 8;
     pub const is_rtr = true;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -3340,7 +3491,7 @@ pub const READ_PARAMETER_24_AND_25 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -3349,9 +3500,11 @@ pub const READ_PARAMETER_24_AND_25 = struct {
 
 pub const READ_PARAMETER_26_AND_27 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2053f40;
     pub const length: u8 = 8;
     pub const is_rtr = true;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -3373,7 +3526,7 @@ pub const READ_PARAMETER_26_AND_27 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -3382,9 +3535,11 @@ pub const READ_PARAMETER_26_AND_27 = struct {
 
 pub const READ_PARAMETER_28_AND_29 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2053f80;
     pub const length: u8 = 8;
     pub const is_rtr = true;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -3406,7 +3561,7 @@ pub const READ_PARAMETER_28_AND_29 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -3415,9 +3570,11 @@ pub const READ_PARAMETER_28_AND_29 = struct {
 
 pub const READ_PARAMETER_30_AND_31 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2053fc0;
     pub const length: u8 = 8;
     pub const is_rtr = true;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -3439,7 +3596,7 @@ pub const READ_PARAMETER_30_AND_31 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -3448,9 +3605,11 @@ pub const READ_PARAMETER_30_AND_31 = struct {
 
 pub const READ_PARAMETER_32_AND_33 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2054000;
     pub const length: u8 = 8;
     pub const is_rtr = true;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -3472,7 +3631,7 @@ pub const READ_PARAMETER_32_AND_33 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -3481,9 +3640,11 @@ pub const READ_PARAMETER_32_AND_33 = struct {
 
 pub const READ_PARAMETER_34_AND_35 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2054040;
     pub const length: u8 = 8;
     pub const is_rtr = true;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -3505,7 +3666,7 @@ pub const READ_PARAMETER_34_AND_35 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -3514,9 +3675,11 @@ pub const READ_PARAMETER_34_AND_35 = struct {
 
 pub const READ_PARAMETER_36_AND_37 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2054080;
     pub const length: u8 = 8;
     pub const is_rtr = true;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -3538,7 +3701,7 @@ pub const READ_PARAMETER_36_AND_37 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -3547,9 +3710,11 @@ pub const READ_PARAMETER_36_AND_37 = struct {
 
 pub const READ_PARAMETER_38_AND_39 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x20540c0;
     pub const length: u8 = 8;
     pub const is_rtr = true;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -3571,7 +3736,7 @@ pub const READ_PARAMETER_38_AND_39 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -3580,9 +3745,11 @@ pub const READ_PARAMETER_38_AND_39 = struct {
 
 pub const READ_PARAMETER_40_AND_41 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2054100;
     pub const length: u8 = 8;
     pub const is_rtr = true;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -3604,7 +3771,7 @@ pub const READ_PARAMETER_40_AND_41 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -3613,9 +3780,11 @@ pub const READ_PARAMETER_40_AND_41 = struct {
 
 pub const READ_PARAMETER_42_AND_43 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2054140;
     pub const length: u8 = 8;
     pub const is_rtr = true;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -3637,7 +3806,7 @@ pub const READ_PARAMETER_42_AND_43 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -3646,9 +3815,11 @@ pub const READ_PARAMETER_42_AND_43 = struct {
 
 pub const READ_PARAMETER_44_AND_45 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2054180;
     pub const length: u8 = 8;
     pub const is_rtr = true;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -3670,7 +3841,7 @@ pub const READ_PARAMETER_44_AND_45 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -3679,9 +3850,11 @@ pub const READ_PARAMETER_44_AND_45 = struct {
 
 pub const READ_PARAMETER_46_AND_47 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x20541c0;
     pub const length: u8 = 8;
     pub const is_rtr = true;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -3703,7 +3876,7 @@ pub const READ_PARAMETER_46_AND_47 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -3712,9 +3885,11 @@ pub const READ_PARAMETER_46_AND_47 = struct {
 
 pub const READ_PARAMETER_48_AND_49 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2054200;
     pub const length: u8 = 8;
     pub const is_rtr = true;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -3736,7 +3911,7 @@ pub const READ_PARAMETER_48_AND_49 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -3745,9 +3920,11 @@ pub const READ_PARAMETER_48_AND_49 = struct {
 
 pub const READ_PARAMETER_50_AND_51 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2054240;
     pub const length: u8 = 8;
     pub const is_rtr = true;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -3769,7 +3946,7 @@ pub const READ_PARAMETER_50_AND_51 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -3778,9 +3955,11 @@ pub const READ_PARAMETER_50_AND_51 = struct {
 
 pub const READ_PARAMETER_52_AND_53 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2054280;
     pub const length: u8 = 8;
     pub const is_rtr = true;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -3802,7 +3981,7 @@ pub const READ_PARAMETER_52_AND_53 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -3811,9 +3990,11 @@ pub const READ_PARAMETER_52_AND_53 = struct {
 
 pub const READ_PARAMETER_54_AND_55 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x20542c0;
     pub const length: u8 = 8;
     pub const is_rtr = true;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -3835,7 +4016,7 @@ pub const READ_PARAMETER_54_AND_55 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -3844,9 +4025,11 @@ pub const READ_PARAMETER_54_AND_55 = struct {
 
 pub const READ_PARAMETER_56_AND_57 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2054300;
     pub const length: u8 = 8;
     pub const is_rtr = true;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -3868,7 +4051,7 @@ pub const READ_PARAMETER_56_AND_57 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -3877,9 +4060,11 @@ pub const READ_PARAMETER_56_AND_57 = struct {
 
 pub const READ_PARAMETER_58_AND_59 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2054340;
     pub const length: u8 = 8;
     pub const is_rtr = true;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -3901,7 +4086,7 @@ pub const READ_PARAMETER_58_AND_59 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -3910,9 +4095,11 @@ pub const READ_PARAMETER_58_AND_59 = struct {
 
 pub const READ_PARAMETER_60_AND_61 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2054380;
     pub const length: u8 = 8;
     pub const is_rtr = true;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -3934,7 +4121,7 @@ pub const READ_PARAMETER_60_AND_61 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -3943,9 +4130,11 @@ pub const READ_PARAMETER_60_AND_61 = struct {
 
 pub const READ_PARAMETER_62_AND_63 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x20543c0;
     pub const length: u8 = 8;
     pub const is_rtr = true;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -3967,7 +4156,7 @@ pub const READ_PARAMETER_62_AND_63 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -3976,9 +4165,11 @@ pub const READ_PARAMETER_62_AND_63 = struct {
 
 pub const READ_PARAMETER_64_AND_65 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2054400;
     pub const length: u8 = 8;
     pub const is_rtr = true;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -4000,7 +4191,7 @@ pub const READ_PARAMETER_64_AND_65 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -4009,9 +4200,11 @@ pub const READ_PARAMETER_64_AND_65 = struct {
 
 pub const READ_PARAMETER_66_AND_67 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2054440;
     pub const length: u8 = 8;
     pub const is_rtr = true;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -4033,7 +4226,7 @@ pub const READ_PARAMETER_66_AND_67 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -4042,9 +4235,11 @@ pub const READ_PARAMETER_66_AND_67 = struct {
 
 pub const READ_PARAMETER_68_AND_69 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2054480;
     pub const length: u8 = 8;
     pub const is_rtr = true;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -4066,7 +4261,7 @@ pub const READ_PARAMETER_68_AND_69 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -4075,9 +4270,11 @@ pub const READ_PARAMETER_68_AND_69 = struct {
 
 pub const READ_PARAMETER_70_AND_71 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x20544c0;
     pub const length: u8 = 8;
     pub const is_rtr = true;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -4099,7 +4296,7 @@ pub const READ_PARAMETER_70_AND_71 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -4108,9 +4305,11 @@ pub const READ_PARAMETER_70_AND_71 = struct {
 
 pub const READ_PARAMETER_72_AND_73 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2054500;
     pub const length: u8 = 8;
     pub const is_rtr = true;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -4132,7 +4331,7 @@ pub const READ_PARAMETER_72_AND_73 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -4141,9 +4340,11 @@ pub const READ_PARAMETER_72_AND_73 = struct {
 
 pub const READ_PARAMETER_74_AND_75 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2054540;
     pub const length: u8 = 8;
     pub const is_rtr = true;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -4165,7 +4366,7 @@ pub const READ_PARAMETER_74_AND_75 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -4174,9 +4375,11 @@ pub const READ_PARAMETER_74_AND_75 = struct {
 
 pub const READ_PARAMETER_76_AND_77 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2054580;
     pub const length: u8 = 8;
     pub const is_rtr = true;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -4198,7 +4401,7 @@ pub const READ_PARAMETER_76_AND_77 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -4207,9 +4410,11 @@ pub const READ_PARAMETER_76_AND_77 = struct {
 
 pub const READ_PARAMETER_78_AND_79 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x20545c0;
     pub const length: u8 = 8;
     pub const is_rtr = true;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -4231,7 +4436,7 @@ pub const READ_PARAMETER_78_AND_79 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -4240,9 +4445,11 @@ pub const READ_PARAMETER_78_AND_79 = struct {
 
 pub const READ_PARAMETER_80_AND_81 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2054600;
     pub const length: u8 = 8;
     pub const is_rtr = true;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -4264,7 +4471,7 @@ pub const READ_PARAMETER_80_AND_81 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -4273,9 +4480,11 @@ pub const READ_PARAMETER_80_AND_81 = struct {
 
 pub const READ_PARAMETER_82_AND_83 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2054640;
     pub const length: u8 = 8;
     pub const is_rtr = true;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -4297,7 +4506,7 @@ pub const READ_PARAMETER_82_AND_83 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -4306,9 +4515,11 @@ pub const READ_PARAMETER_82_AND_83 = struct {
 
 pub const READ_PARAMETER_84_AND_85 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2054680;
     pub const length: u8 = 8;
     pub const is_rtr = true;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -4330,7 +4541,7 @@ pub const READ_PARAMETER_84_AND_85 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -4339,9 +4550,11 @@ pub const READ_PARAMETER_84_AND_85 = struct {
 
 pub const READ_PARAMETER_86_AND_87 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x20546c0;
     pub const length: u8 = 8;
     pub const is_rtr = true;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -4363,7 +4576,7 @@ pub const READ_PARAMETER_86_AND_87 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -4372,9 +4585,11 @@ pub const READ_PARAMETER_86_AND_87 = struct {
 
 pub const READ_PARAMETER_88_AND_89 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2054700;
     pub const length: u8 = 8;
     pub const is_rtr = true;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -4396,7 +4611,7 @@ pub const READ_PARAMETER_88_AND_89 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -4405,9 +4620,11 @@ pub const READ_PARAMETER_88_AND_89 = struct {
 
 pub const READ_PARAMETER_90_AND_91 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2054740;
     pub const length: u8 = 8;
     pub const is_rtr = true;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -4429,7 +4646,7 @@ pub const READ_PARAMETER_90_AND_91 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -4438,9 +4655,11 @@ pub const READ_PARAMETER_90_AND_91 = struct {
 
 pub const READ_PARAMETER_92_AND_93 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2054780;
     pub const length: u8 = 8;
     pub const is_rtr = true;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -4462,7 +4681,7 @@ pub const READ_PARAMETER_92_AND_93 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -4471,9 +4690,11 @@ pub const READ_PARAMETER_92_AND_93 = struct {
 
 pub const READ_PARAMETER_94_AND_95 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x20547c0;
     pub const length: u8 = 8;
     pub const is_rtr = true;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -4495,7 +4716,7 @@ pub const READ_PARAMETER_94_AND_95 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -4504,9 +4725,11 @@ pub const READ_PARAMETER_94_AND_95 = struct {
 
 pub const READ_PARAMETER_96_AND_97 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2054800;
     pub const length: u8 = 8;
     pub const is_rtr = true;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -4528,7 +4751,7 @@ pub const READ_PARAMETER_96_AND_97 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -4537,9 +4760,11 @@ pub const READ_PARAMETER_96_AND_97 = struct {
 
 pub const READ_PARAMETER_98_AND_99 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2054840;
     pub const length: u8 = 8;
     pub const is_rtr = true;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -4561,7 +4786,7 @@ pub const READ_PARAMETER_98_AND_99 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -4570,9 +4795,11 @@ pub const READ_PARAMETER_98_AND_99 = struct {
 
 pub const READ_PARAMETER_100_AND_101 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2054880;
     pub const length: u8 = 8;
     pub const is_rtr = true;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -4594,7 +4821,7 @@ pub const READ_PARAMETER_100_AND_101 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -4603,9 +4830,11 @@ pub const READ_PARAMETER_100_AND_101 = struct {
 
 pub const READ_PARAMETER_102_AND_103 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x20548c0;
     pub const length: u8 = 8;
     pub const is_rtr = true;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -4627,7 +4856,7 @@ pub const READ_PARAMETER_102_AND_103 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -4636,9 +4865,11 @@ pub const READ_PARAMETER_102_AND_103 = struct {
 
 pub const READ_PARAMETER_104_AND_105 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2054900;
     pub const length: u8 = 8;
     pub const is_rtr = true;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -4660,7 +4891,7 @@ pub const READ_PARAMETER_104_AND_105 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -4669,9 +4900,11 @@ pub const READ_PARAMETER_104_AND_105 = struct {
 
 pub const READ_PARAMETER_106_AND_107 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2054940;
     pub const length: u8 = 8;
     pub const is_rtr = true;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -4693,7 +4926,7 @@ pub const READ_PARAMETER_106_AND_107 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -4702,9 +4935,11 @@ pub const READ_PARAMETER_106_AND_107 = struct {
 
 pub const READ_PARAMETER_108_AND_109 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2054980;
     pub const length: u8 = 8;
     pub const is_rtr = true;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -4726,7 +4961,7 @@ pub const READ_PARAMETER_108_AND_109 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -4735,9 +4970,11 @@ pub const READ_PARAMETER_108_AND_109 = struct {
 
 pub const READ_PARAMETER_110_AND_111 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x20549c0;
     pub const length: u8 = 8;
     pub const is_rtr = true;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -4759,7 +4996,7 @@ pub const READ_PARAMETER_110_AND_111 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -4768,9 +5005,11 @@ pub const READ_PARAMETER_110_AND_111 = struct {
 
 pub const READ_PARAMETER_112_AND_113 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2054a00;
     pub const length: u8 = 8;
     pub const is_rtr = true;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -4792,7 +5031,7 @@ pub const READ_PARAMETER_112_AND_113 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -4801,9 +5040,11 @@ pub const READ_PARAMETER_112_AND_113 = struct {
 
 pub const READ_PARAMETER_114_AND_115 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2054a40;
     pub const length: u8 = 8;
     pub const is_rtr = true;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -4825,7 +5066,7 @@ pub const READ_PARAMETER_114_AND_115 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -4834,9 +5075,11 @@ pub const READ_PARAMETER_114_AND_115 = struct {
 
 pub const READ_PARAMETER_116_AND_117 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2054a80;
     pub const length: u8 = 8;
     pub const is_rtr = true;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -4858,7 +5101,7 @@ pub const READ_PARAMETER_116_AND_117 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -4867,9 +5110,11 @@ pub const READ_PARAMETER_116_AND_117 = struct {
 
 pub const READ_PARAMETER_118_AND_119 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2054ac0;
     pub const length: u8 = 8;
     pub const is_rtr = true;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -4891,7 +5136,7 @@ pub const READ_PARAMETER_118_AND_119 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -4900,9 +5145,11 @@ pub const READ_PARAMETER_118_AND_119 = struct {
 
 pub const READ_PARAMETER_120_AND_121 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2054b00;
     pub const length: u8 = 8;
     pub const is_rtr = true;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -4924,7 +5171,7 @@ pub const READ_PARAMETER_120_AND_121 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -4933,9 +5180,11 @@ pub const READ_PARAMETER_120_AND_121 = struct {
 
 pub const READ_PARAMETER_122_AND_123 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2054b40;
     pub const length: u8 = 8;
     pub const is_rtr = true;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -4957,7 +5206,7 @@ pub const READ_PARAMETER_122_AND_123 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -4966,9 +5215,11 @@ pub const READ_PARAMETER_122_AND_123 = struct {
 
 pub const READ_PARAMETER_124_AND_125 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2054b80;
     pub const length: u8 = 8;
     pub const is_rtr = true;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -4990,7 +5241,7 @@ pub const READ_PARAMETER_124_AND_125 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -4999,9 +5250,11 @@ pub const READ_PARAMETER_124_AND_125 = struct {
 
 pub const READ_PARAMETER_126_AND_127 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2054bc0;
     pub const length: u8 = 8;
     pub const is_rtr = true;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -5023,7 +5276,7 @@ pub const READ_PARAMETER_126_AND_127 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -5032,9 +5285,11 @@ pub const READ_PARAMETER_126_AND_127 = struct {
 
 pub const READ_PARAMETER_128_AND_129 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2054c00;
     pub const length: u8 = 8;
     pub const is_rtr = true;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -5056,7 +5311,7 @@ pub const READ_PARAMETER_128_AND_129 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -5065,9 +5320,11 @@ pub const READ_PARAMETER_128_AND_129 = struct {
 
 pub const READ_PARAMETER_130_AND_131 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2054c40;
     pub const length: u8 = 8;
     pub const is_rtr = true;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -5089,7 +5346,7 @@ pub const READ_PARAMETER_130_AND_131 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -5098,9 +5355,11 @@ pub const READ_PARAMETER_130_AND_131 = struct {
 
 pub const READ_PARAMETER_132_AND_133 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2054c80;
     pub const length: u8 = 8;
     pub const is_rtr = true;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -5122,7 +5381,7 @@ pub const READ_PARAMETER_132_AND_133 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -5131,9 +5390,11 @@ pub const READ_PARAMETER_132_AND_133 = struct {
 
 pub const READ_PARAMETER_134_AND_135 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2054cc0;
     pub const length: u8 = 8;
     pub const is_rtr = true;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -5155,7 +5416,7 @@ pub const READ_PARAMETER_134_AND_135 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -5164,9 +5425,11 @@ pub const READ_PARAMETER_134_AND_135 = struct {
 
 pub const READ_PARAMETER_136_AND_137 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2054d00;
     pub const length: u8 = 8;
     pub const is_rtr = true;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -5188,7 +5451,7 @@ pub const READ_PARAMETER_136_AND_137 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -5197,9 +5460,11 @@ pub const READ_PARAMETER_136_AND_137 = struct {
 
 pub const READ_PARAMETER_138_AND_139 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2054d40;
     pub const length: u8 = 8;
     pub const is_rtr = true;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -5221,7 +5486,7 @@ pub const READ_PARAMETER_138_AND_139 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -5230,9 +5495,11 @@ pub const READ_PARAMETER_138_AND_139 = struct {
 
 pub const READ_PARAMETER_140_AND_141 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2054d80;
     pub const length: u8 = 8;
     pub const is_rtr = true;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -5254,7 +5521,7 @@ pub const READ_PARAMETER_140_AND_141 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -5263,9 +5530,11 @@ pub const READ_PARAMETER_140_AND_141 = struct {
 
 pub const READ_PARAMETER_142_AND_143 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2054dc0;
     pub const length: u8 = 8;
     pub const is_rtr = true;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -5287,7 +5556,7 @@ pub const READ_PARAMETER_142_AND_143 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -5296,9 +5565,11 @@ pub const READ_PARAMETER_142_AND_143 = struct {
 
 pub const READ_PARAMETER_144_AND_145 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2054e00;
     pub const length: u8 = 8;
     pub const is_rtr = true;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -5320,7 +5591,7 @@ pub const READ_PARAMETER_144_AND_145 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -5329,9 +5600,11 @@ pub const READ_PARAMETER_144_AND_145 = struct {
 
 pub const READ_PARAMETER_146_AND_147 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2054e40;
     pub const length: u8 = 8;
     pub const is_rtr = true;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -5353,7 +5626,7 @@ pub const READ_PARAMETER_146_AND_147 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -5362,9 +5635,11 @@ pub const READ_PARAMETER_146_AND_147 = struct {
 
 pub const READ_PARAMETER_148_AND_149 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2054e80;
     pub const length: u8 = 8;
     pub const is_rtr = true;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -5386,7 +5661,7 @@ pub const READ_PARAMETER_148_AND_149 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -5395,9 +5670,11 @@ pub const READ_PARAMETER_148_AND_149 = struct {
 
 pub const READ_PARAMETER_150_AND_151 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2054ec0;
     pub const length: u8 = 8;
     pub const is_rtr = true;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -5419,7 +5696,7 @@ pub const READ_PARAMETER_150_AND_151 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -5428,9 +5705,11 @@ pub const READ_PARAMETER_150_AND_151 = struct {
 
 pub const READ_PARAMETER_152_AND_153 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2054f00;
     pub const length: u8 = 8;
     pub const is_rtr = true;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -5452,7 +5731,7 @@ pub const READ_PARAMETER_152_AND_153 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -5461,9 +5740,11 @@ pub const READ_PARAMETER_152_AND_153 = struct {
 
 pub const READ_PARAMETER_154_AND_155 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2054f40;
     pub const length: u8 = 8;
     pub const is_rtr = true;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -5485,7 +5766,7 @@ pub const READ_PARAMETER_154_AND_155 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -5494,9 +5775,11 @@ pub const READ_PARAMETER_154_AND_155 = struct {
 
 pub const READ_PARAMETER_156_AND_157 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2054f80;
     pub const length: u8 = 8;
     pub const is_rtr = true;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -5518,7 +5801,7 @@ pub const READ_PARAMETER_156_AND_157 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -5527,9 +5810,11 @@ pub const READ_PARAMETER_156_AND_157 = struct {
 
 pub const READ_PARAMETER_158_AND_159 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2054fc0;
     pub const length: u8 = 8;
     pub const is_rtr = true;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -5551,7 +5836,7 @@ pub const READ_PARAMETER_158_AND_159 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -5560,9 +5845,11 @@ pub const READ_PARAMETER_158_AND_159 = struct {
 
 pub const READ_PARAMETER_160_AND_161 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2055000;
     pub const length: u8 = 8;
     pub const is_rtr = true;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -5584,7 +5871,7 @@ pub const READ_PARAMETER_160_AND_161 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -5593,9 +5880,11 @@ pub const READ_PARAMETER_160_AND_161 = struct {
 
 pub const READ_PARAMETER_162_AND_163 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2055040;
     pub const length: u8 = 8;
     pub const is_rtr = true;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -5617,7 +5906,7 @@ pub const READ_PARAMETER_162_AND_163 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -5626,9 +5915,11 @@ pub const READ_PARAMETER_162_AND_163 = struct {
 
 pub const READ_PARAMETER_164_AND_165 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2055080;
     pub const length: u8 = 8;
     pub const is_rtr = true;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -5650,7 +5941,7 @@ pub const READ_PARAMETER_164_AND_165 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -5659,9 +5950,11 @@ pub const READ_PARAMETER_164_AND_165 = struct {
 
 pub const READ_PARAMETER_166_AND_167 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x20550c0;
     pub const length: u8 = 8;
     pub const is_rtr = true;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -5683,7 +5976,7 @@ pub const READ_PARAMETER_166_AND_167 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -5692,9 +5985,11 @@ pub const READ_PARAMETER_166_AND_167 = struct {
 
 pub const READ_PARAMETER_168_AND_169 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2055100;
     pub const length: u8 = 8;
     pub const is_rtr = true;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -5716,7 +6011,7 @@ pub const READ_PARAMETER_168_AND_169 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -5725,9 +6020,11 @@ pub const READ_PARAMETER_168_AND_169 = struct {
 
 pub const READ_PARAMETER_170_AND_171 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2055140;
     pub const length: u8 = 8;
     pub const is_rtr = true;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -5749,7 +6046,7 @@ pub const READ_PARAMETER_170_AND_171 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -5758,9 +6055,11 @@ pub const READ_PARAMETER_170_AND_171 = struct {
 
 pub const READ_PARAMETER_172_AND_173 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2055180;
     pub const length: u8 = 8;
     pub const is_rtr = true;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -5782,7 +6081,7 @@ pub const READ_PARAMETER_172_AND_173 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -5791,9 +6090,11 @@ pub const READ_PARAMETER_172_AND_173 = struct {
 
 pub const READ_PARAMETER_174_AND_175 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x20551c0;
     pub const length: u8 = 8;
     pub const is_rtr = true;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -5815,7 +6116,7 @@ pub const READ_PARAMETER_174_AND_175 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -5824,9 +6125,11 @@ pub const READ_PARAMETER_174_AND_175 = struct {
 
 pub const READ_PARAMETER_176_AND_177 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2055200;
     pub const length: u8 = 8;
     pub const is_rtr = true;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -5848,7 +6151,7 @@ pub const READ_PARAMETER_176_AND_177 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -5857,9 +6160,11 @@ pub const READ_PARAMETER_176_AND_177 = struct {
 
 pub const READ_PARAMETER_178_AND_179 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2055240;
     pub const length: u8 = 8;
     pub const is_rtr = true;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -5881,7 +6186,7 @@ pub const READ_PARAMETER_178_AND_179 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -5890,9 +6195,11 @@ pub const READ_PARAMETER_178_AND_179 = struct {
 
 pub const READ_PARAMETER_180_AND_181 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2055280;
     pub const length: u8 = 8;
     pub const is_rtr = true;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -5914,7 +6221,7 @@ pub const READ_PARAMETER_180_AND_181 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -5923,9 +6230,11 @@ pub const READ_PARAMETER_180_AND_181 = struct {
 
 pub const READ_PARAMETER_182_AND_183 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x20552c0;
     pub const length: u8 = 8;
     pub const is_rtr = true;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -5947,7 +6256,7 @@ pub const READ_PARAMETER_182_AND_183 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -5956,9 +6265,11 @@ pub const READ_PARAMETER_182_AND_183 = struct {
 
 pub const READ_PARAMETER_184_AND_185 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2055300;
     pub const length: u8 = 8;
     pub const is_rtr = true;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -5980,7 +6291,7 @@ pub const READ_PARAMETER_184_AND_185 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -5989,9 +6300,11 @@ pub const READ_PARAMETER_184_AND_185 = struct {
 
 pub const READ_PARAMETER_186_AND_187 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2055340;
     pub const length: u8 = 8;
     pub const is_rtr = true;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -6013,7 +6326,7 @@ pub const READ_PARAMETER_186_AND_187 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -6022,9 +6335,11 @@ pub const READ_PARAMETER_186_AND_187 = struct {
 
 pub const READ_PARAMETER_188_AND_189 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2055380;
     pub const length: u8 = 8;
     pub const is_rtr = true;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -6046,7 +6361,7 @@ pub const READ_PARAMETER_188_AND_189 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -6055,9 +6370,11 @@ pub const READ_PARAMETER_188_AND_189 = struct {
 
 pub const READ_PARAMETER_190_AND_191 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x20553c0;
     pub const length: u8 = 8;
     pub const is_rtr = true;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -6079,7 +6396,7 @@ pub const READ_PARAMETER_190_AND_191 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -6088,9 +6405,11 @@ pub const READ_PARAMETER_190_AND_191 = struct {
 
 pub const READ_PARAMETER_192_AND_193 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2055400;
     pub const length: u8 = 8;
     pub const is_rtr = true;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -6112,7 +6431,7 @@ pub const READ_PARAMETER_192_AND_193 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -6121,9 +6440,11 @@ pub const READ_PARAMETER_192_AND_193 = struct {
 
 pub const READ_PARAMETER_194_AND_195 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2055440;
     pub const length: u8 = 8;
     pub const is_rtr = true;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -6145,7 +6466,7 @@ pub const READ_PARAMETER_194_AND_195 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -6154,9 +6475,11 @@ pub const READ_PARAMETER_194_AND_195 = struct {
 
 pub const READ_PARAMETER_196_AND_197 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2055480;
     pub const length: u8 = 8;
     pub const is_rtr = true;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -6178,7 +6501,7 @@ pub const READ_PARAMETER_196_AND_197 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -6187,9 +6510,11 @@ pub const READ_PARAMETER_196_AND_197 = struct {
 
 pub const READ_PARAMETER_198_AND_199 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x20554c0;
     pub const length: u8 = 8;
     pub const is_rtr = true;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -6211,7 +6536,7 @@ pub const READ_PARAMETER_198_AND_199 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -6220,9 +6545,11 @@ pub const READ_PARAMETER_198_AND_199 = struct {
 
 pub const READ_PARAMETER_200_AND_201 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2055500;
     pub const length: u8 = 8;
     pub const is_rtr = true;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -6244,7 +6571,7 @@ pub const READ_PARAMETER_200_AND_201 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -6253,9 +6580,11 @@ pub const READ_PARAMETER_200_AND_201 = struct {
 
 pub const READ_PARAMETER_202_AND_203 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2055540;
     pub const length: u8 = 8;
     pub const is_rtr = true;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -6277,7 +6606,7 @@ pub const READ_PARAMETER_202_AND_203 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -6286,9 +6615,11 @@ pub const READ_PARAMETER_202_AND_203 = struct {
 
 pub const READ_PARAMETER_204_AND_205 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2055580;
     pub const length: u8 = 8;
     pub const is_rtr = true;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -6310,7 +6641,7 @@ pub const READ_PARAMETER_204_AND_205 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -6319,9 +6650,11 @@ pub const READ_PARAMETER_204_AND_205 = struct {
 
 pub const READ_PARAMETER_206_AND_207 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x20555c0;
     pub const length: u8 = 8;
     pub const is_rtr = true;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -6343,7 +6676,7 @@ pub const READ_PARAMETER_206_AND_207 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -6352,9 +6685,11 @@ pub const READ_PARAMETER_206_AND_207 = struct {
 
 pub const READ_PARAMETER_208_AND_209 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2055600;
     pub const length: u8 = 8;
     pub const is_rtr = true;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -6376,7 +6711,7 @@ pub const READ_PARAMETER_208_AND_209 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -6385,9 +6720,11 @@ pub const READ_PARAMETER_208_AND_209 = struct {
 
 pub const READ_PARAMETER_210_AND_211 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2055640;
     pub const length: u8 = 8;
     pub const is_rtr = true;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -6409,7 +6746,7 @@ pub const READ_PARAMETER_210_AND_211 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -6418,9 +6755,11 @@ pub const READ_PARAMETER_210_AND_211 = struct {
 
 pub const READ_PARAMETER_212_AND_213 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2055680;
     pub const length: u8 = 8;
     pub const is_rtr = true;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -6442,7 +6781,7 @@ pub const READ_PARAMETER_212_AND_213 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -6451,9 +6790,11 @@ pub const READ_PARAMETER_212_AND_213 = struct {
 
 pub const READ_PARAMETER_214_AND_215 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x20556c0;
     pub const length: u8 = 8;
     pub const is_rtr = true;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -6475,7 +6816,7 @@ pub const READ_PARAMETER_214_AND_215 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -6484,9 +6825,11 @@ pub const READ_PARAMETER_214_AND_215 = struct {
 
 pub const READ_PARAMETER_216_AND_217 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2055700;
     pub const length: u8 = 8;
     pub const is_rtr = true;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -6508,7 +6851,7 @@ pub const READ_PARAMETER_216_AND_217 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -6517,9 +6860,11 @@ pub const READ_PARAMETER_216_AND_217 = struct {
 
 pub const READ_PARAMETER_218_AND_219 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2055740;
     pub const length: u8 = 8;
     pub const is_rtr = true;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -6541,7 +6886,7 @@ pub const READ_PARAMETER_218_AND_219 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -6550,9 +6895,11 @@ pub const READ_PARAMETER_218_AND_219 = struct {
 
 pub const READ_PARAMETER_220_AND_221 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2055780;
     pub const length: u8 = 8;
     pub const is_rtr = true;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -6574,7 +6921,7 @@ pub const READ_PARAMETER_220_AND_221 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -6583,9 +6930,11 @@ pub const READ_PARAMETER_220_AND_221 = struct {
 
 pub const READ_PARAMETER_222_AND_223 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x20557c0;
     pub const length: u8 = 8;
     pub const is_rtr = true;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -6607,7 +6956,7 @@ pub const READ_PARAMETER_222_AND_223 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -6616,9 +6965,11 @@ pub const READ_PARAMETER_222_AND_223 = struct {
 
 pub const READ_PARAMETER_224_AND_225 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2055800;
     pub const length: u8 = 8;
     pub const is_rtr = true;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -6640,7 +6991,7 @@ pub const READ_PARAMETER_224_AND_225 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -6649,9 +7000,11 @@ pub const READ_PARAMETER_224_AND_225 = struct {
 
 pub const READ_PARAMETER_226_AND_227 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2055840;
     pub const length: u8 = 8;
     pub const is_rtr = true;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -6673,7 +7026,7 @@ pub const READ_PARAMETER_226_AND_227 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -6682,9 +7035,11 @@ pub const READ_PARAMETER_226_AND_227 = struct {
 
 pub const READ_PARAMETER_228_AND_229 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2055880;
     pub const length: u8 = 8;
     pub const is_rtr = true;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -6706,7 +7061,7 @@ pub const READ_PARAMETER_228_AND_229 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -6715,9 +7070,11 @@ pub const READ_PARAMETER_228_AND_229 = struct {
 
 pub const READ_PARAMETER_230_AND_231 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x20558c0;
     pub const length: u8 = 8;
     pub const is_rtr = true;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -6739,7 +7096,7 @@ pub const READ_PARAMETER_230_AND_231 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -6748,9 +7105,11 @@ pub const READ_PARAMETER_230_AND_231 = struct {
 
 pub const READ_PARAMETER_232_AND_233 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2055900;
     pub const length: u8 = 8;
     pub const is_rtr = true;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -6772,7 +7131,7 @@ pub const READ_PARAMETER_232_AND_233 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -6781,9 +7140,11 @@ pub const READ_PARAMETER_232_AND_233 = struct {
 
 pub const READ_PARAMETER_234_AND_235 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2055940;
     pub const length: u8 = 8;
     pub const is_rtr = true;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -6805,7 +7166,7 @@ pub const READ_PARAMETER_234_AND_235 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -6814,9 +7175,11 @@ pub const READ_PARAMETER_234_AND_235 = struct {
 
 pub const READ_PARAMETER_236_AND_237 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2055980;
     pub const length: u8 = 8;
     pub const is_rtr = true;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -6838,7 +7201,7 @@ pub const READ_PARAMETER_236_AND_237 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -6847,9 +7210,11 @@ pub const READ_PARAMETER_236_AND_237 = struct {
 
 pub const READ_PARAMETER_238_AND_239 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x20559c0;
     pub const length: u8 = 8;
     pub const is_rtr = true;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -6871,7 +7236,7 @@ pub const READ_PARAMETER_238_AND_239 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -6880,9 +7245,11 @@ pub const READ_PARAMETER_238_AND_239 = struct {
 
 pub const READ_PARAMETER_240_AND_241 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2055a00;
     pub const length: u8 = 8;
     pub const is_rtr = true;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -6904,7 +7271,7 @@ pub const READ_PARAMETER_240_AND_241 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -6913,9 +7280,11 @@ pub const READ_PARAMETER_240_AND_241 = struct {
 
 pub const READ_PARAMETER_242_AND_243 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2055a40;
     pub const length: u8 = 8;
     pub const is_rtr = true;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -6937,7 +7306,7 @@ pub const READ_PARAMETER_242_AND_243 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -6946,9 +7315,11 @@ pub const READ_PARAMETER_242_AND_243 = struct {
 
 pub const READ_PARAMETER_244_AND_245 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2055a80;
     pub const length: u8 = 8;
     pub const is_rtr = true;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -6970,7 +7341,7 @@ pub const READ_PARAMETER_244_AND_245 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -6979,9 +7350,11 @@ pub const READ_PARAMETER_244_AND_245 = struct {
 
 pub const READ_PARAMETER_246_AND_247 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2055ac0;
     pub const length: u8 = 8;
     pub const is_rtr = true;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -7003,7 +7376,7 @@ pub const READ_PARAMETER_246_AND_247 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -7012,9 +7385,11 @@ pub const READ_PARAMETER_246_AND_247 = struct {
 
 pub const READ_PARAMETER_248_AND_249 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2055b00;
     pub const length: u8 = 8;
     pub const is_rtr = true;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -7036,7 +7411,7 @@ pub const READ_PARAMETER_248_AND_249 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -7045,9 +7420,11 @@ pub const READ_PARAMETER_248_AND_249 = struct {
 
 pub const READ_PARAMETER_250_AND_251 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2055b40;
     pub const length: u8 = 8;
     pub const is_rtr = true;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -7069,7 +7446,7 @@ pub const READ_PARAMETER_250_AND_251 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -7078,9 +7455,11 @@ pub const READ_PARAMETER_250_AND_251 = struct {
 
 pub const READ_PARAMETER_252_AND_253 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2055b80;
     pub const length: u8 = 8;
     pub const is_rtr = true;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -7102,7 +7481,7 @@ pub const READ_PARAMETER_252_AND_253 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -7111,9 +7490,11 @@ pub const READ_PARAMETER_252_AND_253 = struct {
 
 pub const READ_PARAMETER_254_AND_255 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2055bc0;
     pub const length: u8 = 8;
     pub const is_rtr = true;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -7135,7 +7516,7 @@ pub const READ_PARAMETER_254_AND_255 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -7144,9 +7525,11 @@ pub const READ_PARAMETER_254_AND_255 = struct {
 
 pub const WRITE_PARAMETER_0_AND_1 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2055c00;
     pub const length: u8 = 8;
     pub const is_rtr = false;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -7168,7 +7551,7 @@ pub const WRITE_PARAMETER_0_AND_1 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u32, &frame.data, 0, self.FIRST_PARAMETER_VALUE, .little);
         std.mem.writePackedInt(u32, &frame.data, 32, self.SECOND_PARAMETER_VALUE, .little);
         return frame;
@@ -7177,9 +7560,11 @@ pub const WRITE_PARAMETER_0_AND_1 = struct {
 
 pub const WRITE_PARAMETER_2_AND_3 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2055c40;
     pub const length: u8 = 8;
     pub const is_rtr = false;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -7201,7 +7586,7 @@ pub const WRITE_PARAMETER_2_AND_3 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u32, &frame.data, 0, self.FIRST_PARAMETER_VALUE, .little);
         std.mem.writePackedInt(u32, &frame.data, 32, self.SECOND_PARAMETER_VALUE, .little);
         return frame;
@@ -7210,9 +7595,11 @@ pub const WRITE_PARAMETER_2_AND_3 = struct {
 
 pub const WRITE_PARAMETER_4_AND_5 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2055c80;
     pub const length: u8 = 8;
     pub const is_rtr = false;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -7234,7 +7621,7 @@ pub const WRITE_PARAMETER_4_AND_5 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u32, &frame.data, 0, self.FIRST_PARAMETER_VALUE, .little);
         std.mem.writePackedInt(u32, &frame.data, 32, self.SECOND_PARAMETER_VALUE, .little);
         return frame;
@@ -7243,9 +7630,11 @@ pub const WRITE_PARAMETER_4_AND_5 = struct {
 
 pub const WRITE_PARAMETER_6_AND_7 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2055cc0;
     pub const length: u8 = 8;
     pub const is_rtr = false;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -7267,7 +7656,7 @@ pub const WRITE_PARAMETER_6_AND_7 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u32, &frame.data, 0, self.FIRST_PARAMETER_VALUE, .little);
         std.mem.writePackedInt(u32, &frame.data, 32, self.SECOND_PARAMETER_VALUE, .little);
         return frame;
@@ -7276,9 +7665,11 @@ pub const WRITE_PARAMETER_6_AND_7 = struct {
 
 pub const WRITE_PARAMETER_8_AND_9 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2055d00;
     pub const length: u8 = 8;
     pub const is_rtr = false;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -7300,7 +7691,7 @@ pub const WRITE_PARAMETER_8_AND_9 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u32, &frame.data, 0, self.FIRST_PARAMETER_VALUE, .little);
         std.mem.writePackedInt(u32, &frame.data, 32, self.SECOND_PARAMETER_VALUE, .little);
         return frame;
@@ -7309,9 +7700,11 @@ pub const WRITE_PARAMETER_8_AND_9 = struct {
 
 pub const WRITE_PARAMETER_10_AND_11 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2055d40;
     pub const length: u8 = 8;
     pub const is_rtr = false;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -7333,7 +7726,7 @@ pub const WRITE_PARAMETER_10_AND_11 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u32, &frame.data, 0, self.FIRST_PARAMETER_VALUE, .little);
         std.mem.writePackedInt(u32, &frame.data, 32, self.SECOND_PARAMETER_VALUE, .little);
         return frame;
@@ -7342,9 +7735,11 @@ pub const WRITE_PARAMETER_10_AND_11 = struct {
 
 pub const WRITE_PARAMETER_12_AND_13 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2055d80;
     pub const length: u8 = 8;
     pub const is_rtr = false;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -7366,7 +7761,7 @@ pub const WRITE_PARAMETER_12_AND_13 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u32, &frame.data, 0, self.FIRST_PARAMETER_VALUE, .little);
         std.mem.writePackedInt(u32, &frame.data, 32, self.SECOND_PARAMETER_VALUE, .little);
         return frame;
@@ -7375,9 +7770,11 @@ pub const WRITE_PARAMETER_12_AND_13 = struct {
 
 pub const WRITE_PARAMETER_14_AND_15 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2055dc0;
     pub const length: u8 = 8;
     pub const is_rtr = false;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -7399,7 +7796,7 @@ pub const WRITE_PARAMETER_14_AND_15 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u32, &frame.data, 0, self.FIRST_PARAMETER_VALUE, .little);
         std.mem.writePackedInt(u32, &frame.data, 32, self.SECOND_PARAMETER_VALUE, .little);
         return frame;
@@ -7408,9 +7805,11 @@ pub const WRITE_PARAMETER_14_AND_15 = struct {
 
 pub const WRITE_PARAMETER_16_AND_17 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2055e00;
     pub const length: u8 = 8;
     pub const is_rtr = false;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -7432,7 +7831,7 @@ pub const WRITE_PARAMETER_16_AND_17 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u32, &frame.data, 0, self.FIRST_PARAMETER_VALUE, .little);
         std.mem.writePackedInt(u32, &frame.data, 32, self.SECOND_PARAMETER_VALUE, .little);
         return frame;
@@ -7441,9 +7840,11 @@ pub const WRITE_PARAMETER_16_AND_17 = struct {
 
 pub const WRITE_PARAMETER_18_AND_19 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2055e40;
     pub const length: u8 = 8;
     pub const is_rtr = false;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -7465,7 +7866,7 @@ pub const WRITE_PARAMETER_18_AND_19 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u32, &frame.data, 0, self.FIRST_PARAMETER_VALUE, .little);
         std.mem.writePackedInt(u32, &frame.data, 32, self.SECOND_PARAMETER_VALUE, .little);
         return frame;
@@ -7474,9 +7875,11 @@ pub const WRITE_PARAMETER_18_AND_19 = struct {
 
 pub const WRITE_PARAMETER_20_AND_21 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2055e80;
     pub const length: u8 = 8;
     pub const is_rtr = false;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -7498,7 +7901,7 @@ pub const WRITE_PARAMETER_20_AND_21 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u32, &frame.data, 0, self.FIRST_PARAMETER_VALUE, .little);
         std.mem.writePackedInt(u32, &frame.data, 32, self.SECOND_PARAMETER_VALUE, .little);
         return frame;
@@ -7507,9 +7910,11 @@ pub const WRITE_PARAMETER_20_AND_21 = struct {
 
 pub const WRITE_PARAMETER_22_AND_23 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2055ec0;
     pub const length: u8 = 8;
     pub const is_rtr = false;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -7531,7 +7936,7 @@ pub const WRITE_PARAMETER_22_AND_23 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u32, &frame.data, 0, self.FIRST_PARAMETER_VALUE, .little);
         std.mem.writePackedInt(u32, &frame.data, 32, self.SECOND_PARAMETER_VALUE, .little);
         return frame;
@@ -7540,9 +7945,11 @@ pub const WRITE_PARAMETER_22_AND_23 = struct {
 
 pub const WRITE_PARAMETER_24_AND_25 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2055f00;
     pub const length: u8 = 8;
     pub const is_rtr = false;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -7564,7 +7971,7 @@ pub const WRITE_PARAMETER_24_AND_25 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u32, &frame.data, 0, self.FIRST_PARAMETER_VALUE, .little);
         std.mem.writePackedInt(u32, &frame.data, 32, self.SECOND_PARAMETER_VALUE, .little);
         return frame;
@@ -7573,9 +7980,11 @@ pub const WRITE_PARAMETER_24_AND_25 = struct {
 
 pub const WRITE_PARAMETER_26_AND_27 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2055f40;
     pub const length: u8 = 8;
     pub const is_rtr = false;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -7597,7 +8006,7 @@ pub const WRITE_PARAMETER_26_AND_27 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u32, &frame.data, 0, self.FIRST_PARAMETER_VALUE, .little);
         std.mem.writePackedInt(u32, &frame.data, 32, self.SECOND_PARAMETER_VALUE, .little);
         return frame;
@@ -7606,9 +8015,11 @@ pub const WRITE_PARAMETER_26_AND_27 = struct {
 
 pub const WRITE_PARAMETER_28_AND_29 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2055f80;
     pub const length: u8 = 8;
     pub const is_rtr = false;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -7630,7 +8041,7 @@ pub const WRITE_PARAMETER_28_AND_29 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u32, &frame.data, 0, self.FIRST_PARAMETER_VALUE, .little);
         std.mem.writePackedInt(u32, &frame.data, 32, self.SECOND_PARAMETER_VALUE, .little);
         return frame;
@@ -7639,9 +8050,11 @@ pub const WRITE_PARAMETER_28_AND_29 = struct {
 
 pub const WRITE_PARAMETER_30_AND_31 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2055fc0;
     pub const length: u8 = 8;
     pub const is_rtr = false;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -7663,7 +8076,7 @@ pub const WRITE_PARAMETER_30_AND_31 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u32, &frame.data, 0, self.FIRST_PARAMETER_VALUE, .little);
         std.mem.writePackedInt(u32, &frame.data, 32, self.SECOND_PARAMETER_VALUE, .little);
         return frame;
@@ -7672,9 +8085,11 @@ pub const WRITE_PARAMETER_30_AND_31 = struct {
 
 pub const WRITE_PARAMETER_32_AND_33 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2056000;
     pub const length: u8 = 8;
     pub const is_rtr = false;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -7696,7 +8111,7 @@ pub const WRITE_PARAMETER_32_AND_33 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u32, &frame.data, 0, self.FIRST_PARAMETER_VALUE, .little);
         std.mem.writePackedInt(u32, &frame.data, 32, self.SECOND_PARAMETER_VALUE, .little);
         return frame;
@@ -7705,9 +8120,11 @@ pub const WRITE_PARAMETER_32_AND_33 = struct {
 
 pub const WRITE_PARAMETER_34_AND_35 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2056040;
     pub const length: u8 = 8;
     pub const is_rtr = false;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -7729,7 +8146,7 @@ pub const WRITE_PARAMETER_34_AND_35 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u32, &frame.data, 0, self.FIRST_PARAMETER_VALUE, .little);
         std.mem.writePackedInt(u32, &frame.data, 32, self.SECOND_PARAMETER_VALUE, .little);
         return frame;
@@ -7738,9 +8155,11 @@ pub const WRITE_PARAMETER_34_AND_35 = struct {
 
 pub const WRITE_PARAMETER_36_AND_37 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2056080;
     pub const length: u8 = 8;
     pub const is_rtr = false;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -7762,7 +8181,7 @@ pub const WRITE_PARAMETER_36_AND_37 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u32, &frame.data, 0, self.FIRST_PARAMETER_VALUE, .little);
         std.mem.writePackedInt(u32, &frame.data, 32, self.SECOND_PARAMETER_VALUE, .little);
         return frame;
@@ -7771,9 +8190,11 @@ pub const WRITE_PARAMETER_36_AND_37 = struct {
 
 pub const WRITE_PARAMETER_38_AND_39 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x20560c0;
     pub const length: u8 = 8;
     pub const is_rtr = false;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -7795,7 +8216,7 @@ pub const WRITE_PARAMETER_38_AND_39 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u32, &frame.data, 0, self.FIRST_PARAMETER_VALUE, .little);
         std.mem.writePackedInt(u32, &frame.data, 32, self.SECOND_PARAMETER_VALUE, .little);
         return frame;
@@ -7804,9 +8225,11 @@ pub const WRITE_PARAMETER_38_AND_39 = struct {
 
 pub const WRITE_PARAMETER_40_AND_41 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2056100;
     pub const length: u8 = 8;
     pub const is_rtr = false;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -7828,7 +8251,7 @@ pub const WRITE_PARAMETER_40_AND_41 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u32, &frame.data, 0, self.FIRST_PARAMETER_VALUE, .little);
         std.mem.writePackedInt(u32, &frame.data, 32, self.SECOND_PARAMETER_VALUE, .little);
         return frame;
@@ -7837,9 +8260,11 @@ pub const WRITE_PARAMETER_40_AND_41 = struct {
 
 pub const WRITE_PARAMETER_42_AND_43 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2056140;
     pub const length: u8 = 8;
     pub const is_rtr = false;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -7861,7 +8286,7 @@ pub const WRITE_PARAMETER_42_AND_43 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u32, &frame.data, 0, self.FIRST_PARAMETER_VALUE, .little);
         std.mem.writePackedInt(u32, &frame.data, 32, self.SECOND_PARAMETER_VALUE, .little);
         return frame;
@@ -7870,9 +8295,11 @@ pub const WRITE_PARAMETER_42_AND_43 = struct {
 
 pub const WRITE_PARAMETER_44_AND_45 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2056180;
     pub const length: u8 = 8;
     pub const is_rtr = false;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -7894,7 +8321,7 @@ pub const WRITE_PARAMETER_44_AND_45 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u32, &frame.data, 0, self.FIRST_PARAMETER_VALUE, .little);
         std.mem.writePackedInt(u32, &frame.data, 32, self.SECOND_PARAMETER_VALUE, .little);
         return frame;
@@ -7903,9 +8330,11 @@ pub const WRITE_PARAMETER_44_AND_45 = struct {
 
 pub const WRITE_PARAMETER_46_AND_47 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x20561c0;
     pub const length: u8 = 8;
     pub const is_rtr = false;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -7927,7 +8356,7 @@ pub const WRITE_PARAMETER_46_AND_47 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u32, &frame.data, 0, self.FIRST_PARAMETER_VALUE, .little);
         std.mem.writePackedInt(u32, &frame.data, 32, self.SECOND_PARAMETER_VALUE, .little);
         return frame;
@@ -7936,9 +8365,11 @@ pub const WRITE_PARAMETER_46_AND_47 = struct {
 
 pub const WRITE_PARAMETER_48_AND_49 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2056200;
     pub const length: u8 = 8;
     pub const is_rtr = false;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -7960,7 +8391,7 @@ pub const WRITE_PARAMETER_48_AND_49 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u32, &frame.data, 0, self.FIRST_PARAMETER_VALUE, .little);
         std.mem.writePackedInt(u32, &frame.data, 32, self.SECOND_PARAMETER_VALUE, .little);
         return frame;
@@ -7969,9 +8400,11 @@ pub const WRITE_PARAMETER_48_AND_49 = struct {
 
 pub const WRITE_PARAMETER_50_AND_51 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2056240;
     pub const length: u8 = 8;
     pub const is_rtr = false;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -7993,7 +8426,7 @@ pub const WRITE_PARAMETER_50_AND_51 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u32, &frame.data, 0, self.FIRST_PARAMETER_VALUE, .little);
         std.mem.writePackedInt(u32, &frame.data, 32, self.SECOND_PARAMETER_VALUE, .little);
         return frame;
@@ -8002,9 +8435,11 @@ pub const WRITE_PARAMETER_50_AND_51 = struct {
 
 pub const WRITE_PARAMETER_52_AND_53 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2056280;
     pub const length: u8 = 8;
     pub const is_rtr = false;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -8026,7 +8461,7 @@ pub const WRITE_PARAMETER_52_AND_53 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u32, &frame.data, 0, self.FIRST_PARAMETER_VALUE, .little);
         std.mem.writePackedInt(u32, &frame.data, 32, self.SECOND_PARAMETER_VALUE, .little);
         return frame;
@@ -8035,9 +8470,11 @@ pub const WRITE_PARAMETER_52_AND_53 = struct {
 
 pub const WRITE_PARAMETER_54_AND_55 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x20562c0;
     pub const length: u8 = 8;
     pub const is_rtr = false;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -8059,7 +8496,7 @@ pub const WRITE_PARAMETER_54_AND_55 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u32, &frame.data, 0, self.FIRST_PARAMETER_VALUE, .little);
         std.mem.writePackedInt(u32, &frame.data, 32, self.SECOND_PARAMETER_VALUE, .little);
         return frame;
@@ -8068,9 +8505,11 @@ pub const WRITE_PARAMETER_54_AND_55 = struct {
 
 pub const WRITE_PARAMETER_56_AND_57 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2056300;
     pub const length: u8 = 8;
     pub const is_rtr = false;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -8092,7 +8531,7 @@ pub const WRITE_PARAMETER_56_AND_57 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u32, &frame.data, 0, self.FIRST_PARAMETER_VALUE, .little);
         std.mem.writePackedInt(u32, &frame.data, 32, self.SECOND_PARAMETER_VALUE, .little);
         return frame;
@@ -8101,9 +8540,11 @@ pub const WRITE_PARAMETER_56_AND_57 = struct {
 
 pub const WRITE_PARAMETER_58_AND_59 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2056340;
     pub const length: u8 = 8;
     pub const is_rtr = false;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -8125,7 +8566,7 @@ pub const WRITE_PARAMETER_58_AND_59 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u32, &frame.data, 0, self.FIRST_PARAMETER_VALUE, .little);
         std.mem.writePackedInt(u32, &frame.data, 32, self.SECOND_PARAMETER_VALUE, .little);
         return frame;
@@ -8134,9 +8575,11 @@ pub const WRITE_PARAMETER_58_AND_59 = struct {
 
 pub const WRITE_PARAMETER_60_AND_61 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2056380;
     pub const length: u8 = 8;
     pub const is_rtr = false;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -8158,7 +8601,7 @@ pub const WRITE_PARAMETER_60_AND_61 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u32, &frame.data, 0, self.FIRST_PARAMETER_VALUE, .little);
         std.mem.writePackedInt(u32, &frame.data, 32, self.SECOND_PARAMETER_VALUE, .little);
         return frame;
@@ -8167,9 +8610,11 @@ pub const WRITE_PARAMETER_60_AND_61 = struct {
 
 pub const WRITE_PARAMETER_62_AND_63 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x20563c0;
     pub const length: u8 = 8;
     pub const is_rtr = false;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -8191,7 +8636,7 @@ pub const WRITE_PARAMETER_62_AND_63 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u32, &frame.data, 0, self.FIRST_PARAMETER_VALUE, .little);
         std.mem.writePackedInt(u32, &frame.data, 32, self.SECOND_PARAMETER_VALUE, .little);
         return frame;
@@ -8200,9 +8645,11 @@ pub const WRITE_PARAMETER_62_AND_63 = struct {
 
 pub const WRITE_PARAMETER_64_AND_65 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2056400;
     pub const length: u8 = 8;
     pub const is_rtr = false;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -8224,7 +8671,7 @@ pub const WRITE_PARAMETER_64_AND_65 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u32, &frame.data, 0, self.FIRST_PARAMETER_VALUE, .little);
         std.mem.writePackedInt(u32, &frame.data, 32, self.SECOND_PARAMETER_VALUE, .little);
         return frame;
@@ -8233,9 +8680,11 @@ pub const WRITE_PARAMETER_64_AND_65 = struct {
 
 pub const WRITE_PARAMETER_66_AND_67 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2056440;
     pub const length: u8 = 8;
     pub const is_rtr = false;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -8257,7 +8706,7 @@ pub const WRITE_PARAMETER_66_AND_67 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u32, &frame.data, 0, self.FIRST_PARAMETER_VALUE, .little);
         std.mem.writePackedInt(u32, &frame.data, 32, self.SECOND_PARAMETER_VALUE, .little);
         return frame;
@@ -8266,9 +8715,11 @@ pub const WRITE_PARAMETER_66_AND_67 = struct {
 
 pub const WRITE_PARAMETER_68_AND_69 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2056480;
     pub const length: u8 = 8;
     pub const is_rtr = false;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -8290,7 +8741,7 @@ pub const WRITE_PARAMETER_68_AND_69 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u32, &frame.data, 0, self.FIRST_PARAMETER_VALUE, .little);
         std.mem.writePackedInt(u32, &frame.data, 32, self.SECOND_PARAMETER_VALUE, .little);
         return frame;
@@ -8299,9 +8750,11 @@ pub const WRITE_PARAMETER_68_AND_69 = struct {
 
 pub const WRITE_PARAMETER_70_AND_71 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x20564c0;
     pub const length: u8 = 8;
     pub const is_rtr = false;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -8323,7 +8776,7 @@ pub const WRITE_PARAMETER_70_AND_71 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u32, &frame.data, 0, self.FIRST_PARAMETER_VALUE, .little);
         std.mem.writePackedInt(u32, &frame.data, 32, self.SECOND_PARAMETER_VALUE, .little);
         return frame;
@@ -8332,9 +8785,11 @@ pub const WRITE_PARAMETER_70_AND_71 = struct {
 
 pub const WRITE_PARAMETER_72_AND_73 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2056500;
     pub const length: u8 = 8;
     pub const is_rtr = false;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -8356,7 +8811,7 @@ pub const WRITE_PARAMETER_72_AND_73 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u32, &frame.data, 0, self.FIRST_PARAMETER_VALUE, .little);
         std.mem.writePackedInt(u32, &frame.data, 32, self.SECOND_PARAMETER_VALUE, .little);
         return frame;
@@ -8365,9 +8820,11 @@ pub const WRITE_PARAMETER_72_AND_73 = struct {
 
 pub const WRITE_PARAMETER_74_AND_75 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2056540;
     pub const length: u8 = 8;
     pub const is_rtr = false;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -8389,7 +8846,7 @@ pub const WRITE_PARAMETER_74_AND_75 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u32, &frame.data, 0, self.FIRST_PARAMETER_VALUE, .little);
         std.mem.writePackedInt(u32, &frame.data, 32, self.SECOND_PARAMETER_VALUE, .little);
         return frame;
@@ -8398,9 +8855,11 @@ pub const WRITE_PARAMETER_74_AND_75 = struct {
 
 pub const WRITE_PARAMETER_76_AND_77 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2056580;
     pub const length: u8 = 8;
     pub const is_rtr = false;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -8422,7 +8881,7 @@ pub const WRITE_PARAMETER_76_AND_77 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u32, &frame.data, 0, self.FIRST_PARAMETER_VALUE, .little);
         std.mem.writePackedInt(u32, &frame.data, 32, self.SECOND_PARAMETER_VALUE, .little);
         return frame;
@@ -8431,9 +8890,11 @@ pub const WRITE_PARAMETER_76_AND_77 = struct {
 
 pub const WRITE_PARAMETER_78_AND_79 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x20565c0;
     pub const length: u8 = 8;
     pub const is_rtr = false;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -8455,7 +8916,7 @@ pub const WRITE_PARAMETER_78_AND_79 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u32, &frame.data, 0, self.FIRST_PARAMETER_VALUE, .little);
         std.mem.writePackedInt(u32, &frame.data, 32, self.SECOND_PARAMETER_VALUE, .little);
         return frame;
@@ -8464,9 +8925,11 @@ pub const WRITE_PARAMETER_78_AND_79 = struct {
 
 pub const WRITE_PARAMETER_80_AND_81 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2056600;
     pub const length: u8 = 8;
     pub const is_rtr = false;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -8488,7 +8951,7 @@ pub const WRITE_PARAMETER_80_AND_81 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u32, &frame.data, 0, self.FIRST_PARAMETER_VALUE, .little);
         std.mem.writePackedInt(u32, &frame.data, 32, self.SECOND_PARAMETER_VALUE, .little);
         return frame;
@@ -8497,9 +8960,11 @@ pub const WRITE_PARAMETER_80_AND_81 = struct {
 
 pub const WRITE_PARAMETER_82_AND_83 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2056640;
     pub const length: u8 = 8;
     pub const is_rtr = false;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -8521,7 +8986,7 @@ pub const WRITE_PARAMETER_82_AND_83 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u32, &frame.data, 0, self.FIRST_PARAMETER_VALUE, .little);
         std.mem.writePackedInt(u32, &frame.data, 32, self.SECOND_PARAMETER_VALUE, .little);
         return frame;
@@ -8530,9 +8995,11 @@ pub const WRITE_PARAMETER_82_AND_83 = struct {
 
 pub const WRITE_PARAMETER_84_AND_85 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2056680;
     pub const length: u8 = 8;
     pub const is_rtr = false;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -8554,7 +9021,7 @@ pub const WRITE_PARAMETER_84_AND_85 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u32, &frame.data, 0, self.FIRST_PARAMETER_VALUE, .little);
         std.mem.writePackedInt(u32, &frame.data, 32, self.SECOND_PARAMETER_VALUE, .little);
         return frame;
@@ -8563,9 +9030,11 @@ pub const WRITE_PARAMETER_84_AND_85 = struct {
 
 pub const WRITE_PARAMETER_86_AND_87 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x20566c0;
     pub const length: u8 = 8;
     pub const is_rtr = false;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -8587,7 +9056,7 @@ pub const WRITE_PARAMETER_86_AND_87 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u32, &frame.data, 0, self.FIRST_PARAMETER_VALUE, .little);
         std.mem.writePackedInt(u32, &frame.data, 32, self.SECOND_PARAMETER_VALUE, .little);
         return frame;
@@ -8596,9 +9065,11 @@ pub const WRITE_PARAMETER_86_AND_87 = struct {
 
 pub const WRITE_PARAMETER_88_AND_89 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2056700;
     pub const length: u8 = 8;
     pub const is_rtr = false;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -8620,7 +9091,7 @@ pub const WRITE_PARAMETER_88_AND_89 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u32, &frame.data, 0, self.FIRST_PARAMETER_VALUE, .little);
         std.mem.writePackedInt(u32, &frame.data, 32, self.SECOND_PARAMETER_VALUE, .little);
         return frame;
@@ -8629,9 +9100,11 @@ pub const WRITE_PARAMETER_88_AND_89 = struct {
 
 pub const WRITE_PARAMETER_90_AND_91 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2056740;
     pub const length: u8 = 8;
     pub const is_rtr = false;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -8653,7 +9126,7 @@ pub const WRITE_PARAMETER_90_AND_91 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u32, &frame.data, 0, self.FIRST_PARAMETER_VALUE, .little);
         std.mem.writePackedInt(u32, &frame.data, 32, self.SECOND_PARAMETER_VALUE, .little);
         return frame;
@@ -8662,9 +9135,11 @@ pub const WRITE_PARAMETER_90_AND_91 = struct {
 
 pub const WRITE_PARAMETER_92_AND_93 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2056780;
     pub const length: u8 = 8;
     pub const is_rtr = false;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -8686,7 +9161,7 @@ pub const WRITE_PARAMETER_92_AND_93 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u32, &frame.data, 0, self.FIRST_PARAMETER_VALUE, .little);
         std.mem.writePackedInt(u32, &frame.data, 32, self.SECOND_PARAMETER_VALUE, .little);
         return frame;
@@ -8695,9 +9170,11 @@ pub const WRITE_PARAMETER_92_AND_93 = struct {
 
 pub const WRITE_PARAMETER_94_AND_95 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x20567c0;
     pub const length: u8 = 8;
     pub const is_rtr = false;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -8719,7 +9196,7 @@ pub const WRITE_PARAMETER_94_AND_95 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u32, &frame.data, 0, self.FIRST_PARAMETER_VALUE, .little);
         std.mem.writePackedInt(u32, &frame.data, 32, self.SECOND_PARAMETER_VALUE, .little);
         return frame;
@@ -8728,9 +9205,11 @@ pub const WRITE_PARAMETER_94_AND_95 = struct {
 
 pub const WRITE_PARAMETER_96_AND_97 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2056800;
     pub const length: u8 = 8;
     pub const is_rtr = false;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -8752,7 +9231,7 @@ pub const WRITE_PARAMETER_96_AND_97 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u32, &frame.data, 0, self.FIRST_PARAMETER_VALUE, .little);
         std.mem.writePackedInt(u32, &frame.data, 32, self.SECOND_PARAMETER_VALUE, .little);
         return frame;
@@ -8761,9 +9240,11 @@ pub const WRITE_PARAMETER_96_AND_97 = struct {
 
 pub const WRITE_PARAMETER_98_AND_99 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2056840;
     pub const length: u8 = 8;
     pub const is_rtr = false;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -8785,7 +9266,7 @@ pub const WRITE_PARAMETER_98_AND_99 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u32, &frame.data, 0, self.FIRST_PARAMETER_VALUE, .little);
         std.mem.writePackedInt(u32, &frame.data, 32, self.SECOND_PARAMETER_VALUE, .little);
         return frame;
@@ -8794,9 +9275,11 @@ pub const WRITE_PARAMETER_98_AND_99 = struct {
 
 pub const WRITE_PARAMETER_100_AND_101 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2056880;
     pub const length: u8 = 8;
     pub const is_rtr = false;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -8818,7 +9301,7 @@ pub const WRITE_PARAMETER_100_AND_101 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u32, &frame.data, 0, self.FIRST_PARAMETER_VALUE, .little);
         std.mem.writePackedInt(u32, &frame.data, 32, self.SECOND_PARAMETER_VALUE, .little);
         return frame;
@@ -8827,9 +9310,11 @@ pub const WRITE_PARAMETER_100_AND_101 = struct {
 
 pub const WRITE_PARAMETER_102_AND_103 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x20568c0;
     pub const length: u8 = 8;
     pub const is_rtr = false;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -8851,7 +9336,7 @@ pub const WRITE_PARAMETER_102_AND_103 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u32, &frame.data, 0, self.FIRST_PARAMETER_VALUE, .little);
         std.mem.writePackedInt(u32, &frame.data, 32, self.SECOND_PARAMETER_VALUE, .little);
         return frame;
@@ -8860,9 +9345,11 @@ pub const WRITE_PARAMETER_102_AND_103 = struct {
 
 pub const WRITE_PARAMETER_104_AND_105 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2056900;
     pub const length: u8 = 8;
     pub const is_rtr = false;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -8884,7 +9371,7 @@ pub const WRITE_PARAMETER_104_AND_105 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u32, &frame.data, 0, self.FIRST_PARAMETER_VALUE, .little);
         std.mem.writePackedInt(u32, &frame.data, 32, self.SECOND_PARAMETER_VALUE, .little);
         return frame;
@@ -8893,9 +9380,11 @@ pub const WRITE_PARAMETER_104_AND_105 = struct {
 
 pub const WRITE_PARAMETER_106_AND_107 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2056940;
     pub const length: u8 = 8;
     pub const is_rtr = false;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -8917,7 +9406,7 @@ pub const WRITE_PARAMETER_106_AND_107 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u32, &frame.data, 0, self.FIRST_PARAMETER_VALUE, .little);
         std.mem.writePackedInt(u32, &frame.data, 32, self.SECOND_PARAMETER_VALUE, .little);
         return frame;
@@ -8926,9 +9415,11 @@ pub const WRITE_PARAMETER_106_AND_107 = struct {
 
 pub const WRITE_PARAMETER_108_AND_109 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2056980;
     pub const length: u8 = 8;
     pub const is_rtr = false;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -8950,7 +9441,7 @@ pub const WRITE_PARAMETER_108_AND_109 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u32, &frame.data, 0, self.FIRST_PARAMETER_VALUE, .little);
         std.mem.writePackedInt(u32, &frame.data, 32, self.SECOND_PARAMETER_VALUE, .little);
         return frame;
@@ -8959,9 +9450,11 @@ pub const WRITE_PARAMETER_108_AND_109 = struct {
 
 pub const WRITE_PARAMETER_110_AND_111 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x20569c0;
     pub const length: u8 = 8;
     pub const is_rtr = false;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -8983,7 +9476,7 @@ pub const WRITE_PARAMETER_110_AND_111 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u32, &frame.data, 0, self.FIRST_PARAMETER_VALUE, .little);
         std.mem.writePackedInt(u32, &frame.data, 32, self.SECOND_PARAMETER_VALUE, .little);
         return frame;
@@ -8992,9 +9485,11 @@ pub const WRITE_PARAMETER_110_AND_111 = struct {
 
 pub const WRITE_PARAMETER_112_AND_113 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2056a00;
     pub const length: u8 = 8;
     pub const is_rtr = false;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -9016,7 +9511,7 @@ pub const WRITE_PARAMETER_112_AND_113 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u32, &frame.data, 0, self.FIRST_PARAMETER_VALUE, .little);
         std.mem.writePackedInt(u32, &frame.data, 32, self.SECOND_PARAMETER_VALUE, .little);
         return frame;
@@ -9025,9 +9520,11 @@ pub const WRITE_PARAMETER_112_AND_113 = struct {
 
 pub const WRITE_PARAMETER_114_AND_115 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2056a40;
     pub const length: u8 = 8;
     pub const is_rtr = false;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -9049,7 +9546,7 @@ pub const WRITE_PARAMETER_114_AND_115 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u32, &frame.data, 0, self.FIRST_PARAMETER_VALUE, .little);
         std.mem.writePackedInt(u32, &frame.data, 32, self.SECOND_PARAMETER_VALUE, .little);
         return frame;
@@ -9058,9 +9555,11 @@ pub const WRITE_PARAMETER_114_AND_115 = struct {
 
 pub const WRITE_PARAMETER_116_AND_117 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2056a80;
     pub const length: u8 = 8;
     pub const is_rtr = false;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -9082,7 +9581,7 @@ pub const WRITE_PARAMETER_116_AND_117 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u32, &frame.data, 0, self.FIRST_PARAMETER_VALUE, .little);
         std.mem.writePackedInt(u32, &frame.data, 32, self.SECOND_PARAMETER_VALUE, .little);
         return frame;
@@ -9091,9 +9590,11 @@ pub const WRITE_PARAMETER_116_AND_117 = struct {
 
 pub const WRITE_PARAMETER_118_AND_119 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2056ac0;
     pub const length: u8 = 8;
     pub const is_rtr = false;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -9115,7 +9616,7 @@ pub const WRITE_PARAMETER_118_AND_119 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u32, &frame.data, 0, self.FIRST_PARAMETER_VALUE, .little);
         std.mem.writePackedInt(u32, &frame.data, 32, self.SECOND_PARAMETER_VALUE, .little);
         return frame;
@@ -9124,9 +9625,11 @@ pub const WRITE_PARAMETER_118_AND_119 = struct {
 
 pub const WRITE_PARAMETER_120_AND_121 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2056b00;
     pub const length: u8 = 8;
     pub const is_rtr = false;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -9148,7 +9651,7 @@ pub const WRITE_PARAMETER_120_AND_121 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u32, &frame.data, 0, self.FIRST_PARAMETER_VALUE, .little);
         std.mem.writePackedInt(u32, &frame.data, 32, self.SECOND_PARAMETER_VALUE, .little);
         return frame;
@@ -9157,9 +9660,11 @@ pub const WRITE_PARAMETER_120_AND_121 = struct {
 
 pub const WRITE_PARAMETER_122_AND_123 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2056b40;
     pub const length: u8 = 8;
     pub const is_rtr = false;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -9181,7 +9686,7 @@ pub const WRITE_PARAMETER_122_AND_123 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u32, &frame.data, 0, self.FIRST_PARAMETER_VALUE, .little);
         std.mem.writePackedInt(u32, &frame.data, 32, self.SECOND_PARAMETER_VALUE, .little);
         return frame;
@@ -9190,9 +9695,11 @@ pub const WRITE_PARAMETER_122_AND_123 = struct {
 
 pub const WRITE_PARAMETER_124_AND_125 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2056b80;
     pub const length: u8 = 8;
     pub const is_rtr = false;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -9214,7 +9721,7 @@ pub const WRITE_PARAMETER_124_AND_125 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u32, &frame.data, 0, self.FIRST_PARAMETER_VALUE, .little);
         std.mem.writePackedInt(u32, &frame.data, 32, self.SECOND_PARAMETER_VALUE, .little);
         return frame;
@@ -9223,9 +9730,11 @@ pub const WRITE_PARAMETER_124_AND_125 = struct {
 
 pub const WRITE_PARAMETER_126_AND_127 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2056bc0;
     pub const length: u8 = 8;
     pub const is_rtr = false;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -9247,7 +9756,7 @@ pub const WRITE_PARAMETER_126_AND_127 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u32, &frame.data, 0, self.FIRST_PARAMETER_VALUE, .little);
         std.mem.writePackedInt(u32, &frame.data, 32, self.SECOND_PARAMETER_VALUE, .little);
         return frame;
@@ -9256,9 +9765,11 @@ pub const WRITE_PARAMETER_126_AND_127 = struct {
 
 pub const WRITE_PARAMETER_128_AND_129 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2056c00;
     pub const length: u8 = 8;
     pub const is_rtr = false;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -9280,7 +9791,7 @@ pub const WRITE_PARAMETER_128_AND_129 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u32, &frame.data, 0, self.FIRST_PARAMETER_VALUE, .little);
         std.mem.writePackedInt(u32, &frame.data, 32, self.SECOND_PARAMETER_VALUE, .little);
         return frame;
@@ -9289,9 +9800,11 @@ pub const WRITE_PARAMETER_128_AND_129 = struct {
 
 pub const WRITE_PARAMETER_130_AND_131 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2056c40;
     pub const length: u8 = 8;
     pub const is_rtr = false;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -9313,7 +9826,7 @@ pub const WRITE_PARAMETER_130_AND_131 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u32, &frame.data, 0, self.FIRST_PARAMETER_VALUE, .little);
         std.mem.writePackedInt(u32, &frame.data, 32, self.SECOND_PARAMETER_VALUE, .little);
         return frame;
@@ -9322,9 +9835,11 @@ pub const WRITE_PARAMETER_130_AND_131 = struct {
 
 pub const WRITE_PARAMETER_132_AND_133 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2056c80;
     pub const length: u8 = 8;
     pub const is_rtr = false;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -9346,7 +9861,7 @@ pub const WRITE_PARAMETER_132_AND_133 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u32, &frame.data, 0, self.FIRST_PARAMETER_VALUE, .little);
         std.mem.writePackedInt(u32, &frame.data, 32, self.SECOND_PARAMETER_VALUE, .little);
         return frame;
@@ -9355,9 +9870,11 @@ pub const WRITE_PARAMETER_132_AND_133 = struct {
 
 pub const WRITE_PARAMETER_134_AND_135 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2056cc0;
     pub const length: u8 = 8;
     pub const is_rtr = false;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -9379,7 +9896,7 @@ pub const WRITE_PARAMETER_134_AND_135 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u32, &frame.data, 0, self.FIRST_PARAMETER_VALUE, .little);
         std.mem.writePackedInt(u32, &frame.data, 32, self.SECOND_PARAMETER_VALUE, .little);
         return frame;
@@ -9388,9 +9905,11 @@ pub const WRITE_PARAMETER_134_AND_135 = struct {
 
 pub const WRITE_PARAMETER_136_AND_137 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2056d00;
     pub const length: u8 = 8;
     pub const is_rtr = false;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -9412,7 +9931,7 @@ pub const WRITE_PARAMETER_136_AND_137 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u32, &frame.data, 0, self.FIRST_PARAMETER_VALUE, .little);
         std.mem.writePackedInt(u32, &frame.data, 32, self.SECOND_PARAMETER_VALUE, .little);
         return frame;
@@ -9421,9 +9940,11 @@ pub const WRITE_PARAMETER_136_AND_137 = struct {
 
 pub const WRITE_PARAMETER_138_AND_139 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2056d40;
     pub const length: u8 = 8;
     pub const is_rtr = false;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -9445,7 +9966,7 @@ pub const WRITE_PARAMETER_138_AND_139 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u32, &frame.data, 0, self.FIRST_PARAMETER_VALUE, .little);
         std.mem.writePackedInt(u32, &frame.data, 32, self.SECOND_PARAMETER_VALUE, .little);
         return frame;
@@ -9454,9 +9975,11 @@ pub const WRITE_PARAMETER_138_AND_139 = struct {
 
 pub const WRITE_PARAMETER_140_AND_141 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2056d80;
     pub const length: u8 = 8;
     pub const is_rtr = false;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -9478,7 +10001,7 @@ pub const WRITE_PARAMETER_140_AND_141 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u32, &frame.data, 0, self.FIRST_PARAMETER_VALUE, .little);
         std.mem.writePackedInt(u32, &frame.data, 32, self.SECOND_PARAMETER_VALUE, .little);
         return frame;
@@ -9487,9 +10010,11 @@ pub const WRITE_PARAMETER_140_AND_141 = struct {
 
 pub const WRITE_PARAMETER_142_AND_143 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2056dc0;
     pub const length: u8 = 8;
     pub const is_rtr = false;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -9511,7 +10036,7 @@ pub const WRITE_PARAMETER_142_AND_143 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u32, &frame.data, 0, self.FIRST_PARAMETER_VALUE, .little);
         std.mem.writePackedInt(u32, &frame.data, 32, self.SECOND_PARAMETER_VALUE, .little);
         return frame;
@@ -9520,9 +10045,11 @@ pub const WRITE_PARAMETER_142_AND_143 = struct {
 
 pub const WRITE_PARAMETER_144_AND_145 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2056e00;
     pub const length: u8 = 8;
     pub const is_rtr = false;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -9544,7 +10071,7 @@ pub const WRITE_PARAMETER_144_AND_145 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u32, &frame.data, 0, self.FIRST_PARAMETER_VALUE, .little);
         std.mem.writePackedInt(u32, &frame.data, 32, self.SECOND_PARAMETER_VALUE, .little);
         return frame;
@@ -9553,9 +10080,11 @@ pub const WRITE_PARAMETER_144_AND_145 = struct {
 
 pub const WRITE_PARAMETER_146_AND_147 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2056e40;
     pub const length: u8 = 8;
     pub const is_rtr = false;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -9577,7 +10106,7 @@ pub const WRITE_PARAMETER_146_AND_147 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u32, &frame.data, 0, self.FIRST_PARAMETER_VALUE, .little);
         std.mem.writePackedInt(u32, &frame.data, 32, self.SECOND_PARAMETER_VALUE, .little);
         return frame;
@@ -9586,9 +10115,11 @@ pub const WRITE_PARAMETER_146_AND_147 = struct {
 
 pub const WRITE_PARAMETER_148_AND_149 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2056e80;
     pub const length: u8 = 8;
     pub const is_rtr = false;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -9610,7 +10141,7 @@ pub const WRITE_PARAMETER_148_AND_149 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u32, &frame.data, 0, self.FIRST_PARAMETER_VALUE, .little);
         std.mem.writePackedInt(u32, &frame.data, 32, self.SECOND_PARAMETER_VALUE, .little);
         return frame;
@@ -9619,9 +10150,11 @@ pub const WRITE_PARAMETER_148_AND_149 = struct {
 
 pub const WRITE_PARAMETER_150_AND_151 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2056ec0;
     pub const length: u8 = 8;
     pub const is_rtr = false;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -9643,7 +10176,7 @@ pub const WRITE_PARAMETER_150_AND_151 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u32, &frame.data, 0, self.FIRST_PARAMETER_VALUE, .little);
         std.mem.writePackedInt(u32, &frame.data, 32, self.SECOND_PARAMETER_VALUE, .little);
         return frame;
@@ -9652,9 +10185,11 @@ pub const WRITE_PARAMETER_150_AND_151 = struct {
 
 pub const WRITE_PARAMETER_152_AND_153 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2056f00;
     pub const length: u8 = 8;
     pub const is_rtr = false;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -9676,7 +10211,7 @@ pub const WRITE_PARAMETER_152_AND_153 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u32, &frame.data, 0, self.FIRST_PARAMETER_VALUE, .little);
         std.mem.writePackedInt(u32, &frame.data, 32, self.SECOND_PARAMETER_VALUE, .little);
         return frame;
@@ -9685,9 +10220,11 @@ pub const WRITE_PARAMETER_152_AND_153 = struct {
 
 pub const WRITE_PARAMETER_154_AND_155 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2056f40;
     pub const length: u8 = 8;
     pub const is_rtr = false;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -9709,7 +10246,7 @@ pub const WRITE_PARAMETER_154_AND_155 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u32, &frame.data, 0, self.FIRST_PARAMETER_VALUE, .little);
         std.mem.writePackedInt(u32, &frame.data, 32, self.SECOND_PARAMETER_VALUE, .little);
         return frame;
@@ -9718,9 +10255,11 @@ pub const WRITE_PARAMETER_154_AND_155 = struct {
 
 pub const WRITE_PARAMETER_156_AND_157 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2056f80;
     pub const length: u8 = 8;
     pub const is_rtr = false;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -9742,7 +10281,7 @@ pub const WRITE_PARAMETER_156_AND_157 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u32, &frame.data, 0, self.FIRST_PARAMETER_VALUE, .little);
         std.mem.writePackedInt(u32, &frame.data, 32, self.SECOND_PARAMETER_VALUE, .little);
         return frame;
@@ -9751,9 +10290,11 @@ pub const WRITE_PARAMETER_156_AND_157 = struct {
 
 pub const WRITE_PARAMETER_158_AND_159 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2056fc0;
     pub const length: u8 = 8;
     pub const is_rtr = false;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -9775,7 +10316,7 @@ pub const WRITE_PARAMETER_158_AND_159 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u32, &frame.data, 0, self.FIRST_PARAMETER_VALUE, .little);
         std.mem.writePackedInt(u32, &frame.data, 32, self.SECOND_PARAMETER_VALUE, .little);
         return frame;
@@ -9784,9 +10325,11 @@ pub const WRITE_PARAMETER_158_AND_159 = struct {
 
 pub const WRITE_PARAMETER_160_AND_161 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2057000;
     pub const length: u8 = 8;
     pub const is_rtr = false;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -9808,7 +10351,7 @@ pub const WRITE_PARAMETER_160_AND_161 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u32, &frame.data, 0, self.FIRST_PARAMETER_VALUE, .little);
         std.mem.writePackedInt(u32, &frame.data, 32, self.SECOND_PARAMETER_VALUE, .little);
         return frame;
@@ -9817,9 +10360,11 @@ pub const WRITE_PARAMETER_160_AND_161 = struct {
 
 pub const WRITE_PARAMETER_162_AND_163 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2057040;
     pub const length: u8 = 8;
     pub const is_rtr = false;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -9841,7 +10386,7 @@ pub const WRITE_PARAMETER_162_AND_163 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u32, &frame.data, 0, self.FIRST_PARAMETER_VALUE, .little);
         std.mem.writePackedInt(u32, &frame.data, 32, self.SECOND_PARAMETER_VALUE, .little);
         return frame;
@@ -9850,9 +10395,11 @@ pub const WRITE_PARAMETER_162_AND_163 = struct {
 
 pub const WRITE_PARAMETER_164_AND_165 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2057080;
     pub const length: u8 = 8;
     pub const is_rtr = false;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -9874,7 +10421,7 @@ pub const WRITE_PARAMETER_164_AND_165 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u32, &frame.data, 0, self.FIRST_PARAMETER_VALUE, .little);
         std.mem.writePackedInt(u32, &frame.data, 32, self.SECOND_PARAMETER_VALUE, .little);
         return frame;
@@ -9883,9 +10430,11 @@ pub const WRITE_PARAMETER_164_AND_165 = struct {
 
 pub const WRITE_PARAMETER_166_AND_167 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x20570c0;
     pub const length: u8 = 8;
     pub const is_rtr = false;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -9907,7 +10456,7 @@ pub const WRITE_PARAMETER_166_AND_167 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u32, &frame.data, 0, self.FIRST_PARAMETER_VALUE, .little);
         std.mem.writePackedInt(u32, &frame.data, 32, self.SECOND_PARAMETER_VALUE, .little);
         return frame;
@@ -9916,9 +10465,11 @@ pub const WRITE_PARAMETER_166_AND_167 = struct {
 
 pub const WRITE_PARAMETER_168_AND_169 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2057100;
     pub const length: u8 = 8;
     pub const is_rtr = false;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -9940,7 +10491,7 @@ pub const WRITE_PARAMETER_168_AND_169 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u32, &frame.data, 0, self.FIRST_PARAMETER_VALUE, .little);
         std.mem.writePackedInt(u32, &frame.data, 32, self.SECOND_PARAMETER_VALUE, .little);
         return frame;
@@ -9949,9 +10500,11 @@ pub const WRITE_PARAMETER_168_AND_169 = struct {
 
 pub const WRITE_PARAMETER_170_AND_171 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2057140;
     pub const length: u8 = 8;
     pub const is_rtr = false;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -9973,7 +10526,7 @@ pub const WRITE_PARAMETER_170_AND_171 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u32, &frame.data, 0, self.FIRST_PARAMETER_VALUE, .little);
         std.mem.writePackedInt(u32, &frame.data, 32, self.SECOND_PARAMETER_VALUE, .little);
         return frame;
@@ -9982,9 +10535,11 @@ pub const WRITE_PARAMETER_170_AND_171 = struct {
 
 pub const WRITE_PARAMETER_172_AND_173 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2057180;
     pub const length: u8 = 8;
     pub const is_rtr = false;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -10006,7 +10561,7 @@ pub const WRITE_PARAMETER_172_AND_173 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u32, &frame.data, 0, self.FIRST_PARAMETER_VALUE, .little);
         std.mem.writePackedInt(u32, &frame.data, 32, self.SECOND_PARAMETER_VALUE, .little);
         return frame;
@@ -10015,9 +10570,11 @@ pub const WRITE_PARAMETER_172_AND_173 = struct {
 
 pub const WRITE_PARAMETER_174_AND_175 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x20571c0;
     pub const length: u8 = 8;
     pub const is_rtr = false;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -10039,7 +10596,7 @@ pub const WRITE_PARAMETER_174_AND_175 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u32, &frame.data, 0, self.FIRST_PARAMETER_VALUE, .little);
         std.mem.writePackedInt(u32, &frame.data, 32, self.SECOND_PARAMETER_VALUE, .little);
         return frame;
@@ -10048,9 +10605,11 @@ pub const WRITE_PARAMETER_174_AND_175 = struct {
 
 pub const WRITE_PARAMETER_176_AND_177 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2057200;
     pub const length: u8 = 8;
     pub const is_rtr = false;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -10072,7 +10631,7 @@ pub const WRITE_PARAMETER_176_AND_177 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u32, &frame.data, 0, self.FIRST_PARAMETER_VALUE, .little);
         std.mem.writePackedInt(u32, &frame.data, 32, self.SECOND_PARAMETER_VALUE, .little);
         return frame;
@@ -10081,9 +10640,11 @@ pub const WRITE_PARAMETER_176_AND_177 = struct {
 
 pub const WRITE_PARAMETER_178_AND_179 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2057240;
     pub const length: u8 = 8;
     pub const is_rtr = false;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -10105,7 +10666,7 @@ pub const WRITE_PARAMETER_178_AND_179 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u32, &frame.data, 0, self.FIRST_PARAMETER_VALUE, .little);
         std.mem.writePackedInt(u32, &frame.data, 32, self.SECOND_PARAMETER_VALUE, .little);
         return frame;
@@ -10114,9 +10675,11 @@ pub const WRITE_PARAMETER_178_AND_179 = struct {
 
 pub const WRITE_PARAMETER_180_AND_181 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2057280;
     pub const length: u8 = 8;
     pub const is_rtr = false;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -10138,7 +10701,7 @@ pub const WRITE_PARAMETER_180_AND_181 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u32, &frame.data, 0, self.FIRST_PARAMETER_VALUE, .little);
         std.mem.writePackedInt(u32, &frame.data, 32, self.SECOND_PARAMETER_VALUE, .little);
         return frame;
@@ -10147,9 +10710,11 @@ pub const WRITE_PARAMETER_180_AND_181 = struct {
 
 pub const WRITE_PARAMETER_182_AND_183 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x20572c0;
     pub const length: u8 = 8;
     pub const is_rtr = false;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -10171,7 +10736,7 @@ pub const WRITE_PARAMETER_182_AND_183 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u32, &frame.data, 0, self.FIRST_PARAMETER_VALUE, .little);
         std.mem.writePackedInt(u32, &frame.data, 32, self.SECOND_PARAMETER_VALUE, .little);
         return frame;
@@ -10180,9 +10745,11 @@ pub const WRITE_PARAMETER_182_AND_183 = struct {
 
 pub const WRITE_PARAMETER_184_AND_185 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2057300;
     pub const length: u8 = 8;
     pub const is_rtr = false;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -10204,7 +10771,7 @@ pub const WRITE_PARAMETER_184_AND_185 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u32, &frame.data, 0, self.FIRST_PARAMETER_VALUE, .little);
         std.mem.writePackedInt(u32, &frame.data, 32, self.SECOND_PARAMETER_VALUE, .little);
         return frame;
@@ -10213,9 +10780,11 @@ pub const WRITE_PARAMETER_184_AND_185 = struct {
 
 pub const WRITE_PARAMETER_186_AND_187 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2057340;
     pub const length: u8 = 8;
     pub const is_rtr = false;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -10237,7 +10806,7 @@ pub const WRITE_PARAMETER_186_AND_187 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u32, &frame.data, 0, self.FIRST_PARAMETER_VALUE, .little);
         std.mem.writePackedInt(u32, &frame.data, 32, self.SECOND_PARAMETER_VALUE, .little);
         return frame;
@@ -10246,9 +10815,11 @@ pub const WRITE_PARAMETER_186_AND_187 = struct {
 
 pub const WRITE_PARAMETER_188_AND_189 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2057380;
     pub const length: u8 = 8;
     pub const is_rtr = false;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -10270,7 +10841,7 @@ pub const WRITE_PARAMETER_188_AND_189 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u32, &frame.data, 0, self.FIRST_PARAMETER_VALUE, .little);
         std.mem.writePackedInt(u32, &frame.data, 32, self.SECOND_PARAMETER_VALUE, .little);
         return frame;
@@ -10279,9 +10850,11 @@ pub const WRITE_PARAMETER_188_AND_189 = struct {
 
 pub const WRITE_PARAMETER_190_AND_191 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x20573c0;
     pub const length: u8 = 8;
     pub const is_rtr = false;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -10303,7 +10876,7 @@ pub const WRITE_PARAMETER_190_AND_191 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u32, &frame.data, 0, self.FIRST_PARAMETER_VALUE, .little);
         std.mem.writePackedInt(u32, &frame.data, 32, self.SECOND_PARAMETER_VALUE, .little);
         return frame;
@@ -10312,9 +10885,11 @@ pub const WRITE_PARAMETER_190_AND_191 = struct {
 
 pub const WRITE_PARAMETER_192_AND_193 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2057400;
     pub const length: u8 = 8;
     pub const is_rtr = false;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -10336,7 +10911,7 @@ pub const WRITE_PARAMETER_192_AND_193 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u32, &frame.data, 0, self.FIRST_PARAMETER_VALUE, .little);
         std.mem.writePackedInt(u32, &frame.data, 32, self.SECOND_PARAMETER_VALUE, .little);
         return frame;
@@ -10345,9 +10920,11 @@ pub const WRITE_PARAMETER_192_AND_193 = struct {
 
 pub const WRITE_PARAMETER_194_AND_195 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2057440;
     pub const length: u8 = 8;
     pub const is_rtr = false;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -10369,7 +10946,7 @@ pub const WRITE_PARAMETER_194_AND_195 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u32, &frame.data, 0, self.FIRST_PARAMETER_VALUE, .little);
         std.mem.writePackedInt(u32, &frame.data, 32, self.SECOND_PARAMETER_VALUE, .little);
         return frame;
@@ -10378,9 +10955,11 @@ pub const WRITE_PARAMETER_194_AND_195 = struct {
 
 pub const WRITE_PARAMETER_196_AND_197 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2057480;
     pub const length: u8 = 8;
     pub const is_rtr = false;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -10402,7 +10981,7 @@ pub const WRITE_PARAMETER_196_AND_197 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u32, &frame.data, 0, self.FIRST_PARAMETER_VALUE, .little);
         std.mem.writePackedInt(u32, &frame.data, 32, self.SECOND_PARAMETER_VALUE, .little);
         return frame;
@@ -10411,9 +10990,11 @@ pub const WRITE_PARAMETER_196_AND_197 = struct {
 
 pub const WRITE_PARAMETER_198_AND_199 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x20574c0;
     pub const length: u8 = 8;
     pub const is_rtr = false;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -10435,7 +11016,7 @@ pub const WRITE_PARAMETER_198_AND_199 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u32, &frame.data, 0, self.FIRST_PARAMETER_VALUE, .little);
         std.mem.writePackedInt(u32, &frame.data, 32, self.SECOND_PARAMETER_VALUE, .little);
         return frame;
@@ -10444,9 +11025,11 @@ pub const WRITE_PARAMETER_198_AND_199 = struct {
 
 pub const WRITE_PARAMETER_200_AND_201 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2057500;
     pub const length: u8 = 8;
     pub const is_rtr = false;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -10468,7 +11051,7 @@ pub const WRITE_PARAMETER_200_AND_201 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u32, &frame.data, 0, self.FIRST_PARAMETER_VALUE, .little);
         std.mem.writePackedInt(u32, &frame.data, 32, self.SECOND_PARAMETER_VALUE, .little);
         return frame;
@@ -10477,9 +11060,11 @@ pub const WRITE_PARAMETER_200_AND_201 = struct {
 
 pub const WRITE_PARAMETER_202_AND_203 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2057540;
     pub const length: u8 = 8;
     pub const is_rtr = false;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -10501,7 +11086,7 @@ pub const WRITE_PARAMETER_202_AND_203 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u32, &frame.data, 0, self.FIRST_PARAMETER_VALUE, .little);
         std.mem.writePackedInt(u32, &frame.data, 32, self.SECOND_PARAMETER_VALUE, .little);
         return frame;
@@ -10510,9 +11095,11 @@ pub const WRITE_PARAMETER_202_AND_203 = struct {
 
 pub const WRITE_PARAMETER_204_AND_205 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2057580;
     pub const length: u8 = 8;
     pub const is_rtr = false;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -10534,7 +11121,7 @@ pub const WRITE_PARAMETER_204_AND_205 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u32, &frame.data, 0, self.FIRST_PARAMETER_VALUE, .little);
         std.mem.writePackedInt(u32, &frame.data, 32, self.SECOND_PARAMETER_VALUE, .little);
         return frame;
@@ -10543,9 +11130,11 @@ pub const WRITE_PARAMETER_204_AND_205 = struct {
 
 pub const WRITE_PARAMETER_206_AND_207 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x20575c0;
     pub const length: u8 = 8;
     pub const is_rtr = false;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -10567,7 +11156,7 @@ pub const WRITE_PARAMETER_206_AND_207 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u32, &frame.data, 0, self.FIRST_PARAMETER_VALUE, .little);
         std.mem.writePackedInt(u32, &frame.data, 32, self.SECOND_PARAMETER_VALUE, .little);
         return frame;
@@ -10576,9 +11165,11 @@ pub const WRITE_PARAMETER_206_AND_207 = struct {
 
 pub const WRITE_PARAMETER_208_AND_209 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2057600;
     pub const length: u8 = 8;
     pub const is_rtr = false;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -10600,7 +11191,7 @@ pub const WRITE_PARAMETER_208_AND_209 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u32, &frame.data, 0, self.FIRST_PARAMETER_VALUE, .little);
         std.mem.writePackedInt(u32, &frame.data, 32, self.SECOND_PARAMETER_VALUE, .little);
         return frame;
@@ -10609,9 +11200,11 @@ pub const WRITE_PARAMETER_208_AND_209 = struct {
 
 pub const WRITE_PARAMETER_210_AND_211 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2057640;
     pub const length: u8 = 8;
     pub const is_rtr = false;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -10633,7 +11226,7 @@ pub const WRITE_PARAMETER_210_AND_211 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u32, &frame.data, 0, self.FIRST_PARAMETER_VALUE, .little);
         std.mem.writePackedInt(u32, &frame.data, 32, self.SECOND_PARAMETER_VALUE, .little);
         return frame;
@@ -10642,9 +11235,11 @@ pub const WRITE_PARAMETER_210_AND_211 = struct {
 
 pub const WRITE_PARAMETER_212_AND_213 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2057680;
     pub const length: u8 = 8;
     pub const is_rtr = false;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -10666,7 +11261,7 @@ pub const WRITE_PARAMETER_212_AND_213 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u32, &frame.data, 0, self.FIRST_PARAMETER_VALUE, .little);
         std.mem.writePackedInt(u32, &frame.data, 32, self.SECOND_PARAMETER_VALUE, .little);
         return frame;
@@ -10675,9 +11270,11 @@ pub const WRITE_PARAMETER_212_AND_213 = struct {
 
 pub const WRITE_PARAMETER_214_AND_215 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x20576c0;
     pub const length: u8 = 8;
     pub const is_rtr = false;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -10699,7 +11296,7 @@ pub const WRITE_PARAMETER_214_AND_215 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u32, &frame.data, 0, self.FIRST_PARAMETER_VALUE, .little);
         std.mem.writePackedInt(u32, &frame.data, 32, self.SECOND_PARAMETER_VALUE, .little);
         return frame;
@@ -10708,9 +11305,11 @@ pub const WRITE_PARAMETER_214_AND_215 = struct {
 
 pub const WRITE_PARAMETER_216_AND_217 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2057700;
     pub const length: u8 = 8;
     pub const is_rtr = false;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -10732,7 +11331,7 @@ pub const WRITE_PARAMETER_216_AND_217 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u32, &frame.data, 0, self.FIRST_PARAMETER_VALUE, .little);
         std.mem.writePackedInt(u32, &frame.data, 32, self.SECOND_PARAMETER_VALUE, .little);
         return frame;
@@ -10741,9 +11340,11 @@ pub const WRITE_PARAMETER_216_AND_217 = struct {
 
 pub const WRITE_PARAMETER_218_AND_219 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2057740;
     pub const length: u8 = 8;
     pub const is_rtr = false;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -10765,7 +11366,7 @@ pub const WRITE_PARAMETER_218_AND_219 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u32, &frame.data, 0, self.FIRST_PARAMETER_VALUE, .little);
         std.mem.writePackedInt(u32, &frame.data, 32, self.SECOND_PARAMETER_VALUE, .little);
         return frame;
@@ -10774,9 +11375,11 @@ pub const WRITE_PARAMETER_218_AND_219 = struct {
 
 pub const WRITE_PARAMETER_220_AND_221 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2057780;
     pub const length: u8 = 8;
     pub const is_rtr = false;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -10798,7 +11401,7 @@ pub const WRITE_PARAMETER_220_AND_221 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u32, &frame.data, 0, self.FIRST_PARAMETER_VALUE, .little);
         std.mem.writePackedInt(u32, &frame.data, 32, self.SECOND_PARAMETER_VALUE, .little);
         return frame;
@@ -10807,9 +11410,11 @@ pub const WRITE_PARAMETER_220_AND_221 = struct {
 
 pub const WRITE_PARAMETER_222_AND_223 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x20577c0;
     pub const length: u8 = 8;
     pub const is_rtr = false;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -10831,7 +11436,7 @@ pub const WRITE_PARAMETER_222_AND_223 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u32, &frame.data, 0, self.FIRST_PARAMETER_VALUE, .little);
         std.mem.writePackedInt(u32, &frame.data, 32, self.SECOND_PARAMETER_VALUE, .little);
         return frame;
@@ -10840,9 +11445,11 @@ pub const WRITE_PARAMETER_222_AND_223 = struct {
 
 pub const WRITE_PARAMETER_224_AND_225 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2057800;
     pub const length: u8 = 8;
     pub const is_rtr = false;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -10864,7 +11471,7 @@ pub const WRITE_PARAMETER_224_AND_225 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u32, &frame.data, 0, self.FIRST_PARAMETER_VALUE, .little);
         std.mem.writePackedInt(u32, &frame.data, 32, self.SECOND_PARAMETER_VALUE, .little);
         return frame;
@@ -10873,9 +11480,11 @@ pub const WRITE_PARAMETER_224_AND_225 = struct {
 
 pub const WRITE_PARAMETER_226_AND_227 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2057840;
     pub const length: u8 = 8;
     pub const is_rtr = false;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -10897,7 +11506,7 @@ pub const WRITE_PARAMETER_226_AND_227 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u32, &frame.data, 0, self.FIRST_PARAMETER_VALUE, .little);
         std.mem.writePackedInt(u32, &frame.data, 32, self.SECOND_PARAMETER_VALUE, .little);
         return frame;
@@ -10906,9 +11515,11 @@ pub const WRITE_PARAMETER_226_AND_227 = struct {
 
 pub const WRITE_PARAMETER_228_AND_229 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2057880;
     pub const length: u8 = 8;
     pub const is_rtr = false;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -10930,7 +11541,7 @@ pub const WRITE_PARAMETER_228_AND_229 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u32, &frame.data, 0, self.FIRST_PARAMETER_VALUE, .little);
         std.mem.writePackedInt(u32, &frame.data, 32, self.SECOND_PARAMETER_VALUE, .little);
         return frame;
@@ -10939,9 +11550,11 @@ pub const WRITE_PARAMETER_228_AND_229 = struct {
 
 pub const WRITE_PARAMETER_230_AND_231 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x20578c0;
     pub const length: u8 = 8;
     pub const is_rtr = false;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -10963,7 +11576,7 @@ pub const WRITE_PARAMETER_230_AND_231 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u32, &frame.data, 0, self.FIRST_PARAMETER_VALUE, .little);
         std.mem.writePackedInt(u32, &frame.data, 32, self.SECOND_PARAMETER_VALUE, .little);
         return frame;
@@ -10972,9 +11585,11 @@ pub const WRITE_PARAMETER_230_AND_231 = struct {
 
 pub const WRITE_PARAMETER_232_AND_233 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2057900;
     pub const length: u8 = 8;
     pub const is_rtr = false;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -10996,7 +11611,7 @@ pub const WRITE_PARAMETER_232_AND_233 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u32, &frame.data, 0, self.FIRST_PARAMETER_VALUE, .little);
         std.mem.writePackedInt(u32, &frame.data, 32, self.SECOND_PARAMETER_VALUE, .little);
         return frame;
@@ -11005,9 +11620,11 @@ pub const WRITE_PARAMETER_232_AND_233 = struct {
 
 pub const WRITE_PARAMETER_234_AND_235 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2057940;
     pub const length: u8 = 8;
     pub const is_rtr = false;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -11029,7 +11646,7 @@ pub const WRITE_PARAMETER_234_AND_235 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u32, &frame.data, 0, self.FIRST_PARAMETER_VALUE, .little);
         std.mem.writePackedInt(u32, &frame.data, 32, self.SECOND_PARAMETER_VALUE, .little);
         return frame;
@@ -11038,9 +11655,11 @@ pub const WRITE_PARAMETER_234_AND_235 = struct {
 
 pub const WRITE_PARAMETER_236_AND_237 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2057980;
     pub const length: u8 = 8;
     pub const is_rtr = false;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -11062,7 +11681,7 @@ pub const WRITE_PARAMETER_236_AND_237 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u32, &frame.data, 0, self.FIRST_PARAMETER_VALUE, .little);
         std.mem.writePackedInt(u32, &frame.data, 32, self.SECOND_PARAMETER_VALUE, .little);
         return frame;
@@ -11071,9 +11690,11 @@ pub const WRITE_PARAMETER_236_AND_237 = struct {
 
 pub const WRITE_PARAMETER_238_AND_239 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x20579c0;
     pub const length: u8 = 8;
     pub const is_rtr = false;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -11095,7 +11716,7 @@ pub const WRITE_PARAMETER_238_AND_239 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u32, &frame.data, 0, self.FIRST_PARAMETER_VALUE, .little);
         std.mem.writePackedInt(u32, &frame.data, 32, self.SECOND_PARAMETER_VALUE, .little);
         return frame;
@@ -11104,9 +11725,11 @@ pub const WRITE_PARAMETER_238_AND_239 = struct {
 
 pub const WRITE_PARAMETER_240_AND_241 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2057a00;
     pub const length: u8 = 8;
     pub const is_rtr = false;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -11128,7 +11751,7 @@ pub const WRITE_PARAMETER_240_AND_241 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u32, &frame.data, 0, self.FIRST_PARAMETER_VALUE, .little);
         std.mem.writePackedInt(u32, &frame.data, 32, self.SECOND_PARAMETER_VALUE, .little);
         return frame;
@@ -11137,9 +11760,11 @@ pub const WRITE_PARAMETER_240_AND_241 = struct {
 
 pub const WRITE_PARAMETER_242_AND_243 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2057a40;
     pub const length: u8 = 8;
     pub const is_rtr = false;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -11161,7 +11786,7 @@ pub const WRITE_PARAMETER_242_AND_243 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u32, &frame.data, 0, self.FIRST_PARAMETER_VALUE, .little);
         std.mem.writePackedInt(u32, &frame.data, 32, self.SECOND_PARAMETER_VALUE, .little);
         return frame;
@@ -11170,9 +11795,11 @@ pub const WRITE_PARAMETER_242_AND_243 = struct {
 
 pub const WRITE_PARAMETER_244_AND_245 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2057a80;
     pub const length: u8 = 8;
     pub const is_rtr = false;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -11194,7 +11821,7 @@ pub const WRITE_PARAMETER_244_AND_245 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u32, &frame.data, 0, self.FIRST_PARAMETER_VALUE, .little);
         std.mem.writePackedInt(u32, &frame.data, 32, self.SECOND_PARAMETER_VALUE, .little);
         return frame;
@@ -11203,9 +11830,11 @@ pub const WRITE_PARAMETER_244_AND_245 = struct {
 
 pub const WRITE_PARAMETER_246_AND_247 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2057ac0;
     pub const length: u8 = 8;
     pub const is_rtr = false;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -11227,7 +11856,7 @@ pub const WRITE_PARAMETER_246_AND_247 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u32, &frame.data, 0, self.FIRST_PARAMETER_VALUE, .little);
         std.mem.writePackedInt(u32, &frame.data, 32, self.SECOND_PARAMETER_VALUE, .little);
         return frame;
@@ -11236,9 +11865,11 @@ pub const WRITE_PARAMETER_246_AND_247 = struct {
 
 pub const WRITE_PARAMETER_248_AND_249 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2057b00;
     pub const length: u8 = 8;
     pub const is_rtr = false;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -11260,7 +11891,7 @@ pub const WRITE_PARAMETER_248_AND_249 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u32, &frame.data, 0, self.FIRST_PARAMETER_VALUE, .little);
         std.mem.writePackedInt(u32, &frame.data, 32, self.SECOND_PARAMETER_VALUE, .little);
         return frame;
@@ -11269,9 +11900,11 @@ pub const WRITE_PARAMETER_248_AND_249 = struct {
 
 pub const WRITE_PARAMETER_250_AND_251 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2057b40;
     pub const length: u8 = 8;
     pub const is_rtr = false;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -11293,7 +11926,7 @@ pub const WRITE_PARAMETER_250_AND_251 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u32, &frame.data, 0, self.FIRST_PARAMETER_VALUE, .little);
         std.mem.writePackedInt(u32, &frame.data, 32, self.SECOND_PARAMETER_VALUE, .little);
         return frame;
@@ -11302,9 +11935,11 @@ pub const WRITE_PARAMETER_250_AND_251 = struct {
 
 pub const WRITE_PARAMETER_252_AND_253 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2057b80;
     pub const length: u8 = 8;
     pub const is_rtr = false;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -11326,7 +11961,7 @@ pub const WRITE_PARAMETER_252_AND_253 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u32, &frame.data, 0, self.FIRST_PARAMETER_VALUE, .little);
         std.mem.writePackedInt(u32, &frame.data, 32, self.SECOND_PARAMETER_VALUE, .little);
         return frame;
@@ -11335,9 +11970,11 @@ pub const WRITE_PARAMETER_252_AND_253 = struct {
 
 pub const WRITE_PARAMETER_254_AND_255 = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2057bc0;
     pub const length: u8 = 8;
     pub const is_rtr = false;
+
     FIRST_PARAMETER_VALUE: u32 = 0,
     SECOND_PARAMETER_VALUE: u32 = 0,
 
@@ -11359,7 +11996,7 @@ pub const WRITE_PARAMETER_254_AND_255 = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u32, &frame.data, 0, self.FIRST_PARAMETER_VALUE, .little);
         std.mem.writePackedInt(u32, &frame.data, 32, self.SECOND_PARAMETER_VALUE, .little);
         return frame;
@@ -11368,6 +12005,7 @@ pub const WRITE_PARAMETER_254_AND_255 = struct {
 
 pub const START_FOLLOWER_MODE = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2057c00;
     pub const length: u8 = 0;
     pub const is_rtr = false;
@@ -11384,7 +12022,7 @@ pub const START_FOLLOWER_MODE = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -11393,9 +12031,11 @@ pub const START_FOLLOWER_MODE = struct {
 
 pub const START_FOLLOWER_MODE_RESPONSE = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2057c40;
     pub const length: u8 = 1;
     pub const is_rtr = false;
+
     STATUS: u8 = 0,
 
     pub const scaling = struct {
@@ -11414,7 +12054,7 @@ pub const START_FOLLOWER_MODE_RESPONSE = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u8, &frame.data, 0, self.STATUS, .little);
         return frame;
     }
@@ -11422,6 +12062,7 @@ pub const START_FOLLOWER_MODE_RESPONSE = struct {
 
 pub const STOP_FOLLOWER_MODE = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2057c80;
     pub const length: u8 = 0;
     pub const is_rtr = false;
@@ -11438,7 +12079,7 @@ pub const STOP_FOLLOWER_MODE = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -11447,6 +12088,7 @@ pub const STOP_FOLLOWER_MODE = struct {
 
 pub const STOP_FOLLOWER_MODE_RESPONSE = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2057cc0;
     pub const length: u8 = 0;
     pub const is_rtr = false;
@@ -11463,7 +12105,7 @@ pub const STOP_FOLLOWER_MODE_RESPONSE = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -11472,6 +12114,7 @@ pub const STOP_FOLLOWER_MODE_RESPONSE = struct {
 
 pub const ENTER_SWDL_CAN_BOOTLOADER = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x2057fc0;
     pub const length: u8 = 0;
     pub const is_rtr = false;
@@ -11488,7 +12131,7 @@ pub const ENTER_SWDL_CAN_BOOTLOADER = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         _ = self;
         _ = &frame;
         return frame;
@@ -11497,9 +12140,11 @@ pub const ENTER_SWDL_CAN_BOOTLOADER = struct {
 
 pub const PERSIST_PARAMETERS = struct {
     const Self = @This();
+
     pub const arb_id: u32 = 0x205ffc0;
     pub const length: u8 = 2;
     pub const is_rtr = false;
+
     MAGIC_NUMBER: u16 = 0,
 
     pub const scaling = struct {
@@ -11518,7 +12163,7 @@ pub const PERSIST_PARAMETERS = struct {
     }
 
     pub fn encode(self: Self, device_id: u6) CanFrame {
-        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .is_rtr = is_rtr };
+        var frame: CanFrame = .{ .id = arb_id | @as(u32, device_id), .dlc = length, .data = @splat(0), .remote = is_rtr, .extended = true };
         std.mem.writePackedInt(u16, &frame.data, 0, self.MAGIC_NUMBER, .little);
         return frame;
     }
