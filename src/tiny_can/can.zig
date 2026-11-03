@@ -82,10 +82,9 @@ pub fn encodeSlcan(frame: CanFrame, buf: []u8) ![]const u8 {
 }
 
 pub fn decodeSlcan(line: []const u8) !CanFrame {
-    if (line.len == 0 or line[line.len - 1] != '\r')
-        return error.MissingTerminator;
+    const terminator_len: usize = if (std.mem.endsWith(u8, line, "\r\n")) 2 else if (std.mem.endsWith(u8, line, "\r")) 1 else return error.MissingTerminator;
 
-    const s = line[0 .. line.len - 1];
+    const s = line[0 .. line.len - terminator_len];
     if (s.len == 0) return error.InvalidLength;
 
     const extended = switch (s[0]) {
@@ -126,6 +125,7 @@ pub fn decodeSlcan(line: []const u8) !CanFrame {
         .extended = extended,
         .remote = remote,
         .dlc = dlc,
+        .data = @splat(0),
     };
 
     if (!remote) {
