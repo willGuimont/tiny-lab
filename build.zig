@@ -2,11 +2,23 @@ const std = @import("std");
 
 const projects = [_][]const u8{
     "tiny_renderer",
+    "tiny_can",
 };
 
 pub fn build(b: *std.Build) !void {
     const target = b.standardTargetOptions(.{});
     const optimize = b.standardOptimizeOption(.{});
+    const can_gen = b.addExecutable(.{
+        .name = "gen-tiny_can",
+        .root_module = b.createModule(.{
+            .root_source_file = b.path("src/tiny_can/gen.zig"),
+            .target = b.graph.host,
+        }),
+    });
+    const run_can_gen = b.addRunArtifact(can_gen);
+    run_can_gen.setCwd(b.path("."));
+    run_can_gen.has_side_effects = true;
+    b.step("gen-tiny_can", "Generate tiny_can Zig source").dependOn(&run_can_gen.step);
     if (target.result.os.tag == .emscripten) {
         b.getInstallStep().dependOn(&b.addInstallFileWithDir(b.path("web/index.html"), .{ .custom = "web" }, "index.html").step);
         b.getInstallStep().dependOn(&b.addInstallFileWithDir(b.path("web/fonts.css"), .{ .custom = "web" }, "fonts.css").step);
@@ -51,6 +63,7 @@ pub fn build(b: *std.Build) !void {
                 .name = b.fmt("{s}.html", .{name}),
                 .root_module = root_module,
             });
+            if (std.mem.eql(u8, name, "tiny_can")) wasm.step.dependOn(&run_can_gen.step);
             const emcc = b.addRunFile(emsdk.path("upstream/emscripten/emcc.py"));
             switch (optimize) {
                 .Debug => emcc.addArg("-O0"),
@@ -80,6 +93,7 @@ pub fn build(b: *std.Build) !void {
             b.step(name, b.fmt("Build {s} for web", .{name})).dependOn(&install_web.step);
         } else {
             const exe = b.addExecutable(.{ .name = name, .root_module = root_module });
+            if (std.mem.eql(u8, name, "tiny_can")) exe.step.dependOn(&run_can_gen.step);
             const install = b.addInstallArtifact(exe, .{});
             b.getInstallStep().dependOn(&install.step);
             b.step(name, b.fmt("Build and install {s}", .{name})).dependOn(&install.step);
@@ -88,7 +102,9 @@ pub fn build(b: *std.Build) !void {
             run.addPassthruArgs();
             b.step(b.fmt("run-{s}", .{name}), b.fmt("Run {s}", .{name})).dependOn(&run.step);
 
-            const tests = b.addRunArtifact(b.addTest(.{ .root_module = root_module }));
+            const test_artifact = b.addTest(.{ .root_module = root_module });
+            if (std.mem.eql(u8, name, "tiny_can")) test_artifact.step.dependOn(&run_can_gen.step);
+            const tests = b.addRunArtifact(test_artifact);
             const project_test_step = b.step(b.fmt("test-{s}", .{name}), b.fmt("Test {s} and the shared library", .{name}));
             project_test_step.dependOn(&tests.step);
             project_test_step.dependOn(&shared_tests.step);

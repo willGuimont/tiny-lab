@@ -2,6 +2,10 @@
 
 A collection of tiny Zig projects. Requires Zig 0.17.0.
 
+```sh
+git submodule update --init --recursive
+```
+
 ## Usage
 
 ```sh
@@ -22,3 +26,9 @@ all projects.
 zig build -Dtarget=wasm32-emscripten -Doptimize=ReleaseFast
 python3 -m http.server --directory zig-out/web
 ```
+
+## Resources
+
+### tiny_renderer
+
+My implementation is loosely inspired on [tinyrenderer by Dmitry V. Sokolov](https://haqr.eu/tinyrenderer/), but diverges significantly in its architecture and design choices.
