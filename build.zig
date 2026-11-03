@@ -17,8 +17,19 @@ pub fn build(b: *std.Build) !void {
     });
     const run_can_gen = b.addRunArtifact(can_gen);
     run_can_gen.setCwd(b.path("."));
-    run_can_gen.has_side_effects = true;
-    b.step("gen-tiny_can", "Generate tiny_can Zig source").dependOn(&run_can_gen.step);
+    run_can_gen.addFileInput(b.path("third_party/REV-Specs/can-frames/spark-frames-2.1.0"));
+    run_can_gen.addFileInput(b.path("third_party/REV-Specs/parameters/SparkParameters-v0.1.2.md"));
+    const generated_frames = run_can_gen.addOutputFileArg("sparkmax.zig");
+    const generated_params = run_can_gen.addOutputFileArg("param.zig");
+    const update_can_gen = b.addUpdateSourceFiles();
+    update_can_gen.addCopyFileToSource(generated_frames, "src/tiny_can/rev/sparkmax.zig");
+    update_can_gen.addCopyFileToSource(generated_params, "src/tiny_can/rev/param.zig");
+    const fmt_can_gen = b.addFmt(.{ .paths = &.{
+        b.path("src/tiny_can/rev/sparkmax.zig"),
+        b.path("src/tiny_can/rev/param.zig"),
+    } });
+    fmt_can_gen.step.dependOn(&update_can_gen.step);
+    b.step("gen-tiny_can", "Generate tiny_can Zig source").dependOn(&fmt_can_gen.step);
     if (target.result.os.tag == .emscripten) {
         b.getInstallStep().dependOn(&b.addInstallFileWithDir(b.path("web/index.html"), .{ .custom = "web" }, "index.html").step);
         b.getInstallStep().dependOn(&b.addInstallFileWithDir(b.path("web/fonts.css"), .{ .custom = "web" }, "fonts.css").step);
@@ -35,6 +46,14 @@ pub fn build(b: *std.Build) !void {
     });
 
     const test_step = b.step("test", "Run all project and shared library tests");
+    const codec_tests = b.addTest(.{ .root_module = b.createModule(.{
+        .root_source_file = b.path("src/tiny_can/gen_test.zig"),
+        .target = b.graph.host,
+    }) });
+    codec_tests.step.dependOn(&fmt_can_gen.step);
+    const run_codec_tests = b.addRunArtifact(codec_tests);
+    b.step("test-gen-tiny_can", "Generate and test CAN codecs").dependOn(&run_codec_tests.step);
+    test_step.dependOn(&run_codec_tests.step);
     const shared_tests = b.addRunArtifact(b.addTest(.{ .root_module = shared }));
     test_step.dependOn(&shared_tests.step);
 
@@ -63,7 +82,7 @@ pub fn build(b: *std.Build) !void {
                 .name = b.fmt("{s}.html", .{name}),
                 .root_module = root_module,
             });
-            if (std.mem.eql(u8, name, "tiny_can")) wasm.step.dependOn(&run_can_gen.step);
+            if (std.mem.eql(u8, name, "tiny_can")) wasm.step.dependOn(&fmt_can_gen.step);
             const emcc = b.addRunFile(emsdk.path("upstream/emscripten/emcc.py"));
             switch (optimize) {
                 .Debug => emcc.addArg("-O0"),
@@ -93,7 +112,7 @@ pub fn build(b: *std.Build) !void {
             b.step(name, b.fmt("Build {s} for web", .{name})).dependOn(&install_web.step);
         } else {
             const exe = b.addExecutable(.{ .name = name, .root_module = root_module });
-            if (std.mem.eql(u8, name, "tiny_can")) exe.step.dependOn(&run_can_gen.step);
+            if (std.mem.eql(u8, name, "tiny_can")) exe.step.dependOn(&fmt_can_gen.step);
             const install = b.addInstallArtifact(exe, .{});
             b.getInstallStep().dependOn(&install.step);
             b.step(name, b.fmt("Build and install {s}", .{name})).dependOn(&install.step);
@@ -103,7 +122,7 @@ pub fn build(b: *std.Build) !void {
             b.step(b.fmt("run-{s}", .{name}), b.fmt("Run {s}", .{name})).dependOn(&run.step);
 
             const test_artifact = b.addTest(.{ .root_module = root_module });
-            if (std.mem.eql(u8, name, "tiny_can")) test_artifact.step.dependOn(&run_can_gen.step);
+            if (std.mem.eql(u8, name, "tiny_can")) test_artifact.step.dependOn(&fmt_can_gen.step);
             const tests = b.addRunArtifact(test_artifact);
             const project_test_step = b.step(b.fmt("test-{s}", .{name}), b.fmt("Test {s} and the shared library", .{name}));
             project_test_step.dependOn(&tests.step);
