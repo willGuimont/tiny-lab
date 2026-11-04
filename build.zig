@@ -66,7 +66,7 @@ pub fn build(b: *std.Build) !void {
     const raylib_artifact = raylib_dep.artifact("raylib");
 
     for (projects) |name| {
-        // The serial CLI uses Linux terminal APIs and cannot run in a browser.
+        // The serial CLI uses POSIX terminal APIs and cannot run in a browser.
         if (target.result.os.tag == .emscripten and std.mem.eql(u8, name, "tiny_can")) continue;
 
         const root_module = b.createModule(.{
