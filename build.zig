@@ -3,6 +3,7 @@ const std = @import("std");
 const projects = [_][]const u8{
     "tiny_renderer",
     "tiny_can",
+    "tiny_controller",
 };
 
 pub fn build(b: *std.Build) !void {

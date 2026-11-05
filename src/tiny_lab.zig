@@ -13,6 +13,9 @@ pub const zlm = @import("lib/math/zlm.zig");
 // meshes
 pub const meshes = @import("lib/meshes/meshes.zig");
 
+// Serial
+pub const serial = @import("lib/serial.zig");
+
 test {
     std.testing.refAllDecls(@This());
 }
