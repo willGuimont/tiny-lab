@@ -30,18 +30,9 @@ python3 -m http.server --directory zig-out/web
 ## tiny-can
 
 ```sh
+zig build run-tiny_can -- /dev/cu.usbmodem2079395D54581
 zig build run-tiny_can -- /dev/ttyACM0 115200 1
 ```
-
-Arguments are the serial device, serial baud rate, and optional SPARK device ID
-(default 1). The adapter uses 1 Mbit/s CAN. Heartbeat and duty-cycle frames are
-sent every 20 ms, starting at zero duty cycle.
-
-Enter a float between `-1` and `1`, then press Enter to change speed. Invalid
-input leaves the speed unchanged. Enter `q` or send EOF to send zero duty cycle,
-disable the heartbeat, and close the CAN channel. Ctrl+C stops the process but
-does not run this shutdown sequence; the motor must rely on its heartbeat
-timeout. The primary heartbeat enables all compatible devices on the bus.
 
 ### Test SLCAN without hardware
 

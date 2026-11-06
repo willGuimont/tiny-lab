@@ -20,13 +20,13 @@ pub fn build(b: *std.Build) !void {
     run_can_gen.setCwd(b.path("."));
     run_can_gen.addFileInput(b.path("third_party/REV-Specs/can-frames/spark-frames-2.1.0"));
     run_can_gen.addFileInput(b.path("third_party/REV-Specs/parameters/SparkParameters-v0.1.2.md"));
-    const generated_frames = run_can_gen.addOutputFileArg("sparkmax.zig");
+    const generated_frames = run_can_gen.addOutputFileArg("frames.zig");
     const generated_params = run_can_gen.addOutputFileArg("param.zig");
     const update_can_gen = b.addUpdateSourceFiles();
-    update_can_gen.addCopyFileToSource(generated_frames, "src/tiny_can/rev/sparkmax.zig");
+    update_can_gen.addCopyFileToSource(generated_frames, "src/tiny_can/rev/frames.zig");
     update_can_gen.addCopyFileToSource(generated_params, "src/tiny_can/rev/param.zig");
     const fmt_can_gen = b.addFmt(.{ .paths = &.{
-        b.path("src/tiny_can/rev/sparkmax.zig"),
+        b.path("src/tiny_can/rev/frames.zig"),
         b.path("src/tiny_can/rev/param.zig"),
     } });
     fmt_can_gen.step.dependOn(&update_can_gen.step);

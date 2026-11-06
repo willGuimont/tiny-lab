@@ -145,3 +145,36 @@ pub fn decodeSlcan(line: []const u8) !CanFrame {
 
     return frame;
 }
+
+pub fn sendFrame(io: std.Io, serial: std.Io.File, frame: CanFrame) !void {
+    var buffer: [32]u8 = undefined;
+    try serial.writeStreamingAll(io, try encodeSlcan(frame, &buffer));
+}
+
+pub fn initSlcan1mbps(io: std.Io, serial: std.Io.File) !void {
+    try serial.writeStreamingAll(io, SLCANCommands.Close.encode());
+    try serial.writeStreamingAll(io, SLCANCommands.Set1mbps.encode());
+    try serial.writeStreamingAll(io, SLCANCommands.DisableTimestamp.encode());
+    try serial.writeStreamingAll(io, SLCANCommands.Open.encode());
+}
+
+pub const SlcanParser = struct {
+    buf: [64]u8 = undefined,
+    len: usize = 0,
+
+    pub fn feed(self: *@This(), byte: u8) ?CanFrame {
+        if (byte == '\r' or byte == '\n') {
+            defer self.len = 0;
+            if (self.len == 0 or self.len >= self.buf.len) return null;
+            self.buf[self.len] = '\r';
+            return decodeSlcan(self.buf[0 .. self.len + 1]) catch null;
+        }
+        if (byte == 7 or self.len + 1 >= self.buf.len) {
+            self.len = 0;
+            return null;
+        }
+        self.buf[self.len] = byte;
+        self.len += 1;
+        return null;
+    }
+};

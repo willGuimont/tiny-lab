@@ -3,7 +3,7 @@ const std = @import("std");
 const spec_path = "third_party/REV-Specs/can-frames/spark-frames-2.1.0";
 const params_path = "third_party/REV-Specs/parameters/SparkParameters-v0.1.2.md";
 
-const out_path = "src/tiny_can/rev/sparkmax.zig";
+const out_path = "src/tiny_can/rev/frames.zig";
 const out_params_path = "src/tiny_can/rev/param.zig";
 
 const Spec = struct {
