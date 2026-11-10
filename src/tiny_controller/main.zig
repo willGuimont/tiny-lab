@@ -43,6 +43,22 @@ const Plant = struct {
     }
 };
 
+pub fn updatePoles(params: Params, config: *pidf.Config) bool {
+    const omega_n = @sqrt(params.k / params.m);
+    const kp = 2 * params.k;
+    const ki = params.k * omega_n;
+    const kd = 3 * params.m * omega_n - params.c;
+
+    if (kp < 0 or ki < 0 or kd < 0)
+        return false;
+
+    config.kp = kp;
+    config.ki = ki;
+    config.kd = kd;
+
+    return true;
+}
+
 pub fn main(init: std.process.Init) !void {
     _ = init;
     const screen_width = 1400;
@@ -87,16 +103,22 @@ pub fn main(init: std.process.Init) !void {
             rl.drawCircle(x, y, 5, .red);
         }
 
-        const p_changed = gui.slider(.{ .x = 60, .y = 20, .width = 200, .height = 40 }, "Kp", rl.textFormat("%.2f", .{config.kp}), &config.kp, 0, 20) != 0;
-        const i_changed = gui.slider(.{ .x = 60, .y = 70, .width = 200, .height = 40 }, "Ki", rl.textFormat("%.2f", .{config.ki}), &config.ki, 0, 20) != 0;
-        const d_changed = gui.slider(.{ .x = 60, .y = 120, .width = 200, .height = 40 }, "Kd", rl.textFormat("%.2f", .{config.kd}), &config.kd, 0, 20) != 0;
-        const sp_changed = gui.slider(.{ .x = 60, .y = 170, .width = 200, .height = 40 }, "Set", rl.textFormat("%.2f", .{params.setpoint}), &params.setpoint, min, max) != 0;
-        const m_changed = gui.slider(.{ .x = 60, .y = 220, .width = 200, .height = 40 }, "m", rl.textFormat("%.2f", .{params.m}), &params.m, 0.1, 20) != 0;
-        const c_changed = gui.slider(.{ .x = 60, .y = 270, .width = 200, .height = 40 }, "c", rl.textFormat("%.2f", .{params.c}), &params.c, 0, 20) != 0;
-        const k_changed = gui.slider(.{ .x = 60, .y = 320, .width = 200, .height = 40 }, "k", rl.textFormat("%.2f", .{params.k}), &params.k, 0, 20) != 0;
+        const p_changed = gui.slider(.{ .x = 60, .y = 20, .width = 300, .height = 40 }, "Kp", rl.textFormat("%.2f", .{config.kp}), &config.kp, 0, 50) != 0;
+        const i_changed = gui.slider(.{ .x = 60, .y = 70, .width = 300, .height = 40 }, "Ki", rl.textFormat("%.2f", .{config.ki}), &config.ki, 0, 50) != 0;
+        const d_changed = gui.slider(.{ .x = 60, .y = 120, .width = 300, .height = 40 }, "Kd", rl.textFormat("%.2f", .{config.kd}), &config.kd, 0, 50) != 0;
+        const sp_changed = gui.slider(.{ .x = 60, .y = 170, .width = 300, .height = 40 }, "Set", rl.textFormat("%.2f", .{params.setpoint}), &params.setpoint, min, max) != 0;
+        const m_changed = gui.slider(.{ .x = 60, .y = 220, .width = 300, .height = 40 }, "m", rl.textFormat("%.2f", .{params.m}), &params.m, 0.1, 20) != 0;
+        const c_changed = gui.slider(.{ .x = 60, .y = 270, .width = 300, .height = 40 }, "c", rl.textFormat("%.2f", .{params.c}), &params.c, 0, 20) != 0;
+        const k_changed = gui.slider(.{ .x = 60, .y = 320, .width = 300, .height = 40 }, "k", rl.textFormat("%.2f", .{params.k}), &params.k, 0, 20) != 0;
 
         if (p_changed or i_changed or d_changed or sp_changed or m_changed or c_changed or k_changed) {
             needs_update = true;
+        }
+
+        if (gui.button(.{ .x = 60, .y = 380, .width = 200, .height = 40 }, "Auto tune")) {
+            if (updatePoles(params, &config)) {
+                needs_update = true;
+            }
         }
 
         rl.endDrawing();
