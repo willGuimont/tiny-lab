@@ -6,6 +6,11 @@ const projects = [_][]const u8{
     "tiny_controller",
 };
 
+const web_projects = [_][]const u8{
+    "tiny_renderer",
+    "tiny_controller",
+};
+
 pub fn build(b: *std.Build) !void {
     const target = b.standardTargetOptions(.{});
     const optimize = b.standardOptimizeOption(.{});
@@ -66,10 +71,7 @@ pub fn build(b: *std.Build) !void {
     const raygui = raylib_dep.module("raygui");
     const raylib_artifact = raylib_dep.artifact("raylib");
 
-    for (projects) |name| {
-        // The serial CLI uses POSIX terminal APIs and cannot run in a browser.
-        if (target.result.os.tag == .emscripten and std.mem.eql(u8, name, "tiny_can")) continue;
-
+    for (if (target.result.os.tag == .emscripten) &web_projects else &projects) |name| {
         const root_module = b.createModule(.{
             .root_source_file = b.path(b.fmt("src/{s}/main.zig", .{name})),
             .target = target,
@@ -97,7 +99,7 @@ pub fn build(b: *std.Build) !void {
             emcc.addArg("-sALLOW_MEMORY_GROWTH=1");
             emcc.addArg("-sASYNCIFY");
             emcc.addArg("--shell-file");
-            emcc.addFileArg(b.path("web/tiny_renderer.html"));
+            emcc.addFileArg(b.path(b.fmt("web/{s}.html", .{name})));
             emcc.addArg("--preload-file");
             emcc.addArg("assets@assets");
             emcc.addArtifactArg(raylib_artifact);
