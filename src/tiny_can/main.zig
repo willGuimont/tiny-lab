@@ -156,6 +156,7 @@ fn serialLoop(io: std.Io, serial: std.Io.File, device_id: u6, shared: *Shared) !
         const now = std.Io.Clock.awake.now(io).toMilliseconds();
         if (now >= next_send) {
             try can.sendFrame(io, serial, spark.heartbeat(true));
+            try can.sendFrame(io, serial, spark.secondaryHeartbeat(@as(u64, 1) << device_id));
             try can.sendFrame(io, serial, shared.loadSetpoint().encode(device_id));
             next_send = now + period_ms;
         }
@@ -193,6 +194,7 @@ fn worker(io: std.Io, serial: std.Io.File, device_id: u6, shared: *Shared) void 
 fn shutdown(io: std.Io, serial: std.Io.File, device_id: u6) !void {
     try can.sendFrame(io, serial, Setpoint.dutyCycle(0).encode(device_id));
     try can.sendFrame(io, serial, spark.heartbeat(false));
+    try can.sendFrame(io, serial, spark.secondaryHeartbeat(0));
     try serial.writeStreamingAll(io, can.SLCANCommands.Close.encode());
 }
 
@@ -225,8 +227,8 @@ pub fn main(init: std.process.Init) !void {
     const thread = try std.Thread.spawn(.{}, worker, .{ init.io, serial, device_id, &shared });
 
     std.debug.print(
-        "Device {d}, serial {s} baud, CAN 1 Mbit/s.\nCommands: s<speed [-1,1]>, p<pos>, x (stop), ? (status), h (help), q (quit).\nPrimary heartbeat enables all devices on this bus.\n",
-        .{ device_id, baud },
+        "Device {d}, serial {s} baud, CAN 1 Mbit/s.\nCommands: s<speed [-1,1]>, p<pos>, x (stop), ? (status), h (help), q (quit).\nPrimary heartbeat enables all devices on this bus; secondary heartbeat enables device {d} when not locked (e.g. USB).\n",
+        .{ device_id, baud, device_id },
     );
 
     var buffer: [64]u8 = undefined;

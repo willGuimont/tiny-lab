@@ -20,6 +20,12 @@ pub fn heartbeat(enabled: bool) can.CanFrame {
     return frame;
 }
 
+// Enables only the SPARKs whose bit is set. Respected only while the SPARK is not locked to the
+// primary heartbeat, which is the case over USB (no roboRIO).
+pub fn secondaryHeartbeat(enabled_mask: u64) can.CanFrame {
+    return (frames.SECONDARY_HEARTBEAT{ .ENABLED_SPARKS_BITFIELD = enabled_mask }).encode(0);
+}
+
 pub const Status = struct {
     received_mask: u16 = 0,
     seen_devices_mask: u64 = 0,
