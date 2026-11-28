@@ -196,3 +196,71 @@ pub const Status = struct {
         }
     }
 };
+
+/// STATUS_0..8. Frames 2-8 (encoder position, PID setpoint, I accumulator) are off by default.
+pub const default_status_mask: u16 = 0x1ff;
+
+pub fn setStatusesEnabled(device_id: u6, mask: u16) can.CanFrame {
+    return (frames.SET_STATUSES_ENABLED{ .MASK = mask, .ENABLED_BITFIELD = mask }).encode(device_id);
+}
+
+pub fn clearFaults(device_id: u6) can.CanFrame {
+    return (frames.CLEAR_FAULTS{}).encode(device_id);
+}
+
+pub fn persistParameters(device_id: u6) can.CanFrame {
+    return (frames.PERSIST_PARAMETERS{ .MAGIC_NUMBER = 15011 }).encode(device_id);
+}
+
+pub fn setEncoderPosition(device_id: u6, position: f32) can.CanFrame {
+    return (frames.SET_PRIMARY_ENCODER_POSITION{ .POSITION = position, .DATA_TYPE = 3 }).encode(device_id);
+}
+
+pub fn writeParameter(device_id: u6, id: u8, bits: u32) can.CanFrame {
+    return (frames.PARAMETER_WRITE{ .PARAMETER_ID = id, .VALUE = bits }).encode(device_id);
+}
+
+const read_base = frames.READ_PARAMETER_0_AND_1.arb_id;
+const read_stride = frames.READ_PARAMETER_2_AND_3.arb_id - read_base;
+
+/// RTR request for the pair of parameters containing `id`; the reply carries both values.
+pub fn readParameterRequest(device_id: u6, id: u8) can.CanFrame {
+    var frame = (frames.READ_PARAMETER_0_AND_1{}).encode(device_id);
+    frame.id += @as(u32, id / 2) * read_stride;
+    return frame;
+}
+
+/// Last known raw parameter values, learned from read replies and write responses.
+pub const Params = struct {
+    values: [256]?u32 = @splat(null),
+
+    pub fn get(self: *const Params, comptime P: type) ?P.Value {
+        const bits = self.values[P.id] orelse return null;
+        return switch (P.Value) {
+            f32 => @bitCast(bits),
+            bool => bits != 0,
+            else => bits,
+        };
+    }
+
+    /// Returns the write response if `frame` is one.
+    pub fn update(self: *Params, device_id: u6, frame: can.CanFrame) ?frames.PARAMETER_WRITE_RESPONSE {
+        if (!frame.extended or frame.remote or @as(u6, @truncate(frame.id)) != device_id) return null;
+        const api = frame.id & ~@as(u32, 0x3f);
+        const data = frame.data[0..frame.dlc];
+
+        if (frames.PARAMETER_WRITE_RESPONSE.matches(frame.id)) {
+            const response = frames.PARAMETER_WRITE_RESPONSE.decode(data) catch return null;
+            // VALUE is the current value, even when the write failed.
+            if (response.RESULT_CODE != 1) self.values[response.PARAMETER_ID] = response.VALUE;
+            return response;
+        }
+        if (api >= read_base and api < read_base + 128 * read_stride and (api - read_base) % read_stride == 0) {
+            const reply = frames.READ_PARAMETER_0_AND_1.decode(data) catch return null;
+            const first: u8 = @intCast((api - read_base) / read_stride * 2);
+            self.values[first] = reply.FIRST_PARAMETER_VALUE;
+            self.values[first + 1] = reply.SECOND_PARAMETER_VALUE;
+        }
+        return null;
+    }
+};
