@@ -153,9 +153,13 @@ pub fn sendFrame(io: std.Io, serial: std.Io.File, frame: CanFrame) !void {
 
 pub fn initSlcan1mbps(io: std.Io, serial: std.Io.File) !void {
     try serial.writeStreamingAll(io, SLCANCommands.Close.encode());
+    try io.sleep(.fromMilliseconds(10), .awake);
     try serial.writeStreamingAll(io, SLCANCommands.Set1mbps.encode());
+    try io.sleep(.fromMilliseconds(10), .awake);
     try serial.writeStreamingAll(io, SLCANCommands.DisableTimestamp.encode());
+    try io.sleep(.fromMilliseconds(10), .awake);
     try serial.writeStreamingAll(io, SLCANCommands.Open.encode());
+    try io.sleep(.fromMilliseconds(50), .awake);
 }
 
 pub const SlcanParser = struct {

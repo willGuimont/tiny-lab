@@ -66,6 +66,7 @@ pub const Command = union(enum) {
     zero,
     clear_faults,
     save,
+    reset_params,
     help,
     quit,
 };
@@ -103,6 +104,7 @@ pub fn parseCommand(line: []const u8) !Command {
     if (eql(u8, text, "zero")) return .zero;
     if (eql(u8, text, "clear")) return .clear_faults;
     if (eql(u8, text, "save")) return .save;
+    if (eql(u8, text, "reset")) return .reset_params;
 
     const space = std.mem.indexOfAny(u8, text, " \t") orelse text.len;
     inline for (settings) |setting| {
@@ -130,6 +132,7 @@ fn printHelp() void {
         \\  cpr <n>         Main encoder counts per revolution
         \\  enc_inverted <0|1>  Invert the main encoder
         \\  save            Persist parameters to flash
+        \\  reset           Reset safe parameters to defaults
         \\  zero            Set the encoder position to 0
         \\  clear           Clear sticky faults
         \\  ? / i           Status: position, output, configuration, faults
@@ -149,7 +152,7 @@ const Shared = struct {
     // Guarded by `mutex`.
     status: spark.Status = .{},
     params: spark.Params = .{},
-    outbox: [16]can.CanFrame = undefined,
+    outbox: [32]can.CanFrame = undefined,
     outbox_len: usize = 0,
     failure: ?anyerror = null, // Read by main only after joining the worker.
 
@@ -172,6 +175,12 @@ const Shared = struct {
         if (self.outbox_len == self.outbox.len) return std.debug.print("Warning: CAN outbox full, frame dropped\n", .{});
         self.outbox[self.outbox_len] = frame;
         self.outbox_len += 1;
+    }
+
+    fn clearParams(self: *Shared) void {
+        self.lock();
+        defer self.mutex.unlock();
+        self.params = .{};
     }
 
     fn snapshot(self: *Shared) struct { spark.Status, spark.Params } {
@@ -265,6 +274,10 @@ fn readCommands(io: std.Io, reader: *std.Io.Reader, device_id: u6, shared: *Shar
             .zero => shared.send(spark.setEncoderPosition(device_id, 0)),
             .clear_faults => shared.send(spark.clearFaults(device_id)),
             .save => shared.send(spark.persistParameters(device_id)),
+            .reset_params => {
+                shared.clearParams();
+                shared.send(spark.resetSafeParameters(device_id));
+            },
         }
     }
 }
@@ -285,10 +298,10 @@ fn printWriteResponse(response: spark.frames.PARAMETER_WRITE_RESPONSE) void {
 
 fn serialLoop(io: std.Io, serial: std.Io.File, device_id: u6, shared: *Shared) !void {
     try can.initSlcan1mbps(io, serial);
-    requestSettings(shared, device_id);
 
     var next_send = std.Io.Clock.awake.now(io).toMilliseconds();
     var tick: u32 = 0;
+    var startup_reset_sent = false;
     var descriptors = [_]posix.pollfd{
         .{ .fd = serial.handle, .events = posix.POLL.IN },
     };
@@ -331,10 +344,24 @@ fn serialLoop(io: std.Io, serial: std.Io.File, device_id: u6, shared: *Shared) !
             for (replies[0..count]) |byte| {
                 const frame = parser.feed(byte) orelse continue;
                 shared.lock();
-                _ = shared.status.update(device_id, frame);
+                const got_status = shared.status.update(device_id, frame);
                 const response = shared.params.update(device_id, frame);
                 shared.mutex.unlock();
-                if (response) |r| printWriteResponse(r);
+                if (got_status and !startup_reset_sent) {
+                    startup_reset_sent = true;
+                    try can.sendFrame(io, serial, spark.resetSafeParameters(device_id));
+                }
+                if (response) |r| switch (r) {
+                    .write => |w| printWriteResponse(w),
+                    .reset => |reset| {
+                        const result = if (reset.RESULT_CODE == 0) "ok" else "failed";
+                        std.debug.print("reset params ({s})\n", .{result});
+                        if (reset.RESULT_CODE == 0) {
+                            try can.sendFrame(io, serial, spark.setStatusesEnabled(device_id, spark.default_status_mask));
+                            requestSettings(shared, device_id);
+                        }
+                    },
+                };
             }
         }
     }

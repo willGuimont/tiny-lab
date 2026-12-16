@@ -212,6 +212,10 @@ pub fn persistParameters(device_id: u6) can.CanFrame {
     return (frames.PERSIST_PARAMETERS{ .MAGIC_NUMBER = 15011 }).encode(device_id);
 }
 
+pub fn resetSafeParameters(device_id: u6) can.CanFrame {
+    return (frames.RESET_SAFE_PARAMETERS{ .MAGIC_NUMBER = 36292 }).encode(device_id);
+}
+
 pub fn setEncoderPosition(device_id: u6, position: f32) can.CanFrame {
     return (frames.SET_PRIMARY_ENCODER_POSITION{ .POSITION = position, .DATA_TYPE = 3 }).encode(device_id);
 }
@@ -243,8 +247,13 @@ pub const Params = struct {
         };
     }
 
-    /// Returns the write response if `frame` is one.
-    pub fn update(self: *Params, device_id: u6, frame: can.CanFrame) ?frames.PARAMETER_WRITE_RESPONSE {
+    pub const Response = union(enum) {
+        write: frames.PARAMETER_WRITE_RESPONSE,
+        reset: frames.RESET_SAFE_PARAMETERS_RESPONSE,
+    };
+
+    /// Returns the parameter response if `frame` is one.
+    pub fn update(self: *Params, device_id: u6, frame: can.CanFrame) ?Response {
         if (!frame.extended or frame.remote or @as(u6, @truncate(frame.id)) != device_id) return null;
         const api = frame.id & ~@as(u32, 0x3f);
         const data = frame.data[0..frame.dlc];
@@ -253,7 +262,12 @@ pub const Params = struct {
             const response = frames.PARAMETER_WRITE_RESPONSE.decode(data) catch return null;
             // VALUE is the current value, even when the write failed.
             if (response.RESULT_CODE != 1) self.values[response.PARAMETER_ID] = response.VALUE;
-            return response;
+            return .{ .write = response };
+        }
+        if (frames.RESET_SAFE_PARAMETERS_RESPONSE.matches(frame.id)) {
+            const response = frames.RESET_SAFE_PARAMETERS_RESPONSE.decode(data) catch return null;
+            if (response.RESULT_CODE == 0) self.values = @splat(null);
+            return .{ .reset = response };
         }
         if (api >= read_base and api < read_base + 128 * read_stride and (api - read_base) % read_stride == 0) {
             const reply = frames.READ_PARAMETER_0_AND_1.decode(data) catch return null;
