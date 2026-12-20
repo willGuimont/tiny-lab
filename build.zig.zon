@@ -20,6 +20,7 @@
         "src",
         "web",
         "assets",
+        "LICENSE",
         "README.md",
     },
 }
